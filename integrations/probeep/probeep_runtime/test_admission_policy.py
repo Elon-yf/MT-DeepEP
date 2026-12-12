@@ -14,7 +14,7 @@ import unittest
 
 import torch
 
-from probeep_runtime import admission_policy
+from probeep_runtime import admission_policy, local_pool_price
 
 
 def one_hot(routes: int, *, world: int = 2, home: int = 2) -> torch.Tensor:
@@ -26,6 +26,34 @@ def one_hot(routes: int, *, world: int = 2, home: int = 2) -> torch.Tensor:
 
 def spread(per_expert: int, *, world: int = 2, home: int = 2) -> torch.Tensor:
     return torch.full((world * home, ), per_expert, dtype=torch.int32)
+
+
+class ColdHomeTest(unittest.TestCase):
+
+    def test_cutoff_matches_admission_precision(self):
+        for threshold in (0.0, 32.0, 32.00000001, 32.000004, 128.0, 224.0):
+            self.assertEqual(local_pool_price.excludes_distinct_top8(threshold), bool(torch.tensor(32.0, dtype=torch.float32) < threshold))
+
+    def test_distinct_routes_padding_and_concentrated_pool(self):
+        counts = torch.zeros(256, dtype=torch.int32)
+        self.assertTrue(local_pool_price.ep8_source_flat(counts, 256, cold_pool=True))
+        counts[:8] = 3804
+        self.assertFalse(local_pool_price.ep8_source_flat(counts, 256, cold_pool=True))
+        counts[7] -= 1
+        counts[8] += 1
+        self.assertTrue(local_pool_price.ep8_source_flat(counts, 256, cold_pool=True))
+        self.assertFalse(local_pool_price.ep8_source_flat(counts, 256))
+        counts[0] += 1
+        self.assertFalse(local_pool_price.ep8_source_flat(counts, 256, cold_pool=True))
+
+    def test_mixed_proofs_cannot_agree(self):
+        layer = 7
+        cold = layer | (1 << 62)
+        fields = torch.tensor([1, -1, 64, -64, 256, -256, 1, 0, -1, 1, cold, -cold])
+        work = SimpleNamespace(wait=lambda: None)
+        self.assertTrue(local_pool_price.ep8_source_home((fields, work)))
+        fields[10] = layer
+        self.assertFalse(local_pool_price.ep8_source_home((fields, work)))
 
 
 class CostsTest(unittest.TestCase):

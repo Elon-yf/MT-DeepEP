@@ -1,4 +1,5 @@
 """Price one cold two-way same-node owner group; this only requests normal planning."""
+import ctypes
 import math
 import torch
 
@@ -116,11 +117,21 @@ def _resident_prefix(words, counts):
     return count
 
 
-def ep8_source_flat(histogram, tile):
+def excludes_distinct_top8(share_min):
+    # note (Codex): A custom cutoff just above 32 can round down in the float32 gate.
+    return ctypes.c_float(share_min).value > 32.0
+
+
+def ep8_source_flat(histogram, tile, *, cold_pool=False):
     # Each excess bounds this source's contribution even if every source peaks
     # on the very same expert/owner. A strict bound on all eight sources implies
     # the original global one-tile veto. Unknown is never permission to bypass.
     h = histogram.detach().cpu().numpy().reshape(8, 32)
+    if cold_pool:
+        # note (Codex): Summing these bounds caps global share at 32. An empty
+        # source or more than eight active experts also rules out a full pool.
+        total = int(h.sum(dtype='int64'))
+        return total == 0 or (8 * int(h.max()) <= total and (h > 0).sum() > 8)
     owners = h.sum(axis=1, dtype='int64')
     total = int(owners.sum())
     return (0 <= total < (1 << 19) and int(h.min()) >= 0 and tile > 0 and 8 * int(owners.max()) - total < tile
