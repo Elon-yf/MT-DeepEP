@@ -857,6 +857,22 @@ def _normal_layout_gate(ids,
     state = (intra_consensus.for_group(control_group, impl.group) if not cross_server_collective_mode() else None)
     on_home = None
     unpriced = admission_costs is None
+    cold_pool = False
+    if (not unpriced and runtime is None and world == 8 and num_experts == 256 and ids.ndim == 2 and ids.shape[1] == 8
+            and not cross_server_collective_mode() and os.environ.get('PROBEEP_ADMISSION_PRICING', '1') != '0'
+            and (os.environ.get('PROBEEP_ADMISSION_SCHEME', 'endogenous') or 'endogenous').strip().lower() == 'endogenous'
+            and os.environ.get('PROBEEP_NORMAL_HOT_GATE_STRICT_KEY') != '1' and not hot_gate_ema.enabled()):
+        root = current_normal_root_forward()
+        if root is not None:
+            shape_key = hot_gate_model_key(world=world, home=home, num_experts=num_experts, intermediate=intermediate, topk=8)
+            key = (shape_key, int(ids.shape[0]))
+            cache = getattr(root, 'cold_pool_policy', None)
+            if cache is None:
+                cache = root.cold_pool_policy = {}
+            if key not in cache:
+                cache[key] = (hot_share_available(world, home, num_experts, intermediate, 8)
+                              and local_pool_price.excludes_distinct_top8(hot_share_min(shape_key, key[1], 0.0)))
+            cold_pool = cache[key]
     # Eligibility is local; agreement on the extended wire contract belongs to
     # the group. Never let a locally ineligible peer silently skip a native vote.
     if (state is not None and not state.disabled and (not unpriced or getattr(state, 'unpriced_capable', None) is not False)):
@@ -875,25 +891,6 @@ def _normal_layout_gate(ids,
 
         if state.armed:
             official_path_trace.collective_submitted('layout_intra_native_notify')
-            # Certify the existing calibrated cold policy, never price a resident or
-            # unmeasured layout as cold. No cutoff is fitted to input length or skew.
-            root = current_normal_root_forward()
-            cold_pool = False
-            if (not unpriced and runtime is None and root is not None and world == 8 and num_experts == 256 and ids.ndim == 2
-                    and ids.shape[1] == 8 and os.environ.get('PROBEEP_ADMISSION_PRICING', '1') != '0'
-                    and (os.environ.get('PROBEEP_ADMISSION_SCHEME', 'endogenous') or 'endogenous').strip().lower() == 'endogenous'
-                    and os.environ.get('PROBEEP_NORMAL_HOT_GATE_STRICT_KEY') != '1' and not hot_gate_ema.enabled()
-                    and getattr(state.owner.runtime, 'supports_cold_pool_home', False)):
-                shape_key = hot_gate_model_key(world=world, home=home, num_experts=num_experts, intermediate=intermediate, topk=8)
-                key = (shape_key, int(ids.shape[0]))
-                cache = getattr(root, 'cold_pool_policy', None)
-                if cache is None:
-                    cache = root.cold_pool_policy = {}
-                if key not in cache:
-                    # Unknown buckets use floor zero, not a synthetic share default.
-                    cache[key] = (hot_share_available(world, home, num_experts, intermediate, 8)
-                                  and hot_share_min(shape_key, key[1], 0.0) > 32.0)
-                cold_pool = cache[key]
             receipt = state.trial(offer(),
                                   impl,
                                   bridge_inputs,
@@ -901,7 +898,7 @@ def _normal_layout_gate(ids,
                                   batch_id,
                                   layer_id,
                                   alignment,
-                                  cold_pool=cold_pool,
+                                  cold_pool=cold_pool and getattr(state.owner.runtime, 'supports_cold_pool_home', False),
                                   **({
                                       'unpriced': True
                                   } if unpriced else {}))
@@ -980,8 +977,8 @@ def _normal_layout_gate(ids,
                  and runtime.normal_alignment == alignment)
         # History chooses only when to inspect this source; every decision
         # still requires the current layer's fresh proof from every rank.
-        try_source_proof = (enabled and type(layer_id) is int and 0 <= layer_id < (1 << 63) and ids.numel() < (1 << 19)
-                            and getattr(impl, '_ep8_try_source_proof', False))
+        try_source_proof = (enabled and type(layer_id) is int and 0 <= layer_id < (1 << 62) and ids.numel() < (1 << 19)
+                            and (cold_pool or getattr(impl, '_ep8_try_source_proof', False)))
         if enabled and not ready and type(layer_id) is int and 0 <= layer_id < (1 << 62):
             rejected_counts = local_pool_price.rejected_counts(runtime, layer_id, alignment, home, replica_slots)
 
@@ -1036,9 +1033,13 @@ def _normal_layout_gate(ids,
                                              _resolved=(True, True, histogram, ()),
                                              diagnostics={'gate_protocol': 'ep8_current_home'})
     elif try_source_proof:
-        flat = local_pool_price.ep8_source_flat(histogram, int(alignment))
-        header = submit_header(layer_id if flat else -1)
+        flat = local_pool_price.ep8_source_flat(histogram, int(alignment), cold_pool=cold_pool)
+        # note (Codex): The two sufficient conditions are not composable across ranks.
+        proof_tag = layer_id | (int(cold_pool) << 62)
+        header = submit_header(proof_tag if flat else -1)
         if flat and local_pool_price.ep8_source_home(header):
+            if cold_pool:
+                trace.emit("SGLANG_NORMAL_COLD_HOME", {"rows": int(ids.shape[0])}, once=True)
             return _NormalLayoutGateDecision(work=None,
                                              values=None,
                                              world=world,
