@@ -50,13 +50,20 @@ Set `PROBEEP_MUSA_REPLICA_SLOTS` to 8, 12 or 16 (default) on all ranks
 before loading. Smaller banks leave more memory for KV cache but cap the
 number of experts a destination can host per layer. This option changes
 the physical stride of the resident map, not the compiled counts planner.
-The policy samples original routes
-and actual padded work, confirms proposed moves on a second observation, then
+The policy samples original routes and actual padded work, confirms
+proposed moves on a second observation, then
 stages disjoint rank pairs across batches. The committed map supplies one
 candidate destination per expert for the current Top8 IDs. The native
-owner-group guard can still retain a token at home. The policy checks the
-realized peak again after staging. Short batches below the profile crossover
-use the original FFN after the root vote, with receive-buffer protection.
+owner-group guard can still retain a token at home. For both new and
+resident maps, count a sampled token once per receiving rank, even when it
+uses several experts on that rank. Reject moves that would raise the sampled
+receive peak. This bounds neither traffic on later batches nor elapsed time.
+An exact resident hit pays no new copy cost, but the entire map must still
+pass the receive and compute checks. After staging, padded counts cannot
+recover the exact unsplit workload. The policy discounts at most one tile
+per possible split expert when estimating the original peak. Short batches
+below the profile crossover use the original FFN after the root vote, with
+receive-buffer protection.
 Do not combine with synthetic skew, cross-server moves or another prefetcher.
 
 For MAX_LEN DP-attention prefill, the policy prices the original global

@@ -7,7 +7,7 @@ import pytest
 import torch
 
 from .replica_cache import ReplicaCache
-from .resident_split import Move, ResidentSplit, Split, movable_counts, route_table
+from .resident_split import Move, ResidentSplit, Split, movable_counts, receiver_counts, route_table
 from .sglang_prefill import _NormalRootForward
 
 
@@ -135,9 +135,13 @@ def test_completed_and_unsampled_peers_do_not_gather(monkeypatch):
     assert not owner.sample and not owner.active
 
 
-def test_different_horizons_rejected_before_sampling(monkeypatch):
+@pytest.mark.parametrize("legacy", [False, True])
+def test_different_policies_rejected_before_sampling(monkeypatch, legacy):
     owner = policy()
-    other = policy(horizon=8)
+    other = policy(horizon=owner.horizon if legacy else 8)
+    if legacy:
+        price = np.float64(0.00001).view(np.int64)
+        other.settings[8:10] = torch.tensor([price, ~price])
 
     def vote(header, group):
         torch.minimum(header, other.settings, out=header)
@@ -176,8 +180,83 @@ def sample():
 
 def test_prefix_counts_require_complete_owner_and_free_destination():
     ids = np.array([[1, 2, 64], [2, 32, -1], [1, 3, -1], [1, -1, -1]])
-    counts = movable_counts(ids, 0, 1, np.array([1, 2, 3]))
+    counts, deliveries = movable_counts(ids, 0, 1, np.array([1, 2, 3]))
     np.testing.assert_array_equal(counts, [[1, 0, 0], [2, 1, 0], [3, 1, 1]])
+    np.testing.assert_array_equal(deliveries, [1, 2, 3])
+    np.testing.assert_array_equal(receiver_counts(ids), [4, 1, 1, 0, 0, 0, 0, 0])
+
+
+def test_receiver_counts_match_guarded_token_sets():
+    rng = np.random.default_rng(17)
+    ids = rng.integers(0, 256, size=(128, 8), dtype=np.int32)
+    ids[::7] = -1
+    ids[1::9, 0] = -1
+    order = rng.permutation(32)[:16] + 224
+    receivers = receiver_counts(ids)
+    lanes, deliveries = movable_counts(ids, 7, 0, order)
+    for n in range(1, len(order) + 1):
+        selected = set(order[:n])
+        counts = np.zeros(8, dtype=np.int64)
+        moved = np.zeros(256, dtype=np.int64)
+        for token in ids:
+            ranks = {int(idx) // 32 for idx in token if idx >= 0}
+            source = token[token >= 224]
+            if 0 not in ranks and 7 in ranks and selected.issuperset(source):
+                ranks.remove(7)
+                ranks.add(0)
+                np.add.at(moved, source, 1)
+            for rank in ranks:
+                counts[rank] += 1
+        expected = receivers.copy()
+        expected[0] += deliveries[n - 1]
+        expected[7] -= deliveries[n - 1]
+        np.testing.assert_array_equal(expected, counts)
+        np.testing.assert_array_equal(lanes[n - 1], moved[order])
+
+
+def test_receiver_peak_rechecked_before_reusing_map():
+    owner = policy()
+    rows = demand()
+    ids = sample()
+    ids[::2, 0] = -1
+    # Disjoint token sets give both ranks half the tokens. Moving the hot
+    # expert would double the receiver peak despite a lower GEMM peak.
+    for _ in range(2):
+        assert owner.update(12, 1, rows, None, ids) is None
+    split = Split((Move(5, (100, )), ))
+    rows[3, 4] -= 6144
+    rows[5, 32] = 6144
+    assert owner.update(12, 1, rows, split, sample()) == split
+    assert owner.update(12, 1, rows, split, ids) is None
+    assert owner.update(12, 1, rows, split, None) is None
+
+
+def test_only_split_experts_can_save_a_padding_tile_on_rejoin():
+    owner = policy()
+    split = Split((Move(5, (100, 101)), ))
+    ids = sample()
+    ids[:, 1] = 101
+    rows = demand()
+    rows[3, 4:6] = 0
+    rows[3, 0] += 4096
+    rows[5, [33, 38]] = [256, 512]
+    assert owner.update(12, 1, rows, split, ids) == split
+    rows[3, 4:6] = 256
+    assert owner.update(12, 1, rows, split, ids) is None
+
+
+def test_exact_resident_hit_has_no_transfer_price_but_still_needs_relief():
+    owner = policy()
+    owner.copy_ms = 100
+    graph = Split((Move(5, (100, )), ))
+    assert owner.update(12, 1, demand(), None, sample()) is None
+    assert not owner.history
+    owner.filled[1] = graph
+    assert owner.update(12, 1, demand(), None, sample()) == graph
+    assert owner.update(12, 1, demand()[::-1], None, sample()) is None
+    ids = sample()
+    ids[::2, 0] = -1
+    assert owner.update(12, 1, demand(), None, ids) is None
 
 
 def test_tied_slowest_ranks_must_be_priced_together():
@@ -201,10 +280,10 @@ def test_tied_slowest_ranks_must_be_priced_together():
         assert table[expert] == move.destination * 48 + 32
         rows[expert // 32, expert % 32] -= 6144
         rows[move.destination, 32] = 6144
-    assert owner.update(12, 1, rows, plan, None) == plan
+    assert owner.update(12, 1, rows, plan, ids) == plan
     rows[0, 4] += 6144
     rows[table[4] // 48, 32] = 0
-    assert owner.update(12, 1, rows, plan, None) is None
+    assert owner.update(12, 1, rows, plan, ids) is None
 
 
 def test_guard_veto_even_when_marginals_are_hot():
@@ -431,8 +510,8 @@ def test_persistent_demand_and_effective_feedback():
     assert split == Split((Move(5, (100, )), ))
     rows[3, 4] -= 6144
     rows[5, 32] = 6144
-    assert owner.update(12, 99, rows, split, None) == split
-    assert owner.update(12, 99, demand(), split, None) is None
+    assert owner.update(12, 99, rows, split, sample()) == split
+    assert owner.update(12, 99, demand(), split, sample()) is None
     assert owner.update(12, 99, demand(), None, sample()) is None
     assert owner.update(12, 99, np.zeros_like(rows), None, sample()) is None
 

@@ -64,8 +64,17 @@ def route_table(cache: ReplicaCache, split: Split, generation: int) -> list[int]
     return table
 
 
-def movable_counts(ids: np.ndarray, src: int, dst: int, order: np.ndarray) -> np.ndarray:
-    """Sampled movable lanes per expert for every prefix of a disjoint pair."""
+_OWNER_BITS = (np.arange(256)[:, None] >> np.arange(8)) & 1
+
+
+def receiver_counts(ids: np.ndarray) -> np.ndarray:
+    """One sampled token per receiving rank, even for several local experts."""
+    masks = np.bitwise_or.reduce(1 << ((ids // 32) & 7), axis=1, where=ids >= 0)
+    return np.bincount(masks, minlength=256) @ _OWNER_BITS
+
+
+def movable_counts(ids: np.ndarray, src: int, dst: int, order: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Movable expert lanes and distinct deliveries for every disjoint prefix."""
     n = len(order)
     required = np.zeros(257, dtype=np.int32)
     required[src * 32:src * 32 + 32] = n + 1
@@ -77,7 +86,9 @@ def movable_counts(ids: np.ndarray, src: int, dst: int, order: np.ndarray) -> np
     threshold = lanes.max(axis=1)
     token, lane = np.nonzero((lanes > 0) & (threshold[:, None] <= n))
     code = (threshold[token] - 1) * n + lanes[token, lane] - 1
-    return np.bincount(code, minlength=n * n).reshape(n, n).cumsum(axis=0)
+    counts = np.bincount(code, minlength=n * n).reshape(n, n).cumsum(axis=0)
+    deliveries = np.bincount(threshold, minlength=n + 2)[1:n + 1].cumsum()
+    return counts, deliveries
 
 
 class ResidentSplit:
@@ -92,7 +103,6 @@ class ResidentSplit:
         self.tile = alignment
         self.copy_ms = costs.get("transfer_ms_local", costs["transfer_ms"])
         self.row_ms = costs["ms_per_route"]
-        self.route_ms = costs["route_ms"]
         self.margin = costs["min_gain_ms"]
         self.minimum = costs["balanced_execution"]["crossover_tokens"]
         self.history = {}
@@ -110,7 +120,9 @@ class ResidentSplit:
         self.stream = None
         self.learning = None
         self.discard_learning = False
-        settings = (self.horizon, self.tile, self.copy_ms, self.row_ms, self.route_ms, self.margin, self.minimum, prefetch)
+        # Preserve the vote width. A negative policy tag cannot match the old
+        # non-negative per-route price during a mixed-version restart.
+        settings = (self.horizon, self.tile, self.copy_ms, self.row_ms, -2, self.margin, self.minimum, prefetch)
         bits = np.asarray(settings, dtype=np.float64).view(np.int64)
         self.settings = torch.from_numpy(np.stack((bits, ~bits), axis=1).reshape(-1))
         self.header = torch.empty(29, device="cpu", dtype=torch.int64)
@@ -150,12 +162,14 @@ class ResidentSplit:
             self.rows[layer_id, :width] = counts
             self.rows[layer_id, width:] = 0
 
-    def _proposal(self, rows, ids, previous):
+    def _proposal(self, rows, ids, previous, *, resident=False):
         loads = rows.sum(axis=1, dtype=np.int64)
         peak = loads.max()
         if (peak - loads.mean()) * self.row_ms <= self.margin or ids is None or ids.min() < -1 or ids.max() >= 256:
             return None
         frequencies = np.bincount(ids[ids >= 0], minlength=256)
+        receivers = receiver_counts(ids)
+        peak_receiver = receivers.max()
         ranks = np.argsort(-loads, kind="stable")
         pairs = [(int(ranks[i]), int(ranks[-1 - i])) for i in range(4)]
         if previous:
@@ -170,17 +184,26 @@ class ResidentSplit:
             order = (np.array(previous.moves[i].experts) if previous else src * 32 +
                      np.argsort(-rows[src, :32], kind="stable")[:self.replicas])
             orders.append(order)
-            if (loads[src] - loads[dst]) * self.row_ms <= self.margin:
+            if not resident and (loads[src] - loads[dst]) * self.row_ms <= self.margin:
                 continue
             demand = rows[src, order % 32].astype(np.int64)
-            moved = movable_counts(ids, src, dst, order) * demand // frequencies[order].clip(min=1)
+            lanes, deliveries = movable_counts(ids, src, dst, order)
+            moved = lanes * demand // frequencies[order].clip(min=1)
             saved = (moved // self.tile).sum(axis=1) * self.tile
             added = ((moved + self.tile - 1) // self.tile).sum(axis=1) * self.tile
-            tails[i, 1:len(order) + 1] = np.maximum(loads[src] - saved, loads[dst] + added)
-            prices[i, 1:len(order) + 1] = demand.cumsum() * self.route_ms + np.arange(1, len(order) + 1) * self.copy_ms / self.horizon
+            # Every closed group replaces one receiver. Pairs are disjoint, so
+            # bounding each destination also bounds the whole map's receive peak.
+            tail = np.maximum(loads[src] - saved, loads[dst] + added)
+            tails[i, 1:len(order) + 1] = np.where(receivers[dst] + deliveries <= peak_receiver, tail, np.inf)
+            prices[i, 1:len(order) + 1] = np.arange(1, len(order) + 1) * self.copy_ms / self.horizon
             if previous:
                 tails[i, 1:len(order)] = np.inf
         fixed = max((loads[r] for r in ranks if all(r not in p for p in pairs)), default=0)
+        if resident:
+            # Reusing an already published map costs no copies. A subset
+            # would be a different transaction, so price all pairs together.
+            tail = max(fixed, max(tails[i, len(order)] for i, order in enumerate(orders)))
+            return previous if (peak - tail) * self.row_ms > self.margin else None
         caps = np.unique(tails[np.isfinite(tails)].clip(min=fixed))
         cost = np.where(tails[None] <= caps[:, None, None], prices, np.inf)
         gain = (peak - caps) * self.row_ms - cost.min(axis=2).sum(axis=1)
@@ -198,20 +221,27 @@ class ResidentSplit:
         if active is not None:
             loads = rows.sum(axis=1, dtype=np.int64)
             home = loads.copy()
-            moved = 0
+            if ids is None or ids.min() < -1 or ids.max() >= 256:
+                return None
+            receivers = receiver_counts(ids)
             for move in active.moves:
+                _, deliveries = movable_counts(ids, move.source, move.destination, np.asarray(move.experts))
+                if receivers[move.destination] + deliveries[-1] > receivers.max():
+                    return None
                 copies = rows[move.destination, 32:]
                 total = int(copies.sum())
-                # Rejoining the two padded pieces can remove at most one tile.
-                home[move.source] += total - np.count_nonzero(copies) * (self.tile - 1)
+                # Only experts present on both sides can lose a tile on
+                # rejoin. Retained slots need not follow the request order.
+                local = rows[move.source, np.asarray(move.experts) % 32]
+                split_count = min(np.count_nonzero(local), np.count_nonzero(copies))
+                home[move.source] += total - split_count * self.tile
                 home[move.destination] -= total
-                moved += total
-            if (home.max() - loads.max()) * self.row_ms > self.margin + moved * self.route_ms:
+            if (home.max() - loads.max()) * self.row_ms > self.margin:
                 return active
             return None
         # Reprice the exact resident graph before proposing an eviction.
         # A subset still requires a different map and is not an exact hit.
-        if resident is not None and self._proposal(rows, ids, resident) == resident:
+        if resident is not None and self._proposal(rows, ids, resident, resident=True) == resident:
             return resident
         proposal = self._proposal(rows, ids, previous)
         if previous is not None:
