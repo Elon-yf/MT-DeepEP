@@ -445,6 +445,41 @@ def test_learning_never_blocks_or_reuses_an_inflight_sample(monkeypatch):
     assert owner.staging == {1: owner.history[11, 1]}
 
 
+def test_unstable_confirmation_preserves_other_layers_and_stops(monkeypatch):
+    owner = policy(horizon=8)
+    graph = Split((Move(5, (100, )), ))
+    changed = demand()
+    changed[3, 4:6] = [0, 4096]
+    ids = sample()
+    ids[:, 0] = 101
+    assert owner._proposal(changed, ids, None) == Split((Move(5, (101, )), ))
+
+    def gather(out, local, group):
+        if out is owner.votes:
+            out.fill_(-1)
+            out.view(8, 63, 48)[:, 2].copy_(torch.from_numpy(changed))
+        else:
+            out.copy_(local.expand_as(out))
+
+    monkeypatch.setattr(torch.distributed, "all_gather_into_tensor", gather)
+    monkeypatch.setattr(torch.distributed, "get_rank", lambda group: 0)
+    monkeypatch.setattr("probeep_runtime.resident_split.host_min.submit", lambda fields, group: SimpleNamespace(wait=lambda: True))
+    group = object()
+    owner.begin((1, 2, 3), group, 0, 0, 256)
+    owner.filled[1] = graph
+    owner._accept((11, {1: graph}, {}, {(11, 2): graph}))
+    owner.begin((1, 2, 3), group, 1, 1, 2048)
+    assert owner.sample_layers == {2} and owner.active == {1: graph}
+    owner.capture(2, torch.from_numpy(ids))
+    owner.finish()
+    for epoch in range(2, 9):
+        owner.begin((1, 2, 3), group, epoch, epoch, 2048)
+        assert not owner.sample and not owner.sample_layers and not owner.history
+        assert owner.active == {1: graph}
+    owner.begin((1, 2, 3), group, 9, 9, 2048)
+    assert owner.sample_layers == {1, 2, 3}
+
+
 def test_inflight_prediction_cannot_survive_disagreement(monkeypatch):
     owner = policy()
     owner.learning = Future()

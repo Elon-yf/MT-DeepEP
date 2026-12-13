@@ -4034,10 +4034,10 @@ def install(variant):
                     print("SGLANG_EP8_IDLE_ORIGIN rank=%d rows=%d" % (dist.get_rank(impl.group), hidden_states.size(0)), flush=True)
                 root.resident_policy = resident
             topk_output = root.resident_topk(topk_output)
-            if resident.sample:
+            if layer_id in resident.sample_layers:
                 resident.capture(layer_id, topk_output.topk_ids)
             if layer_id not in resident.active and layer_id not in resident.staging:
-                impl._probeep_resident_observer = (resident, layer_id) if resident.sample else None
+                impl._probeep_resident_observer = (resident, layer_id) if layer_id in resident.sample_layers else None
                 try:
                     return run_official(layer, hidden_states, topk_output, agreed_gate=True, data_group=impl.group, batch_id=batch_identity)
                 finally:
@@ -4632,7 +4632,7 @@ def install(variant):
         if resident is not None:
             if layer_id in resident.staging:
                 resident.submit(runtime)
-                impl._probeep_resident_observer = (resident, layer_id) if resident.sample else None
+                impl._probeep_resident_observer = (resident, layer_id) if layer_id in resident.sample_layers else None
                 try:
                     return run_official(layer, hidden_states, topk_output, agreed_gate=True, data_group=impl.group, batch_id=batch_identity)
                 finally:
@@ -5047,7 +5047,7 @@ def install(variant):
         resident = forward.resident_split
         root = current_normal_root_forward()
         layer_id = layer.layer_id
-        if root is None or root.resident_policy is not resident or resident.sample or layer_id in resident.staging:
+        if root is None or root.resident_policy is not resident or layer_id in resident.sample_layers or layer_id in resident.staging:
             result = _adapter_body(layer, hidden_states, topk_output)
         elif layer_id not in resident.active:
             result = original(layer, hidden_states, root.resident_topk(topk_output))

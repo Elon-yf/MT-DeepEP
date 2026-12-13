@@ -61,7 +61,10 @@ receive peak. This bounds neither traffic on later batches nor elapsed time.
 An exact resident hit pays no new copy cost, but the entire map must still
 pass the receive and compute checks. After staging, padded counts cannot
 recover the exact unsplit workload. The policy discounts at most one tile
-per possible split expert when estimating the original peak. Short batches
+per possible split expert when estimating the original peak. After the full
+observation, only proposed layers need confirmation and newly staged layers
+need a post-copy check. A failed confirmation waits until the next audit
+instead of keeping all layers in sampling mode. Short batches
 below the profile crossover use the original FFN after the root vote, with
 receive-buffer protection.
 Do not combine with synthetic skew, cross-server moves or another prefetcher.

@@ -112,6 +112,8 @@ class ResidentSplit:
         self.published = {}
         self.sample = False
         self.remaining = {}
+        self.followup = {}
+        self.sample_layers = frozenset()
         self.staging = {}
         self.running = {}
         self.filled = {}
@@ -122,7 +124,7 @@ class ResidentSplit:
         self.discard_learning = False
         # Preserve the vote width. A negative policy tag cannot match the old
         # non-negative per-route price during a mixed-version restart.
-        settings = (self.horizon, self.tile, self.copy_ms, self.row_ms, -2, self.margin, self.minimum, prefetch)
+        settings = (self.horizon, self.tile, self.copy_ms, self.row_ms, -3, self.margin, self.minimum, prefetch)
         bits = np.asarray(settings, dtype=np.float64).view(np.int64)
         self.settings = torch.from_numpy(np.stack((bits, ~bits), axis=1).reshape(-1))
         self.header = torch.empty(29, device="cpu", dtype=torch.int64)
@@ -287,15 +289,16 @@ class ResidentSplit:
             self.plans.clear()
             self.pending.clear()
             self.remaining.clear()
+            self.followup.clear()
         elif self.sample:
             # Only a unanimous completed sample may enqueue collectives.
             # Reuse the writer's FIFO and group, never the foreground group.
             if self.writer is None:
-                self._accept(self._learn(group, layers, self.bucket, self.active, self.history, self.filled, self.generation))
+                self._accept(self._learn(group, self.sample_layers, self.bucket, self.active, self.history, self.filled, self.generation))
             else:
                 if self.writer_group is None:
                     self.writer_group = dist.new_group(backend="gloo")
-                self.learning = self.writer.submit(self._learn, self.writer_group, layers, self.bucket, self.active.copy(),
+                self.learning = self.writer.submit(self._learn, self.writer_group, self.sample_layers, self.bucket, self.active.copy(),
                                                    self.history.copy(), self.filled.copy(), self.generation)
         self.complete = False
         self.generation, self.group, self.registry = generation, group, registry
@@ -307,6 +310,7 @@ class ResidentSplit:
         self.active = self.plans.get(self.bucket, {})
         self.sample = (self.learning is None and self.bucket is not None and not self.pending.get(self.bucket)
                        and not self.remaining.get(self.bucket))
+        self.sample_layers = self.followup.get(self.bucket, frozenset(layers)) if self.sample else frozenset()
         if self.sample:
             self.rows.fill(-1)
         elif self.remaining.get(self.bucket):
@@ -331,15 +335,21 @@ class ResidentSplit:
         dist.all_gather_into_tensor(self.votes, self.local, group=group)
         dist.all_gather_into_tensor(self.samples.view(8, -1), self.host_ids.view(1, -1), group=group)
         observed = self.votes.numpy().reshape(8, 63, self.width)
-        plans = {}
+        plans = {layer: split for layer, split in active.items() if layer not in layers}
         pending = {}
         ids = self.samples.numpy()
-        for layer in layers:
+        for layer in sorted(layers):
             rows = observed[:, layer]
             if rows.min() < 0:
                 history.pop((bucket, layer), None)
                 continue
-            split = self._price(rows, active.get(layer), ids[:, layer].reshape(-1, 8), history, (bucket, layer), filled.get(layer))
+            key = bucket, layer
+            confirming = key in history
+            split = self._price(rows, active.get(layer), ids[:, layer].reshape(-1, 8), history, key, filled.get(layer))
+            if confirming:
+                # Defer a replacement proposal to the next audit instead of
+                # starting an unbounded series of confirmations.
+                history.pop(key, None)
             if split is not None:
                 if layer in active:
                     plans[layer] = split
@@ -360,15 +370,21 @@ class ResidentSplit:
             if peaks:
                 logger.info("SGLANG_EP8_ROUTE_SAMPLE epoch=%d layers=%d median_expert_peak_mean=%.3f median_rank_peak_mean=%.3f",
                             generation, len(peaks), np.median(peaks), np.median(rank_peaks))
-            if active:
-                moved = int(observed[:, :, 32:].clip(min=0).sum())
-                logger.info("SGLANG_EP8_RESIDENT_FEEDBACK epoch=%d layers=%d replica_padded=%d retained=%d", generation, len(active), moved,
-                            len(plans))
+            checked = active.keys() & layers
+            if checked:
+                moved = int(observed[:, list(checked), 32:].clip(min=0).sum())
+                logger.info("SGLANG_EP8_RESIDENT_FEEDBACK epoch=%d layers=%d replica_padded=%d retained=%d", generation, len(checked),
+                            moved, len(checked.intersection(plans)))
         return bucket, plans, pending, history
 
     def _accept(self, result):
         bucket, plans, pending, self.history = result
-        if not pending and not any(key[0] == bucket for key in self.history):
+        # Only proposals and newly staged layers need another observation.
+        followup = pending.keys() | {layer for group, layer in self.history if group == bucket}
+        if followup:
+            self.followup[bucket] = frozenset(followup)
+        else:
+            self.followup.pop(bucket, None)
             self.remaining[bucket] = self.horizon - 1
         self.plans[bucket] = plans
         self.pending[bucket] = pending
@@ -537,7 +553,7 @@ class ResidentSplit:
         runtime.planner_extension.guard_normal_route_groups(selected, runtime.routed, runtime.home, runtime.slots, runtime.world,
                                                             runtime.normal_group_ranks_per_server)
         executor = runtime.normal_executor
-        executor.impl._probeep_resident_observer = (self, layer) if self.sample else None
+        executor.impl._probeep_resident_observer = (self, layer) if layer in self.sample_layers else None
         try:
             return executor(source, runtime.routed, weights)
         finally:
