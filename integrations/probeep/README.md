@@ -34,6 +34,79 @@ The EP8 default uses `profiles/s5000-ep8.json` with a four-use admission horizon
 
 For production, leave `--test-skew` unset. A `fake` dispatcher selected by the final SGLang configuration (including YAML) is rejected without that explicit test option. The planner capacity applies to the post-padding **batch rows per rank**, not to the length of an individual request. If a batch exceeds the compiled capacity on any EP rank, the group runs that layer on the native home experts without changing its logical routing.
 
+### Experimental persistent EP8 placement
+
+For a **test prefill worker** using the single-node configuration above, set
+`PROBEEP_EP8_RESIDENT_SPLIT=1 PROBEEP_NORMAL_ADMISSION_HORIZON=64` on all
+eight ranks before launch. This selects a different policy, not a new default.
+The horizon is measured in eligible batches in a size bucket, not requests or
+seconds. It controls copy amortization and reassessment, not a guarantee that a
+hotspot will last that long. Leave both overrides unset to restore the default
+policy on restart; use `--baseline` for the unhooked reference.
+
+This path requires the registered 256-expert, Top8 normal FP8 model with
+immutable weights and the default `PROBEEP_FUSED_NORMAL_ROUTES=1`.
+Set `PROBEEP_MUSA_REPLICA_SLOTS` to 8, 12 or 16 (default) on all ranks
+before loading. Smaller banks leave more memory for KV cache but cap the
+number of experts a destination can host per layer. This option changes
+the physical stride of the resident map, not the compiled counts planner.
+The policy samples original routes
+and actual padded work, confirms proposed moves on a second observation, then
+stages disjoint rank pairs across batches. The committed map supplies one
+candidate destination per expert for the current Top8 IDs. The native
+owner-group guard can still retain a token at home. The policy checks the
+realized peak again after staging. Short batches below the profile crossover
+use the original FFN after the root vote, with receive-buffer protection.
+Do not combine with synthetic skew, cross-server moves or another prefetcher.
+
+For MAX_LEN DP-attention prefill, the policy prices the original global
+token count per EP rank, while the planner capacity check still uses padded
+rows. An originally idle DP group can receive a fabricated request during
+padding. If its original token count and batch size were both zero and its
+original mode was IDLE, the group sends no local expert routes for that
+request. For a shorter active group, only the padding beyond the original
+token count on each verified contiguous attention-TP shard is masked.
+Every rank still runs dispatch, remote expert work and combine. The eight
+ranks must agree on the original length of every DP group before masking.
+Missing or inconsistent layout evidence keeps the original routes. Real
+tokens retain their TopK. The writer requires EP rank order to match the
+entire eight-rank world, not a subgroup.
+
+In the single-node EP8 experiment, a private Gloo group and a single MUSA
+writer stream prepare replicas. A first observation may stage **one** unused
+layer, never evicting a resident map. A second observation is still needed
+to admit a new route. A miss can consume bandwidth and slots; it must not
+redirect tokens. An already resident map may be reused across buckets if
+the full map passes the new batch's cost check. A confirmed replacement
+withdraws the layer from every bucket and waits for previous readers on the
+writer thread. While a write is pending, that layer runs native. Only an
+all-rank ready vote at a later batch boundary permits routing; writer failures
+stop the experiment. This does not support online weight updates.
+
+The same private queue gathers and prices the last complete sample after
+all ranks agree on its validity. While learning is in flight, the foreground
+uses only previously admitted routes and leaves the sample buffers untouched.
+A batch disagreement invalidates an outstanding result. Group creation is a
+one-time foreground cost; pricing and the sample's device fence are not.
+
+Each receiver imports one contiguous span per source and weight or scale
+component. Only explicitly requested experts in that span may be copied. All ranks
+must use the same IPC protocol. When a layer exhausts a rank's transfer
+budget, other layers can use spare endpoints in the same round. Pending
+layers keep their priority. Each round is limited to four layers and 16
+expert transfers per endpoint.
+
+`SGLANG_EP8_ROUTE_SAMPLE` reports the median across observed layers of
+peak-to-mean expert counts (sampled logical IDs) and rank loads (padded
+receive counts). These describe only sampled forwards.
+Check `SGLANG_EP8_RESIDENT_FILL` for speculative vs confirmed submissions,
+`SGLANG_EP8_RESIDENT_COMMIT` for copies and `writer_us` (rank-zero host
+transaction time, not foreground latency or routing admission), and `SGLANG_EP8_RESIDENT_STEP`
+for sampling and active layers. Report startup and staging separately from
+steady state. An active layer count alone is not a speedup or correctness
+test. Compare identical requests with fixed decode, including output quality,
+TTFT tails and time to recover the staging cost before rollout.
+
 ## Multi-node prefill
 
 For two eight-GPU nodes, build the planner with `NUM_NODES=2 DEEPEP_RANKS_PER_SERVER=8 make -C native` on each node. Set `DEEPEP_RANKS_PER_SERVER=8 PROBEEP_CROSS_SERVER_MIGRATION=1` on **all** prefill ranks. Launch with `--nnodes 2`, the correct `--node-rank` and `--dist-init-addr`, and TP/EP sizes matching the resulting world of 16. This selects the Python placement plan, derived destinations, direct peer transfer and the world-16 profile. `PROBEEP_NORMAL_ADMISSION_PROFILE` and `PROBEEP_NORMAL_HOT_GATE_TABLE` can override the calibration files. A run should establish rank agreement, actual weight bytes, ready publication, and consumption of the new placement. Merely starting both nodes is not a migration test.

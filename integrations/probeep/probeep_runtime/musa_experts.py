@@ -2031,7 +2031,8 @@ class MusaExpertRuntime:
             # collective. Retiring the optional IPC transport does not retire banks.
             self._normal_host_writer_failed = True
             if not result[1]:
-                torch.musa.synchronize(self.device)
+                if getattr(self, "resident_writer_group", None) is None:
+                    torch.musa.synchronize(self.device)
                 dist.barrier(group=self.normal_host_writer_group)
                 failure = None
                 try:

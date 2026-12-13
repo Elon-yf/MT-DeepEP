@@ -122,13 +122,15 @@ class ImmutableWeightIPC:
                  isolate_peer_streams=False,
                  destination_stream_copies=False,
                  open_sources=None,
-                 open_experts=None):
+                 open_experts=None,
+                 coalesce_experts=False):
         self.rank, self.world = dist.get_rank(), dist.get_world_size()
         if dist.get_backend(cpu_group) != 'gloo' or dist.get_world_size(cpu_group) != self.world:
             raise ValueError('weight IPC requires a full-world Gloo group')
         self.home, self.ranks_per_server = home, ranks_per_server
         self.cpu_group = cpu_group
         self.destination_stream_copies = destination_stream_copies
+        self.coalesce_experts = coalesce_experts
         sliced_by_expert = open_experts is not None
         # Complete all rank-local input validation before allocating an export credit.
         # Share failures at the same rendezvous so peers never advance alone.
@@ -138,6 +140,8 @@ class ImmutableWeightIPC:
                 raise ValueError('IPC requires complete nodes and positive home count')
             if isolate_peer_streams and destination_stream_copies:
                 raise ValueError('choose one IPC stream protocol')
+            if coalesce_experts and not (sliced_by_expert and destination_stream_copies):
+                raise ValueError('coalescing requires receiver-local expert IPC')
             self.home_weights = tuple(t.detach() for pair in home_weights for t in pair)
             self.replica_weights = tuple(t for pair in replica_weights for t in pair)
             if (not self.home_weights or len(self.home_weights) != len(self.replica_weights)
@@ -156,9 +160,12 @@ class ImmutableWeightIPC:
                     raise ValueError('IPC open_experts must match open_sources')
                 if any(e < 0 or e >= home for experts in open_experts.values() for e in experts):
                     raise ValueError('IPC expert slice outside the source home bank')
+                if coalesce_experts and (not all(open_experts.values()) or not all(t.is_contiguous() for t in self.home_weights)):
+                    raise ValueError('expert spans require nonempty requests and contiguous home banks')
             banks = tuple((tuple(t.shape[1:]), t.dtype, t.device.type) for t in self.home_weights)
             # Reject mixed workers before either wire protocol allocates any credits.
-            protocol = (ranks_per_server, home, sliced_by_expert, destination_stream_copies, isolate_peer_streams, banks, 2)
+            protocol = (ranks_per_server, home, sliced_by_expert, destination_stream_copies, isolate_peer_streams, banks,
+                        3 if coalesce_experts else 2)
             request = open_experts if sliced_by_expert else open_sources
             descriptor = (self.rank, host, protocol, request, None)
         except Exception as exc:
@@ -198,7 +205,17 @@ class ImmutableWeightIPC:
         # Export only the source-local expert slices this layer can consume.
         # Importing a full home bank per layer consumes enough device virtual
         # address space to OOM after roughly thirty MoE layers.
-        if self.owners_by_expert:
+        if self.coalesce_experts:
+            # One storage credit per part and receiver. The lower endpoint is
+            # also the expert index used to recover the native pointer base.
+            self.exported_slices = {}
+            exports = {}
+            for dst, experts in consumer_experts.items():
+                lo, end = experts[0], experts[-1] + 1
+                span = tuple(t[lo:end] for t in self.home_weights)
+                self.exported_slices[dst] = span
+                exports[dst] = {lo: tuple(export(t) for t in span)}
+        elif self.owners_by_expert:
             requested_experts = sorted({expert for experts in consumer_experts.values() for expert in experts})
             # Export views of the home bank itself.  The consumer recovers the
             # owner base as `slice_ptr - expert * slice_bytes` and rejects
@@ -253,10 +270,18 @@ class ImmutableWeightIPC:
                 self.owners = {
                     src: {
                         expert: tuple(consume(h, src) for h in gathered[src][self.rank][expert])
-                        for expert in self.open_experts[src]
+                        for expert in (self.open_experts[src][:1] if self.coalesce_experts else self.open_experts[src])
                     }
                     for src in open_sources
                 }
+                if self.coalesce_experts:
+                    for src, experts in self.open_experts.items():
+                        parts = self.owners[src][experts[0]]
+                        width = experts[-1] - experts[0] + 1
+                        if len(parts) != len(self.home_weights) or any(
+                                h.tensor.shape != (width, *t.shape[1:]) or h.tensor.dtype != t.dtype or not h.tensor.is_contiguous()
+                                for h, t in zip(parts, self.home_weights)):
+                            raise ValueError('peer expert span does not match the home bank')
             else:
                 self.owners = {src: tuple(consume(h, src) for h in gathered[src][self.rank]) for src in open_sources}
         finally:
@@ -329,6 +354,15 @@ class ImmutableWeightIPC:
         index = index.clamp(0, self.world * self.home - 1)
         return valid & self.expert_allowlist[index]
 
+    def _expert_sources(self, owner, local_expert):
+        if self.coalesce_experts:
+            experts = self.open_experts[owner]
+            if local_expert not in experts:
+                raise ValueError("expert not admitted in peer span")
+            lo = experts[0]
+            return tuple(handle.tensor[local_expert - lo] for handle in self.owners[owner][lo])
+        return tuple(handle.tensor for handle in self.owners[owner][local_expert])
+
     def copy_local(self, transfers):
         binding = getattr(self, "normal_bank_binding", None)
         if binding is not None:
@@ -353,7 +387,7 @@ class ImmutableWeightIPC:
             if owner == self.rank:
                 sources = self.home_weights
             elif self.owners_by_expert:
-                sources = tuple(handle.tensor for handle in self.owners[owner][local_expert])
+                sources = self._expert_sources(owner, local_expert)
             else:
                 sources = tuple(handle.tensor for handle in self.owners[owner])
             if self.destination_stream_copies and owner != self.rank:
