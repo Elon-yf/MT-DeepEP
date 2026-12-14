@@ -46,13 +46,13 @@ policy on restart; use `--baseline` for the unhooked reference.
 
 This path requires the registered 256-expert, Top8 normal FP8 model with
 immutable weights and the default `PROBEEP_FUSED_NORMAL_ROUTES=1`.
-Set `PROBEEP_MUSA_REPLICA_SLOTS` to 8, 12 or 16 (default) on all ranks
+Set `PROBEEP_MUSA_REPLICA_SLOTS` to 6, 8, 12 or 16 (default) on all ranks
 before loading. Smaller banks leave more memory for KV cache but cap the
 number of experts a destination can host per layer. This option changes
 the physical stride of the resident map, not the compiled counts planner.
 The policy samples original routes and actual padded work, confirms
 proposed moves on a second observation, then
-stages disjoint rank pairs across batches. The committed map supplies one
+stages rank pairs across batches. The committed map supplies one
 candidate destination per expert for the current Top8 IDs. The native
 owner-group guard can still retain a token at home. For both new and
 resident maps, count a sampled token once per receiving rank, even when it
@@ -68,6 +68,15 @@ instead of keeping all layers in sampling mode. Short batches
 below the profile crossover use the original FFN after the root vote, with
 receive-buffer protection.
 Do not combine with synthetic skew, cross-server moves or another prefetcher.
+
+The experimental six-slot bank reserves 25% less replica storage than eight
+slots, not 25% less total model memory. A source can use two receivers for
+different experts. Each receiver serves just one source and cannot itself
+send replicas. When a token needs experts from the same source on different
+receivers, that entire group stays at home. The planner prices the reduction
+in the maximum padded rank load against all copies, including both receivers.
+Wider banks retain the original one-to-one matching. Validate six slots on
+the target device before rollout. Storage savings alone do not establish TTFT.
 
 For MAX_LEN DP-attention prefill, the policy prices the original global
 token count per EP rank, while the planner capacity check still uses padded

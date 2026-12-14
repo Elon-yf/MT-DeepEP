@@ -1,6 +1,6 @@
 """EP8 prefill: price persistent rank tails from completed DeepEP dispatches."""
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import logging
 import time
 
@@ -28,18 +28,29 @@ class Move:
 @dataclass(frozen=True)
 class Split:
     moves: tuple[Move, ...]
+    credits: tuple[int, ...] = field(init=False, repr=False, compare=False)
 
     def __post_init__(self):
-        used = set()
+        sources, destinations, experts = [], set(), set()
+        credits = [0] * 8
         for move in self.moves:
             if not 0 < len(move.experts) <= 16 or len(set(move.experts)) != len(move.experts):
                 raise ValueError("invalid replica group")
-            pair = {move.source, move.destination}
-            if (len(pair) != 2 or used & pair or min(pair) < 0 or max(pair) >= 8 or any(e // 32 != move.source for e in move.experts)):
-                raise ValueError("resident pairs must have disjoint endpoints and one owner")
-            used.update(pair)
-        if not used:
+            if (not 0 <= move.source < 8 or not 0 <= move.destination < 8 or move.destination in destinations
+                    or experts.intersection(move.experts) or any(e // 32 != move.source for e in move.experts)):
+                raise ValueError("resident moves require unique destinations and distinct experts from one owner")
+            sources.append(move.source)
+            destinations.add(move.destination)
+            experts.update(move.experts)
+            credits[move.source] += len(move.experts)
+            credits[move.destination] += len(move.experts)
+            if sources.count(move.source) > 2 or credits[move.source] > 16:
+                raise ValueError("resident source exceeds fanout or transfer budget")
+        if not destinations.isdisjoint(sources):
+            raise ValueError("a resident source cannot be a destination")
+        if not sources:
             raise ValueError("empty resident split")
+        object.__setattr__(self, "credits", tuple(credits))
 
     def request(self, replicas: int = 16) -> list[list[int]]:
         rows = [[-1] * replicas for _ in range(8)]
@@ -95,8 +106,8 @@ class ResidentSplit:
     """One EP vote per root. History selects weights, never token routes."""
 
     def __init__(self, costs: dict, horizon: int, alignment: int, *, prefetch=False, replicas: int = 16):
-        if replicas not in (8, 12, 16):
-            raise ValueError("resident EP8 banks require 8, 12 or 16 replica slots")
+        if replicas not in (6, 8, 12, 16):
+            raise ValueError("resident EP8 banks require 6, 8, 12 or 16 replica slots")
         self.replicas = replicas
         self.width = 32 + replicas
         self.horizon = max(1, horizon)
@@ -124,7 +135,7 @@ class ResidentSplit:
         self.discard_learning = False
         # Preserve the vote width. A negative policy tag cannot match the old
         # non-negative per-route price during a mixed-version restart.
-        settings = (self.horizon, self.tile, self.copy_ms, self.row_ms, -3, self.margin, self.minimum, prefetch)
+        settings = (self.horizon, self.tile, self.copy_ms, self.row_ms, -4 if replicas == 6 else -3, self.margin, self.minimum, prefetch)
         bits = np.asarray(settings, dtype=np.float64).view(np.int64)
         self.settings = torch.from_numpy(np.stack((bits, ~bits), axis=1).reshape(-1))
         self.header = torch.empty(29, device="cpu", dtype=torch.int64)
@@ -164,6 +175,13 @@ class ResidentSplit:
             self.rows[layer_id, :width] = counts
             self.rows[layer_id, width:] = 0
 
+    def _prefix_work(self, rows, ids, frequencies, src, dst, order):
+        lanes, deliveries = movable_counts(ids, src, dst, order)
+        moved = lanes * rows[src, order % 32].astype(np.int64) // frequencies[order].clip(min=1)
+        saved = (moved // self.tile).sum(axis=1) * self.tile
+        added = ((moved + self.tile - 1) // self.tile).sum(axis=1) * self.tile
+        return saved, added, deliveries
+
     def _proposal(self, rows, ids, previous, *, resident=False):
         loads = rows.sum(axis=1, dtype=np.int64)
         peak = loads.max()
@@ -171,6 +189,8 @@ class ResidentSplit:
             return None
         frequencies = np.bincount(ids[ids >= 0], minlength=256)
         receivers = receiver_counts(ids)
+        if self.replicas == 6:
+            return self._compact(rows, ids, previous, resident, loads, frequencies, receivers)
         peak_receiver = receivers.max()
         ranks = np.argsort(-loads, kind="stable")
         pairs = [(int(ranks[i]), int(ranks[-1 - i])) for i in range(4)]
@@ -188,11 +208,7 @@ class ResidentSplit:
             orders.append(order)
             if not resident and (loads[src] - loads[dst]) * self.row_ms <= self.margin:
                 continue
-            demand = rows[src, order % 32].astype(np.int64)
-            lanes, deliveries = movable_counts(ids, src, dst, order)
-            moved = lanes * demand // frequencies[order].clip(min=1)
-            saved = (moved // self.tile).sum(axis=1) * self.tile
-            added = ((moved + self.tile - 1) // self.tile).sum(axis=1) * self.tile
+            saved, added, deliveries = self._prefix_work(rows, ids, frequencies, src, dst, order)
             # Every closed group replaces one receiver. Pairs are disjoint, so
             # bounding each destination also bounds the whole map's receive peak.
             tail = np.maximum(loads[src] - saved, loads[dst] + added)
@@ -214,6 +230,57 @@ class ResidentSplit:
             return None
         sizes = cost[best].argmin(axis=1)
         return Split(tuple(Move(dst, tuple(map(int, order[:n]))) for (_, dst), order, n in zip(pairs, orders, sizes) if n))
+
+    def _compact(self, rows, ids, previous, resident, loads, frequencies, receivers):
+        # Each receiver is exclusive. Two destinations can drain the same
+        # source because a group spanning both expert sets stays at home.
+        peak, limit = loads.max(), receivers.max()
+        moves, used, sources, destinations = [], set(), [], set()
+        best, plan = self.margin, None
+        for i in range(len(previous.moves) if previous else 7):
+            move = previous.moves[i] if previous else None
+            src = move.source if move else int(loads.argmax())
+            if src in destinations or sources.count(src) == 2:
+                break
+            if move:
+                order = np.asarray(move.experts)
+            else:
+                ranked = src * 32 + np.argsort(-rows[src, :32], kind="stable")
+                order = np.array([e for e in ranked if e not in used][:self.replicas])
+            other = max(loads[r] for r in range(8) if r != src)
+            choice = None
+            for dst in [move.destination] if move else range(8):
+                if dst == src or dst in sources or dst in destinations:
+                    continue
+                saved, added, deliveries = self._prefix_work(rows, ids, frequencies, src, dst, order)
+                tail = np.maximum(loads[src] - saved, loads[dst] + added)
+                for j in [len(order) - 1] if move else range(len(order)):
+                    if receivers[dst] + deliveries[j] > limit:
+                        break
+                    n = j + 1
+                    copy_cost = 0 if resident else (len(used) + n) * self.copy_ms / self.horizon
+                    # Continue with the best local relief, but stop at the
+                    # cheapest global peak. An exact hit needs the entire map.
+                    option = (tail[j] * self.row_ms + copy_cost, n, dst, saved[j], added[j])
+                    if choice is None or option < choice:
+                        choice = option
+                    gain = (peak - max(other, tail[j])) * self.row_ms - copy_cost
+                    if gain > best and (not resident or i + 1 == len(previous.moves)):
+                        best = gain
+                        plan = (*moves, Move(dst, tuple(map(int, order[:n]))))
+            if choice is None:
+                break
+            _, n, dst, saved, added = choice
+            if not move and (not saved or loads[dst] + added >= loads[src]):
+                break
+            loads[src] -= saved
+            loads[dst] += added
+            sources.append(src)
+            destinations.add(dst)
+            move = Move(dst, tuple(map(int, order[:n])))
+            moves.append(move)
+            used.update(move.experts)
+        return Split(plan) if plan else None
 
     def update(self, bucket: int, layer: int, rows: np.ndarray, active: Split | None, ids: np.ndarray | None) -> Split | None:
         return self._price(rows, active, ids, self.history, (bucket, layer), self.filled.get(layer))
@@ -403,13 +470,12 @@ class ResidentSplit:
                         self.staging[layer] = split
                         break
             return
-        # Limit both IPC setup count and endpoint pressure. Disjoint pairs
-        # share a round, but each layer's transaction remains indivisible.
+        # Limit IPC setup count and total pressure on each endpoint.
         budget = [16] * 8
         activated = 0
         for layer, split in tuple(pending.items()):
             hit = self.filled.get(layer) == split
-            if not hit and any(len(m.experts) > min(budget[m.source], budget[m.destination]) for m in split.moves):
+            if not hit and any(n > b for n, b in zip(split.credits, budget)):
                 # Keep blocked layers first in line for the next fresh budget.
                 continue
             if self.writer is not None and not hit:
@@ -431,9 +497,7 @@ class ResidentSplit:
                 self.plans[self.bucket][layer] = pending.pop(layer)
                 if hit:
                     continue
-            for move in split.moves:
-                budget[move.source] -= len(move.experts)
-                budget[move.destination] -= len(move.experts)
+            budget = [b - n for b, n in zip(budget, split.credits)]
             activated += 1
             if activated == 4:
                 break

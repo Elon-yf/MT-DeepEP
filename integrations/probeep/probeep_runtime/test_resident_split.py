@@ -578,7 +578,7 @@ def test_committed_slots_only():
         route_table(cache, split, cache.generation - 1)
 
 
-@pytest.mark.parametrize("replicas", [8, 12, 16])
+@pytest.mark.parametrize("replicas", [6, 8, 12, 16])
 def test_physical_bank_width(replicas):
     owner = policy(replicas)
     width = 32 + replicas
@@ -595,6 +595,53 @@ def test_physical_bank_width(replicas):
     rows = demand()[:, :width]
     assert owner.update(12, 1, rows, None, sample()) is None
     assert owner.update(12, 1, rows, None, sample()) == Split((Move(5, (100, )), ))
+
+
+def test_compact_fanout_requires_confirmation_and_disjoint_token_groups():
+    owner = policy(6, horizon=64)
+    rows = np.zeros((8, 38), dtype=np.int64)
+    rows[:, :32] = 256
+    rows[0, :12] = 1792
+    ids = np.full((120, 8), -1, dtype=np.int32)
+    ids[:, 0] = np.arange(120) % 12
+    assert owner.update(12, 1, rows, None, ids) is None
+    split = owner.update(12, 1, rows, None, ids)
+    assert split == Split((Move(1, (0, 1, 2, 3, 4)), Move(2, (5, ))))
+    cache = ReplicaCache(8, 32, 6)
+    cache.commit(cache.prepare([[-1] * 6 for _ in range(8)], 0))
+    update = cache.prepare(split.request(6), 0)
+    with pytest.raises(RuntimeError, match="uncommitted"):
+        route_table(cache, split, cache.generation)
+    cache.commit(update)
+    assert route_table(cache, split, cache.generation)[:6] == [70, 71, 72, 73, 74, 108]
+    owner.filled[1] = split
+    owner.copy_ms = 1000
+    assert owner.update(12, 1, rows, None, ids) == split
+    # Both destinations would split the same owner's BF16 partial.
+    ids[:, :2] = [0, 5]
+    for move in split.moves:
+        lanes, deliveries = movable_counts(ids, 0, move.destination, np.array(move.experts))
+        assert not lanes.any() and not deliveries.any()
+    assert owner.update(12, 1, rows, None, ids) is None
+
+
+def test_fanout_debits_the_shared_source_once_per_expert():
+    owner = policy(6)
+    owner.bucket = 12
+    first = Split((Move(1, tuple(range(6))), Move(2, tuple(range(6, 12)))))
+    second = Split((Move(3, (12, 13, 14)), Move(4, (15, 16, 17))))
+    owner.plans = {12: {}}
+    owner.pending = {12: {1: first, 2: second}}
+    owner._activate()
+    assert owner.plans[12] == {1: first} and owner.pending[12] == {2: second}
+    owner._activate()
+    assert owner.plans[12] == {1: first, 2: second}
+    with pytest.raises(ValueError, match="distinct experts"):
+        Split((Move(1, (0, )), Move(2, (0, ))))
+    with pytest.raises(ValueError, match="fanout"):
+        Split((*first.moves, Move(3, (12, ))))
+    with pytest.raises(ValueError, match="budget"):
+        Split((Move(1, tuple(range(16))), Move(2, (16, ))))
 
 
 def test_narrow_bank_rejects_overflow_and_rank_disagreement(monkeypatch):
