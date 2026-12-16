@@ -2031,7 +2031,8 @@ class MusaExpertRuntime:
             # collective. Retiring the optional IPC transport does not retire banks.
             self._normal_host_writer_failed = True
             if not result[1]:
-                torch.musa.synchronize(self.device)
+                if getattr(self, "resident_writer_group", None) is None:
+                    torch.musa.synchronize(self.device)
                 dist.barrier(group=self.normal_host_writer_group)
                 failure = None
                 try:
@@ -4421,20 +4422,6 @@ class MusaExpertRuntime:
         """
         if not getattr(self, "normal_cross_server_enabled", False):
             return False
-        # The benchmark's no-admit arm is a true single-variable control: it
-        # must stay on the ordinary ProbeEP executor while forbidding replica
-        # admission.  Leaving the cross capability armed here made the
-        # no-admit arm enter an empty cross-server publish collective after its
-        # FFN consumer, which could deadlock the first timed A cell even though
-        # no bytes were supposed to move.  Read the control-plane state at the
-        # same layer boundary as the migration switch so all ranks select the
-        # same data plane and collective sequence.
-        try:
-            from . import benchmark_toggle
-            if benchmark_toggle.admission_disabled():
-                return False
-        except (ImportError, RuntimeError):
-            pass
         return cross_server_migration_switch() == "1"
 
     def uses_cross_server_now(self):

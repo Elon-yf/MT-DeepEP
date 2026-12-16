@@ -1320,11 +1320,6 @@ def admit_normal_replicas(cache,
     # fan-out of a cross-machine plan: sixteen rounds priced as one.
     horizon = relief_horizon_of(costs)
     admit_disabled = os.environ.get("PROBEEP_NORMAL_ADMIT_DISABLE") == "1"
-    try:
-        from . import benchmark_toggle
-        admit_disabled = admit_disabled or benchmark_toggle.admission_disabled()
-    except (ImportError, RuntimeError):
-        pass
     if admit_disabled and fast_empty:
         # The no-admit arm is an owner-only control.  Do not run the complete
         # candidate search merely to discard its result below: on a large
