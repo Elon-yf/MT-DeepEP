@@ -370,22 +370,9 @@ _install_mimo_audio_remap_compat()
 def _install_musa_topk_scope_compat():
     from sglang.srt.layers.moe import topk as topk_module
 
-    source_path = Path(topk_module.__file__)
-    source = source_path.read_text()
-    marker = "    moe_fused_gate = globals().get(\"moe_fused_gate\")\n"
-    signature = ") -> Tuple[torch.Tensor, torch.Tensor]:\n"
-    if marker not in source:
-        function_start = source.find("def biased_grouped_topk_gpu(")
-        if function_start < 0:
-            return
-        signature_end = source.find(signature, function_start)
-        if signature_end < 0:
-            return
-        signature_end += len(signature)
-        source = source[:signature_end] + marker + source[signature_end:]
-        source_path.write_text(source)
-
-    original = topk_module.biased_grouped_topk_gpu
+    original = getattr(topk_module, "biased_grouped_topk_gpu", None)
+    if original is None:
+        return
 
     def fixed(
         hidden_states,
@@ -446,7 +433,7 @@ def _install_breakable_moe_gate_contract():
         return
 
     def capture_stub(*args, **kwargs):
-        gating_output = args[1] if len(args) > 1 else kwargs["gating_output"]
+        gating_output = args[0] if args else kwargs["gating_output"]
         topk = args[4] if len(args) > 4 else kwargs["topk"]
         shape = (gating_output.shape[0], int(topk))
         return (
