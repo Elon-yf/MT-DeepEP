@@ -28,7 +28,6 @@ from . import trace
 from . import hot_gate_ema
 from . import hot_gate_endogenous
 from . import hot_gate_key
-from . import layer_dump
 from . import official_path_trace
 from .placement_reuse import (current_batch_placement_execution, BatchPlacementRegistry, normal_root_shape_key,
                               install_model_runner_batch_registration)
@@ -1559,10 +1558,51 @@ def _install_deepep_auto_qps_override():
 class _NormalRootForward:
     forward_batch: object
     generation: int | None = None
-    precision_receipt: dict | None = None
-    precision_identity: dict | None = None
     admission_search_cache: object | None = None
     normal_proposal: object | None = None
+    resident_layers: tuple = ()
+    resident_policy: object = None
+    idle_topk: object = None
+    valid_rows: int | None = None
+
+    def resident_rows(self, topk, rank, layout) -> list[int] | None:
+        """Match ForwardBatch's contiguous attention-TP split before MAX_LEN padding."""
+        batch = self.forward_batch
+        tokens = topk.topk_ids.shape[0]
+        original = self._cpu_int_list(getattr(batch, "original_global_num_tokens_cpu", None))
+        padding = getattr(batch, "dp_padding_mode", None)
+        if (not original or len(original) not in (2, 4, 8) or min(original) < 0 or not any(original)
+                or getattr(batch, "spec_info", None) is not None or padding is None or not padding.is_max_len()):
+            return None
+        tp = 8 // len(original)
+        dp, lane = divmod(rank, tp)
+        padded = self._cpu_int_list(getattr(batch, "global_num_tokens_cpu", None))
+        if layout != (dp, lane, tp) or padded != [tokens * tp] * len(original) or max(original) > tokens * tp:
+            return None
+        if original[dp] == 0:
+            mode = getattr(batch, "_original_forward_mode", None)
+            if mode is None or not mode.is_idle() or getattr(batch, "_original_batch_size", None) != 0:
+                return None
+        elif (getattr(batch, "forward_mode", None) is None or not batch.forward_mode.is_extend()
+              or getattr(batch, "num_token_non_padded_cpu", None) != original[dp]):
+            return None
+        rows = max(0, original[dp] - lane * tokens)
+        if rows == 0:
+            # Empty origins still dispatch and compute other ranks' experts.
+            self.idle_topk = topk._replace(topk_ids=torch.full_like(topk.topk_ids, -1),
+                                           topk_weights=torch.zeros_like(topk.topk_weights),
+                                           router_logits=None)
+        elif rows < tokens:
+            self.valid_rows = rows
+        return original
+
+    def resident_topk(self, topk):
+        if self.idle_topk is not None:
+            return self.idle_topk
+        if self.valid_rows is not None:
+            # This layer owns the fresh router output. DeepEP ignores -1 IDs.
+            topk.topk_ids[self.valid_rows:].fill_(-1)
+        return topk
 
     def begin_normal(self):
         global _normal_root_generation_epoch
@@ -1579,96 +1619,20 @@ class _NormalRootForward:
             value = value.tolist()
         return list(value) if type(value) in (list, tuple) and all(type(x) is int for x in value) else None
 
-    def begin_precision(self, expected_layer_ids, expected_layer_ids_source):
-        numbers = getattr(self.forward_batch, "top_logprobs_nums", None)
-        if type(numbers) not in (list, tuple) or not any(type(x) is int and x == 20 for x in numbers):
-            return None
-        from probeep_runtime import benchmark_toggle, official_path_trace
-        identity = benchmark_toggle.precision_entry_identity()
-        if identity is None:
-            return None
-        from sglang.srt.layers.dp_attention import get_attention_dp_rank
-        self.precision_identity = dict(identity)
-        current_size = getattr(self.forward_batch, "batch_size", None)
-        original_size = getattr(self.forward_batch, "_original_batch_size", None)
-        size = current_size if original_size is None else original_size
-        self.precision_receipt = dict(schema_version=1,
-                                      server_epoch=identity["epoch"],
-                                      arm_token=identity["token"],
-                                      rank=identity["rank"],
-                                      entry_batch_size=size if type(size) is int else None,
-                                      entry_current_batch_size=current_size if type(current_size) is int else None,
-                                      entry_seq_lens=self._cpu_int_list(getattr(self.forward_batch, "seq_lens_cpu", None)),
-                                      entry_global_num_tokens_cpu=self._cpu_int_list(
-                                          getattr(self.forward_batch, "global_num_tokens_cpu", None)),
-                                      dp_rank=get_attention_dp_rank(),
-                                      top_logprobs_nums=self._cpu_int_list(numbers),
-                                      request_ids=None,
-                                      identity_scope="exclusive_precision_arm_window_not_model_RID",
-                                      expected_layer_ids=None if expected_layer_ids is None else list(expected_layer_ids),
-                                      expected_layer_ids_source=expected_layer_ids_source,
-                                      observed_layers=[],
-                                      scope="CPU_reported_padded_rows_after_FFN_combine_submission_not_GPU_completion")
-        return official_path_trace.begin_precision_forward(self)
-
-    def note_precision_dispatch(self, record):
-        self.precision_receipt["observed_layers"].append(record)
-
-    def finish_precision(self):
-        if self.precision_receipt is None:
-            return
-        from probeep_runtime import benchmark_toggle
-        receipt = self.precision_receipt
-        expected, observed = receipt["expected_layer_ids"], receipt["observed_layers"]
-        seen = [row["layer"] for row in observed]
-        reason = None
-        if (not expected or any(type(layer) is not int or layer < 0 for layer in expected) or len(set(expected)) != len(expected)
-                or receipt["expected_layer_ids_source"] not in ("model_module_registry", "certificate_manifest")):
-            reason = "missing_authoritative_model_layers"
-        elif any(type(layer) is not int for layer in seen):
-            reason = "missing_or_invalid_layer_identity"
-        elif len(set(seen)) != len(seen) or set(seen) != set(expected):
-            reason = "missing_or_duplicate_layer_coverage"
-        elif any(not row["valid"] or row["rank"] != receipt["rank"] or type(row["world"]) is not int or row["world"] < 1
-                 for row in observed):
-            reason = "missing_or_invalid_CPU_dispatch_counts"
-        elif (type(self.generation) is not int or self.generation < 1 or type(receipt["entry_batch_size"]) is not int
-              or receipt["entry_batch_size"] < 1 or type(receipt["dp_rank"]) is not int or receipt["entry_seq_lens"] is None
-              or receipt["entry_global_num_tokens_cpu"] is None or receipt["top_logprobs_nums"] is None
-              or any(number != 20 for number in receipt["top_logprobs_nums"])):
-            reason = "missing_root_or_batch_identity"
-        receipt.update(root_generation=self.generation,
-                       receipt_key=[receipt["server_epoch"], receipt["arm_token"], receipt["rank"], self.generation],
-                       coverage_valid=reason is None,
-                       coverage_reason=reason,
-                       received_home_padded_rows=sum(row["home_padded_rows"] for row in observed) if reason is None else None,
-                       received_replica_padded_rows=sum(row["replica_padded_rows"] for row in observed) if reason is None else None)
-        if self.admission_search_cache is not None:
-            receipt["admission_search_cache"] = self.admission_search_cache.report()
-        benchmark_toggle.ack_precision_forward(self.precision_identity, receipt)
-
 
 def current_normal_root_forward():
     return _normal_root_forward_context.get()
 
 
 @contextmanager
-def normal_root_forward_scope(forward_batch, *, expected_layer_ids=None, expected_layer_ids_source=None):
+def normal_root_forward_scope(forward_batch, *, expected_layer_ids=None):
     if current_normal_root_forward() is not None:
         raise RuntimeError("normal root forward cannot be nested")
-    root = _NormalRootForward(forward_batch)
-    precision_token = root.begin_precision(expected_layer_ids, expected_layer_ids_source)
+    root = _NormalRootForward(forward_batch, resident_layers=tuple(expected_layer_ids or ()))
     token = _normal_root_forward_context.set(root)
     try:
         yield root
-    except BaseException:
-        raise
-    else:
-        root.finish_precision()
     finally:
-        if precision_token is not None:
-            from probeep_runtime import official_path_trace
-            official_path_trace.end_precision_forward(precision_token)
         _normal_root_forward_context.reset(token)
 
 
@@ -1941,7 +1905,8 @@ def install_normal_weight_banks(replicas):
         return
 
     # Only the eager, immediate-alias configuration has been measured on MUSA.
-    if replicas == 16 and not lazy and not defer_alias and getattr(torch.version, "musa", None):
+    if (replicas == 16 or os.environ.get("PROBEEP_EP8_RESIDENT_SPLIT") == "1") and not lazy and not defer_alias and getattr(
+            torch.version, "musa", None):
         from sglang.srt.layers import deep_gemm_wrapper
         from sglang.srt.layers.moe.utils import get_moe_runner_backend
 
@@ -2373,6 +2338,10 @@ def _install_normal_receive_consumers(dispatcher):
             values.record_stream(consumer)
             if output.hidden_states_scale is not None:
                 output.hidden_states_scale.record_stream(consumer)
+        observer = getattr(self, "_probeep_resident_observer", None)
+        if observer is not None:
+            policy, layer_id = observer
+            policy.observe(layer_id, getattr(output, "num_recv_tokens_per_expert", None))
         return output
 
     @functools.wraps(original_combine_a) if original_combine_a is not None else (lambda fn: fn)
@@ -2635,15 +2604,19 @@ class OfficialNormalExecutor:
             from .musa_weight_ipc import ImmutableWeightIPC
             if runtime.packed_replica_transfer:
                 raise ValueError("weight IPC and packed replica transfer are mutually exclusive")
+            ipc_group = getattr(runtime, "resident_writer_group", None)
+            if ipc_group is None:
+                ipc_group = get_tp_group().cpu_group
             runtime.weight_ipc = ImmutableWeightIPC(*runtime.fp8_transfer_banks,
                                                     runtime.home,
-                                                    get_tp_group().cpu_group,
+                                                    ipc_group,
                                                     ranks_per_server=runtime.normal_group_ranks_per_server,
                                                     isolate_peer_streams=os.environ.get("PROBEEP_MUSA_IPC_PEER_STREAMS") == "1",
                                                     destination_stream_copies=os.environ.get("PROBEEP_MUSA_IPC_DST_STREAM") == "1",
                                                     open_sources=getattr(runtime, "normal_weight_ipc_sources", None),
-                                                    open_experts=getattr(runtime, "normal_weight_ipc_experts", None))
-            runtime.normal_ipc_cpu_group = get_tp_group().cpu_group
+                                                    open_experts=getattr(runtime, "normal_weight_ipc_experts", None),
+                                                    coalesce_experts=os.environ.get("PROBEEP_EP8_RESIDENT_SPLIT") == "1")
+            runtime.normal_ipc_cpu_group = ipc_group
             print("SGLANG_NORMAL_WEIGHT_IPC " + json.dumps(
                 dict(layer=layer_id,
                      rank=runtime.rank,
@@ -2699,7 +2672,6 @@ class OfficialNormalExecutor:
             ids = topk.topk_ids.to(torch.int64)
             event = Buffer.capture() if self.impl.async_finish else None
             prepared = packed, ids, topk.topk_weights, event
-        layer_dump.observe_dispatch_stage("dispatch_a", prepared)
         return prepared
 
     def prepare_input(self, source, route_ids, route_weights):
@@ -2736,7 +2708,6 @@ class OfficialNormalExecutor:
         if self.prepared_input is None:
             topk = self.topk_output(topk_weights=route_weights, topk_ids=route_ids, router_logits=None)
             dispatch = self.impl.dispatch_b(*self._dispatch_a(source, topk))
-            layer_dump.observe_dispatch_stage("dispatch_b", dispatch)
         else:
             from deep_ep import Buffer
 
@@ -2749,9 +2720,6 @@ class OfficialNormalExecutor:
             # are final, on the same runtime stream as input preparation.
             previous_event = Buffer.capture() if self.impl.async_finish else None
             dispatch = self.impl.dispatch_b(packed, ids, route_weights, previous_event)
-            layer_dump.observe_dispatch_stage("dispatch_b", dispatch)
-        if layer_dump.executor_capture_active():
-            layer_dump.observe_executor_boundary("dispatch_received", {"dispatch": dispatch, "handle": self.impl.handle})
         official_path_trace.dispatch_observed(runtime, getattr(dispatch, "num_recv_tokens_per_expert", None))
         mark_event("dispatch_done")
         mark_event("wait_start")
@@ -2771,12 +2739,7 @@ class OfficialNormalExecutor:
                 consumer = binding.begin_consumer(runtime)
             combine = self.runner.run(dispatch, self.quant_info)
             mark_event("ffn_done")
-            if layer_dump.executor_capture_active():
-                layer_dump.observe_executor_boundary("before_native_combine", combine)
             result = self.impl.combine_b(*self.impl.combine_a(*combine))
-            official_path_trace.dispatch_observed(runtime, getattr(dispatch, "num_recv_tokens_per_expert", None), True)
-            if layer_dump.executor_capture_active():
-                layer_dump.observe_executor_boundary("after_native_combine", result)
         finally:
             try:
                 if consumer is not None:
@@ -3330,14 +3293,7 @@ def _install_fake_skew():
     return sglang_fake_skew
 
 
-def install_normal_model_batch_registration(states,
-                                            layer_type,
-                                            *,
-                                            is_extend,
-                                            graph_active,
-                                            arm_for_batch=None,
-                                            runner_type=None,
-                                            group_provider=None):
+def install_normal_model_batch_registration(states, layer_type, *, is_extend, graph_active, runner_type=None, group_provider=None):
     import functools
     if runner_type is None:
         from sglang.srt.model_executor.model_runner import ModelRunner
@@ -3377,8 +3333,6 @@ def install_normal_model_batch_registration(states,
             if graph_active() or not is_extend():
                 return original(input_ids, positions, forward_batch, *args, **kwargs)
             batch_id = note_normal_forward_batch(forward_batch)
-            if arm_for_batch is not None and arm_for_batch(batch_id) != "probeep":
-                return original(input_ids, positions, forward_batch, *args, **kwargs)
             key = normal_root_shape_key(input_ids, positions, forward_batch)
             result = registry.run(batch_id, original, input_ids, positions, forward_batch, *args, shape_key=key, **kwargs)
             # The root-registration unit tests execute this function from a
@@ -3401,41 +3355,15 @@ def install_normal_model_batch_registration(states,
                       flush=True)
             return result
 
-        if os.environ.get("PROBEEP_NORMAL_LAYER_DUMP_DEFERRED", "0") == "1":
-            from probeep_runtime.sglang_deferred_trace import prepare_model_trace, root_capture_eligible
-
-            trace = prepare_model_trace(runner, registry.modules)
-            if trace is None:
-                raise RuntimeError("deferred trace preparation did not provide its root owner")
-
-            @functools.wraps(registered_root)
-            def traced_root(input_ids, positions, forward_batch, *args, **kwargs):
-                if runner.model is not model:
-                    raise RuntimeError("root model changed without batch manifest registration")
-                if graph_active() or not is_extend():
-                    return registered_root(input_ids, positions, forward_batch, *args, **kwargs)
-                batch_id = note_normal_forward_batch(forward_batch)
-                return trace.run(lambda: registered_root(input_ids, positions, forward_batch, *args, **kwargs),
-                                 batch_id=batch_id,
-                                 capture_eligible=root_capture_eligible(input_ids, positions, forward_batch),
-                                 root_shape_key=normal_root_shape_key(input_ids, positions, forward_batch))
-
-            model.forward = traced_root
-        else:
-            model.forward = registered_root
-        registered_body = model.forward
-
-        @functools.wraps(registered_body)
+        @functools.wraps(registered_root)
         def generation_root(input_ids, positions, forward_batch, *args, **kwargs):
             if graph_active():
-                return registered_body(input_ids, positions, forward_batch, *args, **kwargs)
-            with normal_root_forward_scope(forward_batch,
-                                           expected_layer_ids=registry.manifest.layers,
-                                           expected_layer_ids_source="certificate_manifest") as root:
+                return registered_root(input_ids, positions, forward_batch, *args, **kwargs)
+            with normal_root_forward_scope(forward_batch, expected_layer_ids=registry.manifest.layers) as root:
                 if is_extend():
                     root.begin_normal()
                 note_normal_forward_batch(forward_batch)
-                return registered_body(input_ids, positions, forward_batch, *args, **kwargs)
+                return registered_root(input_ids, positions, forward_batch, *args, **kwargs)
 
         model.forward = generation_root
         return registry
@@ -3464,9 +3392,7 @@ def install_normal_forward_batch_epoch(*, is_extend, graph_active, runner_type=N
                 raise RuntimeError("root model changed without normal generation registration")
             if graph_active():
                 return original(input_ids, positions, forward_batch, *args, **kwargs)
-            with normal_root_forward_scope(forward_batch,
-                                           expected_layer_ids=expected_layers,
-                                           expected_layer_ids_source="model_module_registry") as root:
+            with normal_root_forward_scope(forward_batch, expected_layer_ids=expected_layers) as root:
                 # The global normal-EP predicate includes padded idle peers.
                 # If padding sets it only inside the model, the normal MoE
                 # entry claims this same scope later. Pure decode never claims
@@ -3501,11 +3427,6 @@ def install(variant):
     extension_name = os.environ.get("PROBEEP_PLANNER_EXTENSION", "probeep_sglang_top6_cpp")
     kernels = importlib.import_module(extension_name)
     planner_capacity = PlannerCapacity(kernels.get_planner_config()["max_tokens"]) if variant == "probeep" else None
-    benchmark_toggle = None
-    if os.environ.get("PROBEEP_BENCH_CONTROL_HOST"):
-        from . import benchmark_toggle as benchmark_toggle_module
-
-        benchmark_toggle = benchmark_toggle_module
     states = weakref.WeakKeyDictionary()
     fp8_mode = os.environ.get("PROBEEP_SGLANG_FP8") == "1"
     # The scheduler process loses most PROBEEP_* names to a launcher-side
@@ -3546,7 +3467,9 @@ def install(variant):
                 _OfficialFusedMoE = None
         if _OfficialFusedMoE is not None:
             original = _OfficialFusedMoE.forward_impl
-    once_home.install(_DeepEPDispatcherImplNormal, OfficialBuffer, original)
+    resident_mode = os.environ.get("PROBEEP_EP8_RESIDENT_SPLIT") == "1"
+    if not resident_mode:
+        once_home.install(_DeepEPDispatcherImplNormal, OfficialBuffer, original)
 
     def run_official(layer, hidden_states, topk_output, *, agreed_gate=False, data_group=None, batch_id=None):
         """Run normal DeepEP eager A2A off a Graph-owned current stream."""
@@ -3567,33 +3490,6 @@ def install(variant):
             result = original(layer, hidden_states, topk_output)
         current.wait_stream(default)
         return result
-
-    if layer_dump.enabled():
-        untraced_official = run_official
-
-        def traced_official(layer, hidden_states, topk_output, **options):
-
-            def metadata():
-                batch_id = options.get("batch_id")
-                if batch_id is None:
-                    batch_id = _normal_explicit_batch_identity(layer, hidden_states, topk_output)
-                arm = (benchmark_toggle.current_arm_for_batch(batch_id) if benchmark_toggle is not None else variant)
-                return {
-                    "variant": arm,
-                    "rank": dist.get_rank(),
-                    "layer": layer.layer_id,
-                    "batch": batch_id,
-                    "mode": "fp8" if fp8_mode else "bf16"
-                }
-
-            return layer_dump.capture_official_call(lambda: untraced_official(layer, hidden_states, topk_output, **options),
-                                                    hidden_states,
-                                                    topk_output.topk_ids,
-                                                    topk_output.topk_weights,
-                                                    metadata=metadata,
-                                                    capture_active=lambda: _normal_graph_capture_active() or not get_is_extend_in_batch())
-
-        run_official = traced_official
 
     audit = os.environ.get("PROBEEP_PREFILL_AUDIT") == "1"
     verify = os.environ.get("PROBEEP_PREFILL_VERIFY") == "1"
@@ -3643,12 +3539,10 @@ def install(variant):
                 or int(os.environ.get("PROBEEP_MUSA_REPLAN_INTERVAL", "1")) <= 1
                 or int(os.environ.get("PROBEEP_NORMAL_LAYER_LIMIT", "0")) > 0):
             raise ValueError("batch certificate mode requires full-model stable FP8 ProbeEP prefill")
-        install_normal_model_batch_registration(
-            states,
-            DeepEPMoE,
-            is_extend=get_is_extend_in_batch,
-            graph_active=_normal_graph_capture_active,
-            arm_for_batch=(benchmark_toggle.current_arm_for_batch if benchmark_toggle is not None else None))
+        install_normal_model_batch_registration(states,
+                                                DeepEPMoE,
+                                                is_extend=get_is_extend_in_batch,
+                                                graph_active=_normal_graph_capture_active)
         print("SGLANG_NORMAL_BATCH_CERTIFICATE_REGISTERED", flush=True)
     elif variant == "probeep" and fp8_mode:
         # The same root owner serves intra- and cross-server gates, including
@@ -3745,11 +3639,6 @@ def install(variant):
             root_generation = root.begin_normal()
             note_normal_forward_batch(root.forward_batch)
         batch_identity = globals().get("_normal_explicit_batch_identity", lambda *_: None)(layer, hidden_states, topk_output)
-        try:
-            _benchmark_toggle = benchmark_toggle
-        except NameError:
-            _benchmark_toggle = None
-        active_variant = (_benchmark_toggle.current_arm_for_batch(batch_identity) if _benchmark_toggle is not None else variant)
         cross_barrier_required = cross_server_collective_mode()
         # A globally agreed no-migration gate does not need the cross publish
         # collective.  Keeping the barrier for balanced batches paid one
@@ -3762,29 +3651,11 @@ def install(variant):
         # guarantee the batch gate.
         if (cross_barrier_required and os.environ.get("PROBEEP_CROSS_SERVER_BALANCED_FALLBACK", "1") == "1"):
             cross_barrier_required = False
-        if _benchmark_toggle is not None:
-            try:
-                if _benchmark_toggle.admission_disabled():
-                    cross_barrier_required = False
-            except (AttributeError, NameError):
-                pass
-        official_path_trace.execution_identity(active_variant, batch_identity)
-        # ProbeEP reuses the DeepEP communication buffer.  In natural
-        # single-arm deployments there is no benchmark controller to run an
-        # official warmup first, so initialize the official path once on the
-        # first prefill MoE layer of each rank.
-        #
-        # A benchmark cell that switches arms back and forth re-enters probeep
-        # on every block, and the DeepEP dispatch counters left behind by the
-        # previous probeep block make the next dispatch wait until it times out
-        # ("DeepEP error: timeout (dispatch CPU)").  Keying the one-time warmup
-        # on the arm instead of the process re-initialises the official path on
-        # every re-entry, which is the state the timeout needs.
-        if (active_variant == "probeep" and os.environ.get("PROBEEP_NATURAL_WARMUP_FIRST", "1") == "1"
+        official_path_trace.execution_identity(variant, batch_identity)
+        # Initialize the shared DeepEP communication buffer once per rank.
+        if (variant == "probeep" and os.environ.get("PROBEEP_NATURAL_WARMUP_FIRST", "1") == "1"
                 and not getattr(forward, "_natural_warmup_done", False)):
             forward._natural_warmup_done = True
-            if _benchmark_toggle is not None:
-                _benchmark_toggle.note_forward("deepep")
             print("SGLANG_NATURAL_DEEPEP_WARMUP_BEGIN " + json.dumps(dict(
                 layer=getattr(layer, "layer_id", None),
                 rank=dist.get_rank(),
@@ -3798,7 +3669,7 @@ def install(variant):
             )),
                   flush=True)
             return result
-        if active_variant == "probeep" and natural_safe_fallback:
+        if variant == "probeep" and natural_safe_fallback:
             if fp8_mode and variant == "probeep":
                 deactivate_normal_weight_banks(layer)
             if not getattr(forward, "_natural_safe_fallback_logged", False):
@@ -3812,17 +3683,6 @@ def install(variant):
                       flush=True)
             official_path_trace.note("natural_safe_fallback", rank=dist.get_rank(), layer=getattr(layer, "layer_id", None))
             return run_official(layer, hidden_states, topk_output)
-        if _benchmark_toggle is not None:
-            _benchmark_toggle.try_capture(topk_output.topk_ids, topk_output.topk_weights)
-        if _benchmark_toggle is not None and active_variant == "deepep":
-            if fp8_mode and variant == "probeep":
-                deactivate_normal_weight_banks(layer)
-            if _benchmark_toggle is not None:
-                _benchmark_toggle.note_forward("deepep")
-            official_path_trace.note("deepep_arm", rank=dist.get_rank(), layer=getattr(layer, "layer_id", None))
-            return run_official(layer, hidden_states, topk_output)
-        if _benchmark_toggle is not None:
-            _benchmark_toggle.note_forward("probeep")
         # Scheduler identity orders collectives; only this layer's routes can
         # decide whether it runs at home or enters the placement planner.
         layer_id = int(layer.layer_id)
@@ -3906,7 +3766,10 @@ def install(variant):
                 gate_batch_ids = {}
                 forward._normal_gate_batch_ids = gate_batch_ids
             if gate_batch_ids.get(group_key) != gate_state_identity:
-                if (gate_batch_ids.get(group_key) is not None and os.environ.get("PROBEEP_NORMAL_RELEASE_BETWEEN_BATCHES", "1") == "1"):
+                # The immutable EP8 writer retires imports on replacement. A
+                # batch-wide drain here races its unpublished background fill.
+                if (gate_batch_ids.get(group_key) is not None and getattr(forward, "resident_split", None) is None
+                        and os.environ.get("PROBEEP_NORMAL_RELEASE_BETWEEN_BATCHES", "1") == "1"):
                     retire_normal_data_planes_at_batch_boundary(states, _tp_cpu_group())
                 gate_batch_ids[group_key] = gate_state_identity
             cached_identity = getattr(forward, "_normal_gate_cached_identity", None)
@@ -3949,6 +3812,44 @@ def install(variant):
             # path.  The profile is consumed only after
             # this gate returns a hot layout.
             and not verify and not finite_only and (os.environ.get("PROBEEP_NORMAL_CHEAP_GATE", "1") != "0" or cross_balanced_fallback))
+        resident = getattr(forward, "resident_split", None)
+        if resident is not None:
+            if root is None or impl.group.size() != 8 or impl.num_experts != 256 or topk_output.topk_ids.shape[1] != 8:
+                raise RuntimeError("resident split requires registered EP8 normal Top8 prefill")
+            if root.resident_policy is None:
+                layout = None
+                if parallel_layout is not None:
+                    parallel = parallel_layout()
+                    layout = (parallel.attn_dp_rank, parallel.attn_tp_rank, parallel.attn_tp_size)
+                dp_rows = root.resident_rows(topk_output, dist.get_rank(impl.group), layout)
+                resident.begin(root.resident_layers,
+                               _normal_gate_control_group(impl.group),
+                               root_generation,
+                               gate_batch_epoch,
+                               hidden_states.size(0),
+                               dp_rows=dp_rows)
+                if not resident.work_agreed:
+                    root.idle_topk = None
+                    root.valid_rows = None
+                if root.valid_rows is not None and not getattr(resident, "reported_tail", False):
+                    resident.reported_tail = True
+                    print("SGLANG_EP8_TAIL rank=%d valid=%d rows=%d" % (dist.get_rank(impl.group), root.valid_rows, hidden_states.size(0)),
+                          flush=True)
+                if root.idle_topk is not None and not getattr(resident, "reported_idle", False):
+                    resident.reported_idle = True
+                    print("SGLANG_EP8_IDLE_ORIGIN rank=%d rows=%d" % (dist.get_rank(impl.group), hidden_states.size(0)), flush=True)
+                root.resident_policy = resident
+            topk_output = root.resident_topk(topk_output)
+            if layer_id in resident.sample_layers:
+                resident.capture(layer_id, topk_output.topk_ids)
+            if layer_id not in resident.active and layer_id not in resident.staging:
+                impl._probeep_resident_observer = (resident, layer_id) if layer_id in resident.sample_layers else None
+                try:
+                    return run_official(layer, hidden_states, topk_output, agreed_gate=True, data_group=impl.group, batch_id=batch_identity)
+                finally:
+                    impl._probeep_resident_observer = None
+            voted_rows = hidden_states.size(0)
+            cheap_gate_enabled = False
         if gate_batch_reuse and fp8_mode and variant == "probeep":
             if batch_identity is None:
                 gate_batch_epoch = 0  # same anonymous collective signature as a fresh call
@@ -4014,7 +3915,6 @@ def install(variant):
                                       and all(expert < 0 for row in prior_runtime.cache.residents for expert in row)))
                 allow_current_home = (not cross_barrier_required and not hot_gate_ema.enabled()
                                       and not int(os.environ.get("PROBEEP_NORMAL_LAYER_LIMIT", "0") or 0)
-                                      and (_benchmark_toggle is None or not _benchmark_toggle.admission_disabled())
                                       and current_batch_placement_execution() is None)
                 base_costs = gate_costs
                 runtime_for_gate = states.get(layer) if states else None
@@ -4057,7 +3957,6 @@ def install(variant):
                                                  hidden_width=hidden_states.shape[-1],
                                                  bridge_inputs=(layer, dispatcher, hidden_states, topk_output),
                                                  prepare_pack=(fp8_mode and not (verify or residency_check or finite_only)
-                                                               and not layer_dump.enabled()
                                                                and os.environ.get('PROBEEP_NORMAL_INPUT_WORKSPACE') != '1'
                                                                and os.environ.get('PROBEEP_GRAPH_BACKEND_DECODE') != 'breakable'),
                                                  alignment=alignment,
@@ -4534,6 +4433,15 @@ def install(variant):
         # the same first layers everywhere.  A new forward pass starts when the
         # layer id restarts, which keeps the ordinal per-pass rather than global.
         runtime.diagnostic_layer = layer.layer_id
+        if resident is not None:
+            if layer_id in resident.staging:
+                resident.submit(runtime)
+                impl._probeep_resident_observer = (resident, layer_id) if layer_id in resident.sample_layers else None
+                try:
+                    return run_official(layer, hidden_states, topk_output, agreed_gate=True, data_group=impl.group, batch_id=batch_identity)
+                finally:
+                    impl._probeep_resident_observer = None
+            return resident.execute(runtime, runtime_hidden, runtime_ids, runtime_weights)
         # Runtime objects are distinct per layer. Keep the ordinal in one
         # process-local state so the layer limit does not reset for each object.
         # Isolate cursors by the scheduler's explicit batch identity. Concurrent
@@ -4635,52 +4543,13 @@ def install(variant):
                         # The official executor reuses output workspaces. Keep
                         # the actual result before a second, diagnostic-only
                         # dispatch/combine using immutable home bank views.
-                        capture_metadata = dict(rank=runtime.rank,
-                                                layer=layer.layer_id,
-                                                call=runtime.native_normal_calls,
-                                                root_generation=root_generation,
-                                                batch_identity=batch_identity,
-                                                gate_batch_epoch=gate_batch_epoch)
-                        actual = layer_dump.capture_executor_call(lambda: runtime.normal_executor(source, ids, weights),
-                                                                  source,
-                                                                  ids,
-                                                                  weights,
-                                                                  metadata=dict(capture_metadata, role="actual")).clone()
+                        actual = runtime.normal_executor(source, ids, weights).clone()
                         home_ids = (expected_source_ids // runtime.home * runtime.slots + expected_source_ids % runtime.home).masked_fill(
                             expected_source_ids < 0, -1).to(source.device)
                         home_gates = expected_source_gates.to(source.device)
-                        home_reference = layer_dump.capture_executor_call(lambda: runtime.normal_executor(source, home_ids, home_gates),
-                                                                          source,
-                                                                          home_ids,
-                                                                          home_gates,
-                                                                          metadata=dict(capture_metadata, role="home"))
+                        home_reference = runtime.normal_executor(source, home_ids, home_gates)
                         actual_cpu = actual.float().cpu()
                         home_cpu = home_reference.float().cpu()
-                        if layer_dump.enabled():
-                            dump_root, _, _ = layer_dump._config()
-                            layer_dump.dump_boundary(
-                                dump_root,
-                                f"residency_call{runtime.native_normal_calls}",
-                                runtime.rank,
-                                layer.layer_id,
-                                {
-                                    "source": source,
-                                    "expected_source_ids": expected_source_ids,
-                                    "expected_source_gates": expected_source_gates,
-                                    "execution_ids": ids,
-                                    "execution_gates": weights,
-                                    "actual": actual,
-                                    "home": home_reference,
-                                },
-                                mode="fp8",
-                                metadata={
-                                    "root_generation": root_generation,
-                                    "batch_identity": batch_identity,
-                                    "gate_batch_epoch": gate_batch_epoch,
-                                    "call": runtime.native_normal_calls,
-                                    "token_index_scope": "EP_local_source_row"
-                                },
-                            )
                         difference = actual_cpu - home_cpu
                         relative_l2 = (difference.norm() / home_cpu.norm().clamp_min(1e-6)).item()
                         finite = bool(torch.isfinite(actual_cpu).all() and torch.isfinite(home_cpu).all())
@@ -4818,24 +4687,6 @@ def install(variant):
                 # and the per-pass attribution it produces is fiction.
                 record.setdefault("ts_unix", round(__import__("time").time(), 6))
                 print("SGLANG_NORMAL_PREFILL_AUDIT " + json.dumps(record), flush=True)
-                # G4 needs the same layer's output from two arms; the audit has
-                # counters only.  One guarded call, inert unless the variable is
-                # set, and bounded by the dump module's own file cap.
-                if layer_dump.enabled() and layer_dump.selected_layer(layer.layer_id):
-                    root, limit, max_files = layer_dump._config()
-                    # The arm that served *this* batch, not the install-time
-                    # variant: a benchmark run alternates arms, so naming the dump
-                    # after `variant` wrote both arms into one file per layer and
-                    # G4 ended up with 376 probeep files and no pair to compare.
-                    layer_dump.dump(root,
-                                    active_variant,
-                                    runtime.rank,
-                                    layer.layer_id,
-                                    output,
-                                    input_digest=layer_dump.digest_of(hidden_states),
-                                    mode=("fp8" if fp8_mode else "bf16"),
-                                    tokens_limit=limit,
-                                    max_files=max_files)
         outer.wait_stream(runtime.stream)
         hidden_states.record_stream(runtime.stream)
         topk_output.topk_ids.record_stream(runtime.stream)
@@ -4902,17 +4753,6 @@ def install(variant):
         _adapter_body = _execution_audited_body
     _wall_state = {"sampler": None, "seq": 0, "error": None}
 
-    def diagnostic_arm():
-        """The benchmark arm this forward belongs to, or None outside a cell."""
-        try:
-            from . import benchmark_toggle as _toggle
-        except Exception:  # noqa: BLE001 - diagnostics must not fail a layer
-            return None
-        try:
-            return _toggle.current_arm()
-        except Exception:  # noqa: BLE001
-            return None
-
     def _wall_runtime(layer):
         """The per-layer runtime, or None before its first call built it.
 
@@ -4939,7 +4779,29 @@ def install(variant):
             return dict(runtime_for_sample.hotpath_counters()["normal_stage_timings_ms"])
         return dict(timings)
 
+    def resident_forward(layer, hidden_states, topk_output):
+        resident = forward.resident_split
+        root = current_normal_root_forward()
+        layer_id = layer.layer_id
+        if root is None or root.resident_policy is not resident or layer_id in resident.sample_layers or layer_id in resident.staging:
+            result = _adapter_body(layer, hidden_states, topk_output)
+        elif layer_id not in resident.active:
+            result = original(layer, hidden_states, root.resident_topk(topk_output))
+        elif (layer in states and states[layer] in resident.published
+              and hidden_states.size(0) <= planner_capacity.group_limits[resident.group]):
+            topk_output = root.resident_topk(topk_output)
+            result = resident.execute(states[layer], hidden_states, topk_output.topk_ids, topk_output.topk_weights)
+        else:
+            result = _adapter_body(layer, hidden_states, topk_output)
+        if root is not None and root.resident_policy is resident and root.resident_layers and root.resident_layers[-1] == layer_id:
+            resident.finish()
+        return result
+
+    dispatch = resident_forward if resident_mode else _adapter_body
+
     def forward(layer, hidden_states, topk_output):
+        if resident_fast:
+            return dispatch(layer, hidden_states, topk_output)
         wall_samples = diagnostic_samples_path()
         wall_started = (time.perf_counter() if diagnostic_wall_timing() or wall_samples else None)
         wall_sampler = None
@@ -4961,7 +4823,7 @@ def install(variant):
                       json.dumps(dict(event="FWD_ENTER", rank=_probe_rank, layer=getattr(layer, "layer_id", -1), n=_probe_n)),
                       flush=True)
                 try:
-                    _out = _adapter_body(layer, hidden_states, topk_output)
+                    _out = dispatch(layer, hidden_states, topk_output)
                 except BaseException:
                     print("SGLANG_PROBE_TRACE " +
                           json.dumps(dict(event="FWD_RAISE", rank=_probe_rank, layer=getattr(layer, "layer_id", -1))),
@@ -4972,13 +4834,13 @@ def install(variant):
                 return _out
         try:
             if wall_sampler is not None or os.environ.get("PROBEEP_MOE_PROFILE_ONCE", "0") == "1":
-                arm = diagnostic_arm() or "unknown"
+                arm = variant
                 prof_path = os.environ.get("PROBEEP_MOE_PROFILE_PATH", os.path.join(
                     tempfile.gettempdir(), "probeep_arm_profile_%s_r%s.json")) % (arm, dist.get_rank() if dist.is_initialized() else 0)
                 # Keyed by arm only: keying on the layer id traced every layer
                 # of every rank (752 traces) and destroyed the cell it ran in.
-                return arm_profile_once(prof_path, arm, lambda: _adapter_body(layer, hidden_states, topk_output))
-            return _adapter_body(layer, hidden_states, topk_output)
+                return arm_profile_once(prof_path, arm, lambda: dispatch(layer, hidden_states, topk_output))
+            return dispatch(layer, hidden_states, topk_output)
         finally:
             if wall_started is not None:
                 elapsed_ms = (time.perf_counter() - wall_started) * 1000.0
@@ -5000,7 +4862,7 @@ def install(variant):
                         # Which arm served this forward: the two arms differ by
                         # exactly this flag, so without it the sample file cannot
                         # attribute a per-layer delta to either side.
-                        record["arm"] = diagnostic_arm()
+                        record["arm"] = variant
                         wall_sampler.add(record)
                     except Exception as exc:  # noqa: BLE001 - diagnostics must not
                         # fail a served layer; report the first failure once.
@@ -5008,41 +4870,31 @@ def install(variant):
                             _wall_state["error"] = f"{type(exc).__name__}: {exc}"
                             print("SGLANG_NORMAL_LAYER_WALL_SAMPLE_ERROR " + _wall_state["error"], flush=True)
 
-    if layer_dump.enabled():
-        untraced_adapter = forward
-
-        def traced_adapter(layer, hidden_states, topk_output):
-
-            def metadata():
-                batch_id = _normal_explicit_batch_identity(layer, hidden_states, topk_output)
-                arm = (benchmark_toggle.current_arm_for_batch(batch_id) if benchmark_toggle is not None else variant)
-                return {
-                    "variant": arm,
-                    "rank": dist.get_rank(),
-                    "layer": layer.layer_id,
-                    "batch": batch_id,
-                    "mode": "fp8" if fp8_mode else "bf16"
-                }
-
-            return layer_dump.capture_adapter_call(lambda: untraced_adapter(layer, hidden_states, topk_output),
-                                                   hidden_states,
-                                                   topk_output.topk_ids,
-                                                   topk_output.topk_weights,
-                                                   metadata=metadata,
-                                                   capture_active=lambda: _normal_graph_capture_active() or not get_is_extend_in_batch())
-
-        forward = traced_adapter
-
     forward.prefetch_scheduler = prefetch_scheduler
     # Wrap with the pass profiler *before* the adapter is installed into every
     # loaded copy; wrapping only the class attribute traced nothing that served.
     forward = install_pass_profiler(forward)
-    if (os.environ.get("PROBEEP_NORMAL_COST_TRACE") == "1" and os.environ.get("PROBEEP_HOST_SUBMIT_AUDIT") == "1"):
-        from sglang_host_submit import install_cost_trace
-        forward = install_cost_trace(int(os.environ.get("PROBEEP_NORMAL_COST_LAYER", "13")),
-                                     int(os.environ.get("PROBEEP_NORMAL_COST_REPETITIONS", "0")),
-                                     forward_impl=forward)
     install_gather_audit()
+    resident_fast = False
+    parallel_layout = None
+    if resident_mode:
+        from sglang.srt.layers import deep_gemm_wrapper
+        from .resident_split import ResidentSplit
+        with suppress(ImportError):
+            from sglang.srt.runtime_context import get_parallel as parallel_layout
+        if (not gate_batch_reuse or not fp8_mode or variant != "probeep" or admission_profile is None or cross_server_collective_mode()
+                or audit or verify or finite_only or prefetch_requested or natural_safe_fallback
+                or os.environ.get("DEEPEP_RANKS_PER_SERVER", "8") != "8" or os.environ.get("PROBEEP_NORMAL_LAZY_WEIGHT_BANK") != "0"
+                or os.environ.get("PROBEEP_NORMAL_DEFER_BANK_ALIAS") == "1" or os.environ.get("PROBEEP_NORMAL_BATCH_CERTIFICATE") == "1"
+                or os.environ.get("PROBEEP_FUSED_NORMAL_ROUTES") != "1"):
+            raise ValueError("resident split requires dedicated EP8 immutable normal FP8 banks")
+        forward.resident_split = ResidentSplit(normal_layout_gate_costs(admission_profile, 8, 32),
+                                               int(os.environ.get("PROBEEP_NORMAL_ADMISSION_HORIZON", "1")),
+                                               deep_gemm_wrapper.DEEPGEMM_BLOCK_M,
+                                               replicas=int(os.environ.get("PROBEEP_MUSA_REPLICA_SLOTS", "16")),
+                                               prefetch=True)
+        resident_fast = (not diagnostic_samples_path() and not diagnostic_wall_timing() and os.environ.get("PROBEEP_PROBE_TRACE") != "1"
+                         and os.environ.get("PROBEEP_MOE_PROFILE_ONCE") != "1")
     # Patch every loaded copy of the MoE layer module, not just the one this
     # import resolved to.  A launch that patched a shadowed copy printed
     # "adapter variant=probeep" and then served the official path with
@@ -5165,30 +5017,6 @@ def install(variant):
           flush=True)
     if not _patched:
         raise AssertionError("no loaded MoE layer module accepted the normal prefill adapter")
-    # A copy imported after this point is a different class object, so keep the
-    # install honest for the first minutes of the run instead of trusting the
-    # startup scan.  The thread costs two dict walks every couple of seconds.
-    if os.environ.get("PROBEEP_NORMAL_PATCH_WATCH", "1") == "1":
-
-        def _watch_installs():
-            deadline = time.time() + float(os.environ.get("PROBEEP_NORMAL_PATCH_SECONDS", "300"))
-            started = time.time()
-            next_state = started + 20.0
-            while time.time() < deadline:
-                time.sleep(2.0)
-                if time.time() >= next_state:
-                    next_state = time.time() + 30.0
-                    # "Installed" is not "in force": another patch can replace
-                    # the method, or the model can hold a different class.  This
-                    # state line separates those two cases from a slow run.
-                    print("SGLANG_NORMAL_PREFILL_PATCH_STATE " + json.dumps(
-                        dict(ours=str(DeepEPMoE.forward_impl) == str(forward),
-                             qualname=getattr(DeepEPMoE.forward_impl, "__qualname__", "?"),
-                             module=DeepEPMoE.__module__,
-                             candidates=module_names_for_patch(list(sys.modules)))),
-                          flush=True)
-
-        threading.Thread(target=_watch_installs, daemon=True, name="probeep-patch-watch").start()
     print(f"SGLANG_NORMAL_PREFILL_ADAPTER variant={variant} decode=unchanged", flush=True)
     # The adapter line above says the module ran; it does not say the running
     # process reaches the adapter.  A launch that printed the adapter and then

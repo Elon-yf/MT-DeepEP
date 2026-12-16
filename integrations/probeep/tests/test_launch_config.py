@@ -38,6 +38,16 @@ print(os.environ['MT_DEEPEP_SESSION_DIR'])
 
 
 @pytest.mark.parametrize('mode', ['--probeep', '--baseline'])
+def test_reject_benchmark_controller(monkeypatch, mode):
+    from service_config import configure
+    monkeypatch.delenv('MT_DEEPEP_SESSION_DIR', raising=False)
+    monkeypatch.setenv('PROBEEP_BENCH_CONTROL_HOST', 'unused')
+    monkeypatch.setattr(sys, 'argv', ['launch.py', mode])
+    with pytest.raises(ValueError, match='unset benchmark controls'):
+        configure()
+
+
+@pytest.mark.parametrize('mode', ['--probeep', '--baseline'])
 def test_synthetic_routing_requires_cli_opt_in(monkeypatch, mode):
     from service_config import checked_server_args, configure
     monkeypatch.delenv('MT_DEEPEP_SESSION_DIR', raising=False)

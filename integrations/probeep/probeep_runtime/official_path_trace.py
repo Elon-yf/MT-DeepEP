@@ -21,7 +21,6 @@ import hashlib
 from contextvars import ContextVar
 
 _EXECUTION = ContextVar("probeep_execution_audit", default=None)
-_PRECISION_FORWARD = ContextVar("probeep_precision_forward", default=None)
 _DISTRIBUTED_COVERAGE = ()
 DISTRIBUTED_AUDIT_APIS = (
     "all_reduce",
@@ -189,14 +188,6 @@ def distributed_submitted(name, site=None, operand_device=None):
         devices[key] = devices.get(key, 0) + 1
 
 
-def begin_precision_forward(observer):
-    return _PRECISION_FORWARD.set(observer)
-
-
-def end_precision_forward(token):
-    _PRECISION_FORWARD.reset(token)
-
-
 def _dispatch_count_sums(runtime, counts):
     home, slots = getattr(runtime, "home", None), getattr(runtime, "slots", None)
     if (type(home) is not int or type(slots) is not int or not 0 < home <= slots or type(counts) not in (list, tuple)
@@ -205,26 +196,7 @@ def _dispatch_count_sums(runtime, counts):
     return tuple(counts), sum(counts[:home]), sum(counts[home:])
 
 
-def dispatch_observed(runtime, counts, submitted=False):
-    if submitted:
-        observer = _PRECISION_FORWARD.get()
-        if observer is not None:
-            home, slots = getattr(runtime, "home", None), getattr(runtime, "slots", None)
-            sums = _dispatch_count_sums(runtime, counts)
-            valid = sums is not None
-            observer.note_precision_dispatch(
-                dict(layer=getattr(runtime, "diagnostic_layer", None),
-                     rank=getattr(runtime, "rank", None),
-                     world=getattr(runtime, "world", None),
-                     home=home,
-                     slots=slots,
-                     valid=valid,
-                     reason=None if valid else "missing_or_invalid_CPU_dispatch_counts",
-                     root_proposal_hit=bool(getattr(runtime, "_normal_root_proposal_hit", False)),
-                     counts_host_handoff=bool(getattr(runtime, "_normal_counts_host_handoff_used", False)),
-                     home_padded_rows=sums[1] if valid else None,
-                     replica_padded_rows=sums[2] if valid else None))
-        return
+def dispatch_observed(runtime, counts):
     state = _EXECUTION.get()
     if state is None:
         return

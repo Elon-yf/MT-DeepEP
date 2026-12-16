@@ -34,6 +34,21 @@ The EP8 default uses `profiles/s5000-ep8.json` with a four-use admission horizon
 
 For production, leave `--test-skew` unset. A `fake` dispatcher selected by the final SGLang configuration (including YAML) is rejected without that explicit test option. The planner capacity applies to the post-padding **batch rows per rank**, not to the length of an individual request. If a batch exceeds the compiled capacity on any EP rank, the group runs that layer on the native home experts without changing its logical routing.
 
+### Optional EP8 resident placement
+
+For the single-node 256-expert Top8 FP8 configuration above, set
+`PROBEEP_EP8_RESIDENT_SPLIT=1` on all eight ranks before `--probeep`.
+Use immutable weights and the normal fused routes. Do not combine this
+policy with cross-node migration or a second prefetcher.
+`PROBEEP_MUSA_REPLICA_SLOTS` selects 6, 8, 12 or 16 slots per rank.
+`PROBEEP_NORMAL_ADMISSION_HORIZON` prices transfers in eligible batches.
+
+The first sample may prefetch one unused bank. A second sample confirms
+the predicted reduction in padded rank load and checks the sampled
+receive peak. Until all ranks report completion, the layer runs at home.
+Current Top8 routes still decide which groups can use a committed replica.
+This mode does not support Top6 FP4 models.
+
 ## Multi-node prefill
 
 For two eight-GPU nodes, build the planner with `NUM_NODES=2 DEEPEP_RANKS_PER_SERVER=8 make -C native` on each node. Set `DEEPEP_RANKS_PER_SERVER=8 PROBEEP_CROSS_SERVER_MIGRATION=1` on **all** prefill ranks. Launch with `--nnodes 2`, the correct `--node-rank` and `--dist-init-addr`, and TP/EP sizes matching the resulting world of 16. This selects the Python placement plan, derived destinations, direct peer transfer and the world-16 profile. `PROBEEP_NORMAL_ADMISSION_PROFILE` and `PROBEEP_NORMAL_HOT_GATE_TABLE` can override the calibration files. A run should establish rank agreement, actual weight bytes, ready publication, and consumption of the new placement. Merely starting both nodes is not a migration test.

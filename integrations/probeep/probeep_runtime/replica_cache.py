@@ -202,7 +202,7 @@ class ReplicaCache:
                 if not ready_fn(target, physical_slot):
                     mapping[index] = home_route
                     rewrites += 1
-        return (replace(update, route_map=tuple(mapping)) if rewrites else update, rewrites)
+        return (replace(update, route_map=tuple(mapping), request_key=None) if rewrites else update, rewrites)
 
     def invalidate(self) -> None:
         if self._batch_freeze is not None:

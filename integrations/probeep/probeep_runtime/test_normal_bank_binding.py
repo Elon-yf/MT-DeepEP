@@ -64,7 +64,6 @@ def test_formal_executor_retires_publication_before_next_attention(failure):
     value._wait_cross_server_publishes_before_collective = drain
     scope = {
         "official_path_trace": SimpleNamespace(dispatch_observed=lambda *args: None),
-        "layer_dump": SimpleNamespace(observe_dispatch_stage=lambda *args: None, executor_capture_active=lambda: False),
     }
     exec(compile(ast.Module(body=[method], type_ignores=[]), "actual-executor-attention-boundary", "exec"), scope)
     executor = SimpleNamespace(runtime=value,
@@ -400,7 +399,6 @@ def test_actual_formal_ffn_lease_blocks_writer_and_gates_retirement(streams, fai
     method = next(n for n in executor_type.body if isinstance(n, ast.FunctionDef) and n.name == "__call__")
     scope = {
         "official_path_trace": SimpleNamespace(dispatch_observed=lambda *args: None),
-        "layer_dump": SimpleNamespace(observe_dispatch_stage=lambda *args: None, executor_capture_active=lambda: False),
     }
     exec(compile(ast.Module(body=[method], type_ignores=[]), "actual-FFN-lease-boundary", "exec"), scope)
 

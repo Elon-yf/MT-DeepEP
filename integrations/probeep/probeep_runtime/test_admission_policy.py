@@ -510,19 +510,3 @@ class GateCostsTest(unittest.TestCase):
                                                                   admission_costs=costs)
                 diag_unpriced = kwargs["diagnostics"]
                 self.assertTrue(bool(diag_unpriced["admit"].item()))
-
-    def test_benchmark_toggle_switches_scheme_within_one_service(self) -> None:
-        from unittest import mock
-        from probeep_runtime import benchmark_toggle
-        import os
-
-        with mock.patch.dict("os.environ", {"PROBEEP_ADMISSION_SCHEME": "endogenous"}, clear=False):
-            benchmark_toggle._counts["probeep"] = 0
-            benchmark_toggle._counts["probeep_endogenous"] = 0
-            benchmark_toggle._counts["probeep_moonep"] = 0
-            benchmark_toggle.note_forward("probeep")
-            self.assertEqual(benchmark_toggle._counts["probeep_endogenous"], 1)
-            self.assertEqual(benchmark_toggle._counts["probeep_moonep"], 0)
-            os.environ["PROBEEP_ADMISSION_SCHEME"] = "moonep"
-            benchmark_toggle.note_forward("probeep")
-            self.assertEqual(benchmark_toggle._counts["probeep_moonep"], 1)

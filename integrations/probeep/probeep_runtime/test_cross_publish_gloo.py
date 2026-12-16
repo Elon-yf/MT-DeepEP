@@ -109,6 +109,10 @@ def _publish_union_worker(rank, world, rendezvous, result_dir):
                 assert target == destination and ready.residents[target][physical - 2] == expert
             cache.commit(update)
             assert not cache.prepare(requested, 0).transfers
+            fallback, _ = cache.resolve_ready_routes(cache.prepare(requested, 0), requested, max(1, world // 2), lambda _d, _s: False)
+            cache.commit(fallback)
+            retry = cache.prepare(requested, 0)
+            assert not retry.transfers and retry.route_map == ready.route_map
             results.append(dict(transfers=result, owner_routes=owner_only.route_map, ready_routes=ready.route_map))
         if world == 4:
             progress.write_text("quantized_weight_roundtrip")
