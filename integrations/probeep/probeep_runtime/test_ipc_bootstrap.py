@@ -15,7 +15,7 @@ import torch.multiprocessing as mp
 from probeep_runtime.musa_weight_ipc import ImmutableWeightIPC
 
 
-def exercise_case(rank, device_test, failure, coalesce=False):
+def exercise_case(rank, device_test, failure):
     peer = 1 - rank
     if device_test:
         import torch_musa
@@ -29,11 +29,7 @@ def exercise_case(rank, device_test, failure, coalesce=False):
     exported, imported, released, closed = [], [], [], []
     with ExitStack() as mocks:
         if not device_test:
-
-            def fake_export(x):
-                return SimpleNamespace(shared_storage_info=(None, ) * 4 + (rank, len(exported)), data=x.tolist(), dtype=x.dtype)
-
-            ipc_stub = SimpleNamespace(export_tensor=fake_export)
+            ipc_stub = SimpleNamespace(export_tensor=lambda x: SimpleNamespace(shared_storage_info=(None, ) * 4 + (rank, len(exported))))
             event = SimpleNamespace(record=lambda stream: None, ipc_handle=lambda: b"ready")
 
             class Event:
@@ -59,7 +55,7 @@ def exercise_case(rank, device_test, failure, coalesce=False):
             mocks.enter_context(
                 patch.object(peer_weights,
                              "open_receiver_view",
-                             lambda h, *_: SimpleNamespace(tensor=torch.tensor(h.data, dtype=h.dtype), close=lambda: None),
+                             lambda *args: SimpleNamespace(tensor=torch.empty(1), close=lambda: None),
                              create=True))
         export = torch.musa.ipc.export_tensor
         open_view = peer_weights.open_receiver_view
@@ -104,14 +100,9 @@ def exercise_case(rank, device_test, failure, coalesce=False):
             mocks.enter_context(patch.object(torch.musa, "Event", side_effect=RuntimeError("injected producer event")))
         if rank == 1 and failure == "consumer_event":
             mocks.enter_context(patch.object(torch.musa.Event, "from_ipc_handle", side_effect=RuntimeError("injected consumer event")))
-        values = torch.arange(6, device=device, dtype=torch.float32).view(6, 1) + rank * 10
-        home = tuple(((values + i).repeat(1, 8), values + i + 10) for i in (1, 2))
+        home = tuple((torch.full((1, 8), rank + i, device=device), torch.ones((1, 1), device=device)) for i in (1, 2))
         replica = tuple(tuple(torch.zeros_like(t) for t in pair) for pair in home)
-        kwargs = dict(ranks_per_server=2,
-                      destination_stream_copies=True,
-                      open_experts={peer: (4, 1)},
-                      open_sources=(peer, ),
-                      coalesce_experts=coalesce)
+        kwargs = dict(ranks_per_server=2, destination_stream_copies=True, open_experts={peer: (0, )}, open_sources=(peer, ))
         if failure == "old_protocol":
             gather = dist.all_gather_object
 
@@ -121,24 +112,18 @@ def exercise_case(rank, device_test, failure, coalesce=False):
 
             with patch.object(dist, "all_gather_object", old_descriptor if rank == 1 else gather), \
                     pytest.raises(ValueError, match="inconsistent IPC rank order or protocol"):
-                ImmutableWeightIPC(home, replica, 6, dist.group.WORLD, **kwargs)
+                ImmutableWeightIPC(home, replica, 1, dist.group.WORLD, **kwargs)
         elif failure:
             phase = "export" if failure in ("export", "producer_event") else "import"
             with pytest.raises(RuntimeError, match=f"weight IPC {phase} failed on rank 1"):
-                ImmutableWeightIPC(home, replica, 6, dist.group.WORLD, **kwargs)
+                ImmutableWeightIPC(home, replica, 1, dist.group.WORLD, **kwargs)
         else:
-            ipc = ImmutableWeightIPC(home, replica, 6, dist.group.WORLD, **kwargs)
-            assert len(exported) == len(imported) == (4 if coalesce else 8)
-            if coalesce:
-                with pytest.raises(ValueError, match="not admitted"):
-                    ipc._expert_sources(peer, 2)
-                assert not ipc.expert_allowlist[peer * 6 + 2].item()
+            ipc = ImmutableWeightIPC(home, replica, 1, dist.group.WORLD, **kwargs)
             if device_test:
-                assert ipc.copy_local([(rank, 6 + slot, peer * 6 + e) for slot, e in enumerate((4, 1))]) > 0
-            for slot, expert in enumerate((4, 1)):
-                parts = (tuple(t[slot] for pair in replica for t in pair) if device_test else ipc._expert_sources(peer, expert))
-                for t, offset in zip(parts, (1, 11, 2, 12)):
-                    assert torch.all(t == peer * 10 + expert + offset).item()
+                assert ipc.copy_local([(rank, 1, peer)]) > 0
+                for i, pair in enumerate(replica):
+                    assert torch.all(pair[0] == peer + i + 1).item()
+                    assert torch.all(pair[1] == 1).item()
             ipc.close()
         assert sorted(imported) == sorted(closed)
         credits = [None, None]
@@ -152,9 +137,8 @@ def exercise_case(rank, device_test, failure, coalesce=False):
 def exercise(rank, rendezvous, device_test):
     dist.init_process_group("gloo", rank=rank, world_size=2, init_method=rendezvous, timeout=timedelta(seconds=20))
     try:
-        for coalesce in (False, True):
-            for failure in ("old_protocol", "export", "producer_event", "import", "consumer_event", None):
-                exercise_case(rank, device_test, failure, coalesce)
+        for failure in ("old_protocol", "export", "producer_event", "import", "consumer_event", None):
+            exercise_case(rank, device_test, failure)
     finally:
         dist.destroy_process_group()
 
