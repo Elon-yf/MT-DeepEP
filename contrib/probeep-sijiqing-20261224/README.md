@@ -11,12 +11,13 @@
   - `tests/`：EP2 交接、预测、队列排空、逐层追踪、批次消费和异步热点测试。
   - `README.md`：原始副本的运行来源、证据路径和已知边界。
 - `sources/MT-DeepEP-upstream/`：从 `yingzhou-bjtu/MT-DeepEP` 获取的上游源码基线，快照提交为 `ca030a01450309bc4345ade8d143596e853f6068`。
-- `evidence/image-transfer.md`：固定运行镜像的摘要、历史跨机传输校验和本轮22连接阻塞。
+- `evidence/image-transfer.md`：固定运行镜像的摘要与历史跨机传输校验。
+- `evidence/image-transfer-live-20261224.md`、`evidence/image22-live-facts.txt`：本轮22实时Docker核验回执。
 
 ## 来源与范围
 
 - ProbeEP 本地物理镜像：`/home/elongao/Paper/big/reproduction-worktrees/probeep-r277ab-qwen-20261204`。
-- 79/83 的四季青源目录已盘点，历史源路径分别为 `/home/mccuseradmin/yf-probeep-qwen79-20261127` 与 `/home/mccuseradmin/yf-probeep-qwen83-20261201/source`。本快照只收纳已经同步到本机并可审阅的源码副本；远端运行输出仍保留在远端和本地实验证据目录，不复制进仓库。
+- 79/83 的四季青源目录已盘点，历史源路径分别为 `/home/mccuseradmin/yf-probeep-qwen79-20261127` 与 `/home/mccuseradmin/yf-probeep-qwen83-20261201/source`。本快照只收纳已经同步到本机并可审阅的源码副本；远端运行输出仍保留在远端和本地实验证据目录，不复制进仓库。22镜像本轮仅做只读实时核验，未停止或重启任何容器。
 - 本快照排除了 `__pycache__`、`.pytest_cache`、`.git`、运行日志、请求/响应数据、模型文件、容器层和 `probeep_runtime/learned-checkpoints.json`（其中含预测器权重哈希清单）。
 
 ## 如何阅读
