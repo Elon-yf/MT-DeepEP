@@ -19,7 +19,7 @@ goal_root="$pkg_root/goal-inheritance"
 | `goal-inheritance/MUSA-90035/` | Goal、核对、verified-20261230、assessment、offline-review、阶段表、推导和16份上界分析参考 PDF | DIY 离线分析主包 |
 | `goal-inheritance/full-audit-20261228/` | 全量审计索引、运行索引、复核矩阵 | 审计辅助包 |
 | `goal-inheritance/design/` | ProbeEP 设计报告 | 设计和论文方法依据 |
-| `goal-inheritance/raw-replay-archive/` | Qwen4 原始回放完整压缩归档（4个 GitHub 分片） | clone 后重组并解包，得到2,285,339,345字节/17,421文件 |
+| `goal-inheritance/raw-replay-archive/` | Qwen4 原始回放完整压缩归档（4个 GitHub 分片） | clone 后重组并解包；完整根目录为2,285,339,345字节/17,421文件，Qwen4原始回放子树为2,196,699,819字节/16,152文件 |
 | `sources/probeep-r277ab-qwen-20261204/` | ProbeEP 运行源码快照 | 运行/复现实现 |
 | `sources/MT-DeepEP-upstream/` | MT-DeepEP 上游基线 | 源码对照 |
 | `evidence/` | 镜像与22核验轻量证据 | 只读回执 |
@@ -92,8 +92,8 @@ goal-inheritance/raw-replay-archive/
 归档 SHA256：381964b599c3c93565a673d4fd6f47dbe9ac44846bfebf62711f01ca13cb8582
 解包根目录：goal-inheritance-20261230/
 原始回放：goal-inheritance-20261230/sources/04-qwen4-replay/
-解包大小：2,285,339,345 bytes
-解包文件数：17,421
+完整解包根目录：2,285,339,345 bytes / 17,421 files
+Qwen4原始回放子树：2,196,699,819 bytes / 16,152 files
 ```
 
 四季青22仍未完成同步；计划目标目录是：
