@@ -32,7 +32,7 @@ goal_root="$pkg_root/goal-inheritance"
 $goal_root/MUSA-90035/verified-20261230/核心表.md
 ```
 
-## 没有上传内容的替换规则
+## 明确排除的外部运行依赖
 
 Qwen4 原始回放已经有 clone 内归档入口；旧服务器运行目录、模型层和容器层仍是外部依赖。遇到这些前缀时，保留来源记录，不要把外部依赖改写成一个看似存在的仓库文件：
 
@@ -41,7 +41,7 @@ Qwen4 原始回放已经有 clone 内归档入口；旧服务器运行目录、�
 - `/home/mccuseradmin/...`
 - `/data/10.121.37.13/yf-moe/lab/goal-inheritance-20261230/`（四季青22目标，当前尚未验收）
 
-原始回放可直接使用 `goal-inheritance/raw-replay-archive/README.md` 恢复；模型、容器层和凭据有意不进入 PR。四季青22原始回放只有在目标目录完成大小、SHA256、README回读三项验收后，才可以更新为22上的可用入口。
+原始回放可直接使用 `goal-inheritance/raw-replay-archive/README.md` 恢复；模型、容器层、凭据和预测器权重有意不进入 PR，不应被接手 Agent当作待补数据。四季青22原始回放只有在目标目录完成大小、SHA256、README回读三项验收后，才可以更新为22上的可用入口。
 
 ## 不修改原始来源记录
 
