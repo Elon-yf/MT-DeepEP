@@ -1,0 +1,211 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ProbeEP · 综述与推理阶段逐项对照</title><style>*{box-sizing:border-box}body{margin:0;background:#f7f8f6;color:#1f3035;font:17px/1.83 system-ui,"Noto Sans CJK SC",sans-serif}main,header,footer{max-width:1100px;margin:auto;padding:0 32px}header{padding-top:30px}header p{font-size:13px;letter-spacing:1.6px;font-weight:700;color:#20655c}nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 0;border-top:1px solid #cadbd7;border-bottom:1px solid #cadbd7}nav a{font-size:15px;padding:4px 10px;border-radius:5px;text-decoration:none;color:#345451}nav a[aria-current]{background:#155c54;color:white}a{color:#09655e;text-underline-offset:4px}a:hover{color:#ae541c}h1{font-size:clamp(26px,3.4vw,37px);line-height:1.45;margin:32px 0 21px;letter-spacing:-.5px}h2{font-size:23px;line-height:1.5;margin:36px 0 14px}h3{font-size:19px;color:#185c55;margin:27px 0 0}p,li{max-width:920px;overflow-wrap:anywhere}li{margin-bottom:.65em}ul,ol{padding-left:1.5em}strong{color:#0e514d}main>p:first-of-type{max-width:none;background:#e7f2ee;border-left:4px solid #278779;padding:18px 22px;border-radius:4px}.scroll{overflow-x:auto;margin:16px 0 25px;border:1px solid #d6e2df;border-radius:9px}table{width:100%;border-collapse:collapse;background:white;font-size:15px;line-height:1.66;font-variant-numeric:tabular-nums}th,td{padding:12px 14px;vertical-align:top;text-align:left;border-bottom:1px solid #e1e9e6}th{font-weight:650;background:#e8efec;white-space:nowrap;color:#214943}td:first-child{font-weight:600;min-width:135px}td:not([style*="right"]){min-width:145px}td[style*="right"]{white-space:nowrap}tr:last-child td{border:none}tr:nth-child(even){background:#fafcfb}tr:hover{background:#f2f8f5}code{font-size:.9em;overflow-wrap:anywhere}footer{margin-top:40px;padding-top:20px;padding-bottom:44px;color:#576964;font-size:14px}footer a{float:right}details{background:#fff;padding:12px 18px;border-radius:6px;border:1px solid #dce5e1;margin:10px 0}summary{font-size:17px;cursor:pointer;color:#124e45;font-weight:600}details p{font-size:16px}small{font-size:14px;color:#566e68}@media(max-width:700px){main,header,footer{padding-left:15px;padding-right:15px}body{font-size:16px}nav a{font-size:14px;padding:4px 7px}td,th{padding:9px 11px}.scroll table{min-width:650px}main>p:first-of-type{padding:13px}}@media print{nav,footer{display:none}.scroll{overflow:visible}table{font-size:11px}td{min-width:0!important;white-space:normal!important}}/*decision3*/main h1{font-size:clamp(25px,3.15vw,36px);line-height:1.4}main h2{line-height:1.45}td{overflow-wrap:anywhere;vertical-align:top}th{white-space:normal}main a{text-underline-offset:3px}main table{font-variant-numeric:tabular-nums}main>p:first-of-type{border-left:4px solid #197565}nav a[aria-current="page"]{background:#195c53;color:white} .scroll:focus-visible{outline:2px solid #197565} main ol>li{margin-top:.9em}main{overflow-wrap:anywhere} @media(max-width:760px){nav{max-width:100%;flex-wrap:nowrap;overflow-x:auto}nav a{white-space:nowrap} .scroll{overflow:auto}main{min-width:0}} 
+main,footer,header{max-width:1190px}.tbl{overflow:auto;border-radius:8px;border:1px solid #cfdfd9;margin:16px 0 28px}.tbl td:nth-child(1){width:18%}.tbl td:nth-child(2){width:38%}.tbl td:nth-child(3){width:44%}#stages+.tbl td:nth-child(2){width:23%}#stages+.tbl td:nth-child(3){width:59%}#refs td:nth-child(2){width:auto;overflow-wrap:anywhere}h2{scroll-margin-top:12px}p{max-width:1050px}td a{font-weight:550}details summary{padding:4px 0}nav a{background:#e3efeb}footer{line-height:1.6}th{white-space:normal}table{font-size:16px}
+@media(max-width:750px){.tbl {border:0} .tbl table,.tbl tbody,.tbl td,.tbl tr{display:block;width:100%!important}.tbl tr{margin:0 0 12px;border:1px solid #d6e2df;border-radius:6px} .tbl thead{display:none}.tbl td{min-width:0!important;padding:8px 12px}.tbl td:first-child{background:#e8efec}td[data-h]:not(:first-child):before{content:attr(data-h);font-size:13px;display:block;color:#526460;font-weight:600}}</style></head><body><header id="top"><p>PROBEEP　/　MUSA-90035　·　文献匹配　/　2026.12.29</p><nav><a href="#survey">综述三条主线</a><a href="#modules">八个模块</a><a href="#stages">十三个阶段</a><a href="#case">竞争函数示例</a><a href="#results">读原文结果</a><a href="#scope">依据与缺口</a><a href="#refs">28条书目</a></nav></header><main><h1>ProbeEP各模块能改变哪段耗时？从综述表9回到论文原文</h1>
+<p><strong>已有研究支持三件事：需求可以提前估计，权重可以与计算重叠，副本位置和Token去向需要一起选。最需要补证的是三者怎样协同。</strong> 当真实路由出来时，怎样给已在传的任务和新需求分配余下带宽？如果Token已经发错，如何补救并保证只执行一次？这些问题不能用某篇论文的整机加速比回答。</p>
+<p>依据高云帆《混合专家模型跨节点预填充中的通信优化与联合调度综述》第1至4节，尤其是<strong>图2、表5和表9</strong>。下文方括号沿用署名稿文末28条资料的编号。论文与模块的对应是本次分析。模块指完整设计，不表明历史代码已实现。</p>
+<h2 id="survey">从你综述的三条主线出发</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>综述位置</th>
+<th>对应ProbeEP模块</th>
+<th>哪个变化才有机会缩短耗时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-h="综述位置">§2.1–2.3，表3、表4：预测与预取</td>
+<td data-h="对应ProbeEP模块">逐层预测器、专家权重预搬</td>
+<td data-h="哪个变化才有机会缩短耗时">在真实路由前取得候选，权重在首次使用前到达，并且有真实调用用上这个副本。预测命中、按时就绪、实际使用分开看。</td>
+</tr>
+<tr>
+<td data-h="综述位置">§3.1–3.3，表5、图5：跨层搬运</td>
+<td data-h="对应ProbeEP模块">竞争函数、多流水调度、真实路由纠偏</td>
+<td data-h="哪个变化才有机会缩短耗时">真实需求到达时仍有可调整的传输，且双方争用同一资源。比较本层和受影响后层都完成的时刻，不能只看本层抢先了多少。</td>
+</tr>
+<tr>
+<td data-h="综述位置">§4.1–4.3，表9：布局与分配</td>
+<td data-h="对应ProbeEP模块">联合选址模块、Token预发送、动态改派与副本消费</td>
+<td data-h="哪个变化才有机会缩短耗时">让真实调用在更合适的设备上执行。分别看少发了多少、必要数据早到多少、最慢设备早完成多少。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="modules">八个模块：论文做到哪一步</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>ProbeEP模块</th>
+<th>论文做了什么</th>
+<th>对我们原判断的限定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-h="ProbeEP模块">逐层预测器</td>
+<td data-h="论文做了什么"><a href="papers/probe.pdf#page=7">PROBE [16] §4.2式7</a>用前层状态、目标路由器及残差预测器看下一层。<a href="papers/libra.pdf#page=5">Libra [11] 图5</a>复用下层门控。<a href="papers/expertflow.pdf#page=3">ExpertFlow [14] §3.2</a>从提示一次估计多层。</td>
+<td data-h="对我们原判断的限定">逐层滚动和一次预测多层是不同选择。后者来自CPU/GPU缓存场景；预测对了专家，未必预测对来源卡、调用量和首次使用时间。</td>
+</tr>
+<tr>
+<td data-h="ProbeEP模块">联合选址模块</td>
+<td data-h="论文做了什么"><a href="papers/sem.pdf#page=6">Sem-MoE [8] §3.3</a>联合考虑词元负载与跨组激活；<a href="papers/probe.pdf#page=7">PROBE [16] 式8、算法1</a>一起选副本和分配；<a href="papers/albus.pdf#page=6">Albus §4.2</a>按来源卡与专家统计需求。</td>
+<td data-h="对我们原判断的限定">Sem-MoE部署前安排专家，在线调Token。Albus规划用计数，不含逐Token标识。可借目标和约束，不能推出提前发往哪张卡一定正确。</td>
+</tr>
+<tr>
+<td data-h="ProbeEP模块">竞争函数</td>
+<td data-h="论文做了什么">综述表5：<a href="papers/adap.pdf#page=6">AdapMoE [18] p.6</a>估计未命中后要加载多少；<a href="papers/craft.pdf#page=6">CRAFT [19] §4.2.1</a>在总副本预算下给各层选副本数；<a href="papers/slim.pdf#page=8">SlimCaching [20] pp.8–9</a>分析共同激活带来的组合收益。</td>
+<td data-h="对我们原判断的限定">三者提供成本、预算、相互依赖的依据。要比较本层已确认的复制与后层未完成的预取，还需计入剩余字节、两端带宽、传输块边界及截止时刻。均衡度变化不是节省的毫秒数。</td>
+</tr>
+<tr>
+<td data-h="ProbeEP模块">专家权重预搬</td>
+<td data-h="论文做了什么"><a href="papers/probe.pdf#page=6">PROBE [16] 图5、式6</a>分段搬权重；<a href="papers/free.pdf#page=5">FreeBalance [17] 式9–10</a>按链路估时并预留安全余量；<a href="papers/iser.pdf#page=8">ISER-MoE [22] pp.8–9</a>测并发复制使执行区间延长多少。</td>
+<td data-h="对我们原判断的限定">FreeBalance交换权重，不增加副本。即使传输和计算重叠，也要看目标卡是否等权重、原计算是否变慢。</td>
+</tr>
+<tr>
+<td data-h="ProbeEP模块">Token预发送</td>
+<td data-h="论文做了什么"><a href="papers/sem.pdf#page=5">Sem-MoE [8] 图3 Case 2</a>及<a href="papers/sem.pdf#page=19">算法3</a>在Attention-TP已有的Reduce-Scatter内改变Token所在卡，MoE后还原顺序。<a href="papers/probe.pdf#page=10">PROBE [16] §6.4末</a>提出可提前发送隐藏状态。</td>
+<td data-h="对我们原判断的限定">前者验证的是借已有通信重排，后者是未来设想。两者都未给出独立预发、错发前转和补发后的净节时。预测结果先到也不能把尚未生成的激活发出去。</td>
+</tr>
+<tr>
+<td data-h="ProbeEP模块">多流水调度</td>
+<td data-h="论文做了什么"><a href="papers/probe.pdf#page=8">PROBE [16] §4.4</a>在Combine时暂停权重预搬，之后恢复。<a href="papers/albus.pdf#page=5">Albus 图3</a>和<a href="papers/albus.pdf#page=16">附录A.4</a>用双缓冲分两段搬，必要时在Combine前、下一层Dispatch前等待。</td>
+<td data-h="对我们原判断的限定">这些是可比较的排程。我们的设想是已提交传输继续，未提交部分争剩余资源。要看它是否拖慢前台收发，不能直接套用另外两种排程的效果。</td>
+</tr>
+<tr>
+<td data-h="ProbeEP模块">真实路由纠偏</td>
+<td data-h="论文做了什么"><a href="papers/promoe.pdf#page=6">ProMoE [13] pp.6–8</a>在传输块边界让确定缺失的权重优先，清除同层过期队列。<a href="papers/probe.pdf#page=7">PROBE [16] §4.2</a>最终按真实路由分发。</td>
+<td data-h="对我们原判断的限定">队列内的权重任务可以调整。已经发出的Token要不要前转、如何防止重复执行和重复归并，仍须单独证明。</td>
+</tr>
+<tr>
+<td data-h="ProbeEP模块">动态改派与副本消费</td>
+<td data-h="论文做了什么"><a href="papers/probe.pdf#page=8">PROBE [16] 算法1</a>从瓶颈卡向空闲卡分流；<a href="papers/tempo.pdf#page=7">TEMPO [26] §4.3</a>在给定各卡份额后按来源节点分配。<a href="papers/lplb.md">LPLB [24]</a>求批内分配，综述§4.2引[28]讨论落地差异。</td>
+<td data-h="对我们原判断的限定">只改物理位置，真实TopK和门控权重不变。核对每份副本实际执行的行数及完成时刻，不能用选中次数、规划份额或各卡总量代替。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="stages">十三个耗时阶段：节省的时间应记在哪里</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>一级阶段</th>
+<th>二级阶段</th>
+<th>关联模块、论文与计时判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-h="一级阶段">请求接入</td>
+<td data-h="二级阶段">网络、请求解析、Tokenization</td>
+<td data-h="关联模块、论文与计时判断">八模块均不改变这里的工作。计入客户端TTFT，不预分收益。</td>
+</tr>
+<tr>
+<td data-h="一级阶段">请求调度</td>
+<td data-h="二级阶段">排队、Batch组织、Chunk调度</td>
+<td data-h="关联模块、论文与计时判断">没有模块调整组批规则。上批更早完成时，本批可能早开跑；须有队列时间戳。<a href="papers/echo.pdf#page=51">EchoMoE [4] 表35</a>仅说明请求负载会改变TTFT表现，不证明ProbeEP减少排队。</td>
+</tr>
+<tr>
+<td data-h="一级阶段">Prefill</td>
+<td data-h="二级阶段">Embedding</td>
+<td data-h="关联模块、论文与计时判断">无对应优化。作为固定耗时，不把可供预测用的输入当作Embedding加速。</td>
+</tr>
+<tr>
+<td data-h="一级阶段">Prefill逐层计算</td>
+<td data-h="二级阶段">Attention及相关计算</td>
+<td data-h="关联模块、论文与计时判断">权重预搬、多流水调度。<a href="papers/free.pdf#page=5">FreeBalance [17] 式10</a>、Albus附录A.4：这里提供窗口。省下的是以后等权重的时间；Attention因争用变慢要扣回。</td>
+</tr>
+<tr>
+<td data-h="一级阶段">Prefill逐层计算</td>
+<td data-h="二级阶段">Router、TopK</td>
+<td data-h="关联模块、论文与计时判断">逐层预测器、真实路由纠偏。[16]式7：预测先生成候选，真实门控照算。分开看预测提前量和门控后仍需等待的时间。</td>
+</tr>
+<tr>
+<td data-h="一级阶段">Prefill逐层计算</td>
+<td data-h="二级阶段">专家位置映射、负载均衡决策</td>
+<td data-h="关联模块、论文与计时判断">联合选址模块、竞争函数、真实路由纠偏。[16]算法1、[13]块边界、[18–20]预算模型：记录分发前暴露的决策、权重剩余搬运与就绪等待。已有副本能直接用时，不能假设省了一次复制。</td>
+</tr>
+<tr>
+<td data-h="一级阶段">Prefill逐层计算</td>
+<td data-h="二级阶段">Dispatch</td>
+<td data-h="关联模块、论文与计时判断">联合选址模块、Token预发送、动态改派与副本消费、真实路由纠偏。[8]算法3、[5]第4页：分开记录少发的目的地、提前到达的必发数据，以及因误发多传的字节和时间。</td>
+</tr>
+<tr>
+<td data-h="一级阶段">Prefill逐层计算</td>
+<td data-h="二级阶段">专家FFN</td>
+<td data-h="关联模块、论文与计时判断">权重预搬、动态改派与副本消费。<a href="papers/tempo.pdf#page=4">TEMPO [26] 图4</a>及式4：调用量和激活专家数都影响用时。固定内核，核对每卡实际工作与最晚完成时刻；FFN内核调优另算。</td>
+</tr>
+<tr>
+<td data-h="一级阶段">Prefill逐层计算</td>
+<td data-h="二级阶段">Combine</td>
+<td data-h="关联模块、论文与计时判断">联合选址模块、动态改派与副本消费、真实路由纠偏。<a href="papers/swift.pdf#page=4">SwiftEP [5] p.4</a>说明节点内先合并再回传的路径。仅提前发输入不能减少结果回传；需分开核对回传量和等慢卡的时间。</td>
+</tr>
+<tr>
+<td data-h="一级阶段">Prefill逐层计算</td>
+<td data-h="二级阶段">跨卡同步与等待</td>
+<td data-h="关联模块、论文与计时判断">竞争函数、多流水调度、动态改派与副本消费。<a href="papers/probe.pdf#page=10">PROBE [16] 图10</a>展示慢卡提前使Combine少等的情况。若已算作FFN提前结束，不能再加一次。该图是解码例子。</td>
+</tr>
+<tr>
+<td data-h="一级阶段">Prefill逐层计算</td>
+<td data-h="二级阶段">残差、归一化等其他计算</td>
+<td data-h="关联模块、论文与计时判断">无对应算子优化。与后台传输重叠可形成窗口，若拉长主计算则计作成本。</td>
+</tr>
+<tr>
+<td data-h="一级阶段">P/D交接</td>
+<td data-h="二级阶段">KV传输及相关等待</td>
+<td data-h="关联模块、论文与计时判断">八模块均不改KV协议。只有交接发生在首Token返回前，且KV提前就绪带动下游提前时，才有传导；不能把开始提前当作KV本身加速。</td>
+</tr>
+<tr>
+<td data-h="一级阶段">首Token产生与返回</td>
+<td data-h="二级阶段">输出层、采样、响应传输</td>
+<td data-h="关联模块、论文与计时判断">无对应算子优化。按客户端发出请求至收到首个有效Token核对。论文的Prefill、吞吐或服务端首Token时间不能替代。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="case">竞争函数：怎样把三篇论文接起来</h2>
+<p><strong>先算一次传输能否真的消失。</strong> 例如，某Token要调用远端同一节点的两个专家。若系统像SwiftEP第4页描述的DeepEP路径一样，每个目的节点只发一份、回传前先合并，那么仅搬回其中一个专家，跨节点往返仍在。两个都搬回且没有其他调用留在该节点，才可能省掉这次往返。这是按该通信路径推导的例子，实际实现若按卡发送，须按卡重算。</p>
+<ol>
+<li><strong>候选值多少。</strong> 借AdapMoE的做法区分命中和未命中，问新增副本是否会按时就绪、实际承接多少调用。即使预测错了，已经消耗的带宽仍是成本。</li>
+<li><strong>组合值多少。</strong> 借SlimCaching处理共同激活的思路，按整组动作重新计算目的地、最忙卡和最晚完成时刻。不能把两个专家各自的节省简单相加。</li>
+<li><strong>有限资源先给谁。</strong> 借CRAFT的多选背包比较不同层的资源分配，再补上本次的限制：已发部分继续，未发部分按收发两端余量、剩余字节和首次使用时限竞争。最后比较受影响各层全部完成的时刻，包含干扰、纠错和决策开销。</li>
+</ol>
+<p>若两类任务并不共用瓶颈资源，或真实路由出现时已没有能调整的动作，这次没有靠重新排序节时的空间。预测和提前搬运仍可能单独有效。要量化竞争本身的收益，比较时应保持预测结果、初始副本和可行动作一致，只改变调度规则。</p>
+<h2 id="results">读数据时，先看原论文的比较对象</h2>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>原文证据</th>
+<th>支持什么</th>
+<th>不能用来说明什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-h="原文证据"><a href="papers/sem.pdf#page=10">Sem-MoE [8] pp.9–10，图5a</a></td>
+<td data-h="支持什么">Attention-TP下，Qwen3-30B-A3B第1层图示的Dispatch与Combine合计耗时下降46.6%。</td>
+<td data-h="不能用来说明什么">不是整层或客户端TTFT降幅，也不是单独提前发送Token的贡献。图中模拟对照不能当实测。</td>
+</tr>
+<tr>
+<td data-h="原文证据"><a href="papers/probe.pdf#page=10">PROBE [16] p.10，图10</a></td>
+<td data-h="支持什么">解码时间线中，作者将Combine缩短主要归因于计算更均衡、同步等待下降。</td>
+<td data-h="不能用来说明什么">不能把区间缩短全算成网络传输变快，更不能用解码结果估预填充。</td>
+</tr>
+<tr>
+<td data-h="原文证据"><a href="papers/albus.pdf#page=22">Albus p.22，表11</a></td>
+<td data-h="支持什么">保留原生逻辑路由的对照：PG-19、每卡8K，DeepSeek-R1的EPLB与Albus预填充耗时分别为2294.48和1562.13毫秒。</td>
+<td data-h="不能用来说明什么">属于其他部署的组合结果。正文含局部路由偏好的设置不满足此处逻辑TopK不变的约束。</td>
+</tr>
+<tr>
+<td data-h="原文证据"><a href="papers/iser.pdf#page=9">ISER-MoE [22] pp.8–9</a></td>
+<td data-h="支持什么">GB200单域EP8的8K词元/卡微基准中，与不复制相比，两种并发复制方式使所测区段分别延长36.3%和2.0%。</td>
+<td data-h="不能用来说明什么">有重叠不等于没有干扰。这不是我们硬件的损耗系数。</td>
+</tr>
+<tr>
+<td data-h="原文证据"><a href="papers/tempo.pdf#page=17">TEMPO [26] p.17，图13</a></td>
+<td data-h="支持什么">双机EP16固定各卡负载后，仍需按来源分配。布局漂移、1024条请求时，相对静态布局，统一表吞吐下降3.5%，按来源分表上升4.1%。</td>
+<td data-h="不能用来说明什么">这是吞吐对照，不能换成TTFT；只看各卡总调用量也无法区分两种策略。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="scope">资料来源和仍未补齐的问题</h2>
+<p><strong>主资料：</strong> 高云帆署名的《混合专家模型跨节点预填充中的通信优化与联合调度综述》，第1节界定耗时与基线，第2至4节组织机制，第5节给出尚待验证的问题。按文末[1]至[28]核对题名，网页链接定位到本次采用的原文页。旧附件文件名前缀并非署名稿编号。第[24]项为LPLB项目说明，第[28]项为<a href="https://www.lmsys.org/blog/2026-06-26-waterfill-lplb/">SGLang原始对照</a>，不能当成两篇独立学术论文。</p>
+<p><strong>指定补充：</strong> <a href="papers/albus.pdf#page=1">Albus</a>是另行指定的在审稿，不在这28条中。Sem-MoE只取Attention-TP。文献支持局部机制，不证明完整设计已经实现，也不据此判断10%目标是否可达。</p>
+<p><strong>仅为缺口查阅264篇登记库：</strong> 对共享网络的瓶颈，<a href="papers/fast.pdf#page=5">FAST，登记238，pp.5–6</a>用流量矩阵的行、列区分发送端和接收端，对已知流量的完成时间有用，不能替代预测需求的在线竞争。对误预测处置，<a href="papers/smoe.pdf#page=6">SMoE，登记163，p.6</a>清除加载队列中的错误专家、插入正确专家；这不解决跨卡已发Token的前转和唯一归并。仅匹配这两处，不据此声称全库或全领域没有相关方案。</p>
+<p><strong>仍待证明：</strong> 在途传输继续时，跨层竞争相对固定优先级到底能缩短多少；独立Token预发扣除误发补救后是否节时；这两者与副本改派组合后，收益有多少传到客户端首Token。这些问题保留给后续上界推导与验证，本轮不填猜测值。</p><details id="refs"><summary>署名综述的28条参考资料 · 展开核对编号与原题</summary><p>下表从署名稿文末直接提取。带链接的是本页主要核查材料；其余保留作检索线索。Albus及两项补充另列，不改原编号。</p><div class="tbl"><table><thead><tr><th>综述编号与来源</th><th>署名稿中的书目</th></tr></thead><tbody><tr><td>[1] 稀疏门控MoE</td><td>SHAZEER N, MIRHOSEINI A, MAZIARZ K, et al. Outrageously large neural networks: the sparsely-gated mixture-of-experts layer[C]//International Conference on Learning Representations. 2017.</td></tr><tr><td>[2] DeepEP通信库</td><td>ZHAO C, ZHOU S, ZHANG L, et al. DeepEP: an efficient expert-parallel communication library[CP/OL]. 2025.</td></tr><tr><td>[3] DeepSeek预填充轨迹</td><td>DEEPSEEK-AI. Profiling data in DeepSeek infra: inference prefilling[DS/OL]. 2025.</td></tr><tr><td><a href="papers/echo.pdf#page=51">[4] EchoMoE</a></td><td>LIU F, GALA J, REDDY S, et al. Communicate the change: efficient expert parallelism via activation compression[EB/OL]. arXiv:2611.22215, 2026.</td></tr><tr><td><a href="papers/swift.pdf#page=4">[5] SwiftEP</a></td><td>LI X, LIU Y, HUANG X, et al. SwiftEP: accelerating MoE inference with buffer fusion and TMA offloading[C]//USENIX Symposium on Networked Systems Design and Implementation. 2026: 1073–1089.</td></tr><tr><td><a href="papers/eplb.md">[6] EPLB</a></td><td>DEEPSEEK-AI. EPLB: expert parallelism load balancer[CP/OL]. 2025.</td></tr><tr><td>[7] DeepInfer配置</td><td>DEEPSEEK-AI. DeepInfer inference deployment Q&amp;A: expert-parallel load balancing[EB/OL]. 2026.</td></tr><tr><td><a href="papers/sem.pdf#page=6">[8] Sem-MoE</a></td><td>LI Y, ZHANG Z, WANG Z, et al. Semantic parallelism: redefining efficient MoE inference via model-data co-scheduling[C]//International Conference on Learning Representations. 2026.</td></tr><tr><td>[9] Lina</td><td>LI J, JIANG Y, ZHU Y, et al. Accelerating distributed MoE training and inference with Lina[C]//USENIX Annual Technical Conference. 2023: 945–959.</td></tr><tr><td>[10] FineMoE</td><td>YU H, CUI X, ZHANG H, et al. Taming latency-memory trade-off in MoE-based LLM serving via fine-grained expert offloading[C]//European Conference on Computer Systems. ACM, 2026.</td></tr><tr><td><a href="papers/libra.pdf#page=5">[11] Libra</a></td><td>YANG J, KIM Y, MOON S, et al. Libra: effective yet efficient load balancing for large-scale MoE inference[C]//International Conference on Learning Representations. 2026.</td></tr><tr><td>[12] HybriMoE</td><td>ZHONG S, SUN Y, LIANG L, et al. HybriMoE: hybrid CPU-GPU scheduling and cache management for efficient MoE inference[C]//ACM/IEEE Design Automation Conference. 2025: 1–7.</td></tr><tr><td><a href="papers/promoe.pdf#page=6">[13] ProMoE</a></td><td>SONG X, ZHONG Z, CHEN R, et al. ProMoE: fast MoE-based LLM serving using proactive caching[EB/OL]. arXiv:2410.22134v3, 2025.</td></tr><tr><td><a href="papers/expertflow.pdf#page=3">[14] ExpertFlow</a></td><td>HE X, ZHANG S, TANG K, et al. ExpertFlow: efficient mixture-of-experts inference via predictive expert caching and token scheduling[C]//Design Automation Conference. 2026.</td></tr><tr><td>[15] DIRECTOR</td><td>LIU Q, GUO K, HONG Z, et al. DIRECTOR: accelerating distributed MoE serving via online proactive expert placement[C]//IEEE Conference on Computer Communications. 2026.</td></tr><tr><td><a href="papers/probe.pdf#page=7">[16] PROBE</a></td><td>ZHU Q, YE X, LIU Y, et al. PROBE: co-balancing computation and communication in MoE inference via real-time predictive prefetching[EB/OL]. arXiv:2602.00509, 2026.</td></tr><tr><td><a href="papers/free.pdf#page=5">[17] FreeBalance</a></td><td>CHEN P, WU Y, KUANG S, et al. FreeBalance: pre-routing online MoE load balancing via residual workload prediction[EB/OL]. arXiv:2608.14205, 2026.</td></tr><tr><td><a href="papers/adap.pdf#page=6">[18] AdapMoE</a></td><td>ZHONG S, LIANG L, WANG Y, et al. AdapMoE: adaptive sensitivity-based expert gating and management for efficient MoE inference[C]//IEEE/ACM International Conference on Computer-Aided Design. 2024.</td></tr><tr><td><a href="papers/craft.pdf#page=6">[19] CRAFT</a></td><td>ZHAO A, CAI Z, SONG Z, et al. CRAFT: fine-grained cost-aware expert replication for efficient mixture-of-experts serving[C]//Proceedings of Machine Learning and Systems. 2026, 8: 689–700.</td></tr><tr><td><a href="papers/slim.pdf#page=8">[20] SlimCaching</a></td><td>CHEN Q, CHEN X, HUANG K. SlimCaching: edge caching of mixture-of-experts for distributed inference[J]. IEEE Transactions on Mobile Computing, 2026, 25(7): 10924–10938.</td></tr><tr><td>[21] CRAFT核心代码</td><td>ACCELSNOW. CRAFT_core: core implementation of CRAFT[CP/OL]. Version 968ecd9, 2026.</td></tr><tr><td><a href="papers/iser.pdf#page=9">[22] ISER-MoE</a></td><td>PENG J, ZHANG E, DUAN K, et al. ISER-MoE: dynamic in-switch replication of hot experts for load balancing in expert-parallel[EB/OL]. arXiv:2611.09008v1, 2026.</td></tr><tr><td>[23] MoETuner</td><td>GO S, MAHAJAN D. MoETuner: optimized mixture of expert serving with balanced expert placement and token routing[EB/OL]. arXiv:2502.06643, 2025.</td></tr><tr><td><a href="papers/lplb.md">[24] LPLB</a></td><td>DEEPSEEK-AI. LPLB: an LP-based load balancer for expert parallelism[CP/OL]. 2026.</td></tr><tr><td>[25] Kimi K3</td><td>KIMI TEAM. Kimi K3: open frontier intelligence[R/OL]. arXiv:2607.24653, 2026.</td></tr><tr><td><a href="papers/tempo.pdf#page=7">[26] TEMPO</a></td><td>LI J, JIA C, SHEN J, et al. TEMPO: makespan-aware expert-parallel load balancing across memory- and compute-bound regimes[EB/OL]. arXiv:2608.13057, 2026.</td></tr><tr><td>[27] SGLang</td><td>ZHENG L, YIN L, XIE Z, et al. SGLang: efficient execution of structured language model programs[C]//Advances in Neural Information Processing Systems. 2024, 37.</td></tr><tr><td><a href="https://www.lmsys.org/blog/2026-06-26-waterfill-lplb/">[28] Waterfill与LPLB实测</a></td><td>NVIDIA TEAM. Improving DeepEP MoE load balance in SGLang with Waterfill and LPLB[EB/OL]. 2026-06-26.</td></tr></tbody></table></div></details></main><footer><a href="#top">返回顶部 ↑</a>本机阅读专页 · 本轮未改原综述和阶段报告。PDF链接按文件页码定位。</footer></body></html>

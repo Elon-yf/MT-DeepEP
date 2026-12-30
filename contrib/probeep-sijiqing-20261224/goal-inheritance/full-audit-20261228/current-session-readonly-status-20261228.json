@@ -1,0 +1,46 @@
+{
+  "captured_at": "2026-12-28T17:03:54.014058+08:00",
+  "method": "read-only local control-session status via sijiqing --status; no remote command, no process restart, no experiment rerun",
+  "status": {
+    "79": {
+      "state": "starting",
+      "target": "未选择",
+      "status_returncode": 0,
+      "raw_tail": [
+        "状态：starting",
+        "目标：未选择",
+        "控制套接字：/run/user/1000/sijiqing-connect/control.sock"
+      ]
+    },
+    "83": {
+      "state": "starting",
+      "target": "未选择",
+      "status_returncode": 0,
+      "raw_tail": [
+        "状态：starting",
+        "目标：未选择",
+        "控制套接字：/run/user/1000/sijiqing-connect-83/control.sock"
+      ]
+    },
+    "22": {
+      "state": "shell-detected",
+      "target": "10.121.31.22",
+      "status_returncode": 0,
+      "raw_tail": [
+        "状态：shell-detected",
+        "目标：10.121.31.22",
+        "控制套接字：/run/user/1000/sijiqing-connect-22/control.sock"
+      ]
+    }
+  },
+  "identity_receipts": [
+    "/run/user/1000/sijiqing-connect/strict-recovery-20261208.json",
+    "/run/user/1000/sijiqing-connect-83/strict-recovery-20261208.json",
+    "/run/user/1000/sijiqing-connect-22/verified22.json"
+  ],
+  "limitations": [
+    "79/83 current sessions do not expose a selected target in this read-only status",
+    "22 exposes shell-detected only; no new remote file listing was performed",
+    "status output is a control-session observation, not proof of a running service or loaded image"
+  ]
+}

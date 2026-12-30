@@ -1,0 +1,614 @@
+{
+ "79/study-verified.json": {
+  "host": "79",
+  "container": "c2c71ad2861f",
+  "receipt": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/study-verified.json",
+  "entries": [
+   {
+    "remote": "/tmp/rvmt5h.log",
+    "bytes": 1606063,
+    "sha256": "ff8a970aa15b15d04124b1f7ca776f1e574199403515802e0b87e77964663fd2",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rvmt5h.log"
+    ]
+   },
+   {
+    "remote": "/tmp/rvmt5a.log",
+    "bytes": 1642926,
+    "sha256": "56d01687ab37700746208c177d7b58bbe8f613e56ee418c723e906f4e9aa5f43",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rvmt5a.log"
+    ]
+   },
+   {
+    "remote": "/tmp/rvmt4j.log",
+    "bytes": 1358189,
+    "sha256": "c1fe88a89797a8e275d405b310ba2375dac031a907467cd78f2902d4a9e04125",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rvmt4j.log"
+    ]
+   },
+   {
+    "remote": "/tmp/rvmt4k.log",
+    "bytes": 1349327,
+    "sha256": "146ebdbb5dcb4b37b052fdf0b5f6da83df5fd3657b164b15f1c696bb4a80bf62",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rvmt4k.log"
+    ]
+   }
+  ]
+ },
+ "79/mechanism-verified.json": {
+  "host": "79",
+  "container": "c2c71ad2861f",
+  "receipt": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/mechanism-verified.json",
+  "entries": [
+   {
+    "remote": "/data/10.121.37.13/probeep-dsf-100082-2-lzyzl-2/rv-2de4f2259049d3d0.py",
+    "bytes": 25031,
+    "sha256": "2de4f2259049d3d04e25e3e9d6d620bf0fb8c77ee1e034acdfcebcdeb578ef0b",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rv-2de4f2259049d3d0.py"
+    ]
+   },
+   {
+    "remote": "/data/10.121.37.13/probeep-dsf-100082-2-lzyzl-2/rv-1a37a02b96f7bfae.py",
+    "bytes": 24734,
+    "sha256": "1a37a02b96f7bfaeedf4ac1e17bc63769863e769d72788a8980e697af08019c3",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rv-1a37a02b96f7bfae.py"
+    ]
+   },
+   {
+    "remote": "/data/10.121.37.13/probeep-dsf-100082-2-lzyzl-2/rv-4b3a8007df527ccb.py",
+    "bytes": 2795,
+    "sha256": "4b3a8007df527ccbea74c04a8986df0d1dfcf3c5fea23b16fc2c7b226b1858ab",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rv-4b3a8007df527ccb.py"
+    ]
+   },
+   {
+    "remote": "/data/10.121.37.13/probeep-dsf-100082-2-lzyzl-2/rv-c02a99712450bad3.py",
+    "bytes": 2605,
+    "sha256": "c02a99712450bad332959e71172e03db400c83e0c04e533cb9ae18a3ce14b8e9",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rv-c02a99712450bad3.py"
+    ]
+   },
+   {
+    "remote": "/data/10.121.37.13/probeep-dsf-100082-2-lzyzl-2/rv-8f8ce3be136de43b.py",
+    "bytes": 2440,
+    "sha256": "8f8ce3be136de43b967e6367dcaaa1dda9ae3e542456ebd389d56fc33dccc28b",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rv-8f8ce3be136de43b.py"
+    ]
+   },
+   {
+    "remote": "/data/10.121.37.13/probeep-dsf-100082-2-lzyzl-2/rv-cpu-863cad642f1b6eaf.py",
+    "bytes": 49915,
+    "sha256": "863cad642f1b6eafb66853e3980aa81c5e3479f192a56c46ebce59b90c686664",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rv-cpu-863cad642f1b6eaf.py"
+    ]
+   },
+   {
+    "remote": "/data/10.121.37.13/probeep-dsf-100082-2-lzyzl-2/rv-rows-7a51952f86e99527.py",
+    "bytes": 76672,
+    "sha256": "7a51952f86e99527724bae296199ab201f00c801b5d538f0278138bc15ed8621",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rv-rows-7a51952f86e99527.py"
+    ]
+   },
+   {
+    "remote": "/workspace/sglang/sgl-model-gateway/src/middleware.rs",
+    "bytes": 36364,
+    "sha256": "6fdfc5466b4079930dbafa2e83464803f82844a864fd40b3656958d6719d624c",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/middleware.rs"
+    ]
+   }
+  ]
+ },
+ "79/mimo2-verified.json": {
+  "host": "79",
+  "container": "79-mimo-workdir",
+  "receipt": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/mimo2-verified.json",
+  "entries": [
+   {
+    "remote": "/tmp/probeep-natural-100082-2-lzyzl-2/earlysteadycapdrift6/p.log",
+    "bytes": 5949285,
+    "sha256": "d285c8a3a7a8b6cb328af752e39ce3c9044b6c573f993e54b30e78f20d0c0bb6",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/earlysteadycapdrift6.log"
+    ]
+   }
+  ]
+ },
+ "79/mimo3-verified.json": {
+  "host": "79",
+  "container": "79-mimo-workdir",
+  "receipt": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/mimo3-verified.json",
+  "entries": [
+   {
+    "remote": "/tmp/probeep-natural-100082-2-lzyzl-2/earlysteadycapdriftbase/p.log",
+    "bytes": 3651244,
+    "sha256": "922eaf4ec197bb27cdd5380f26c5dfec552ca88d37c092a2940b8924a3b49505",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/earlysteadycapdriftbase.log"
+    ]
+   }
+  ]
+ },
+ "79/mimo1-verified.json": {
+  "host": "79",
+  "container": "79-mimo-workdir",
+  "receipt": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/mimo1-verified.json",
+  "entries": [
+   {
+    "remote": "/tmp/probeep-natural-100082-2-lzyzl-2/earlysteadycapcompetition6/p.log",
+    "bytes": 4444881,
+    "sha256": "89286b43ce4e0f07d1e29cdc67c83a87c916fee11a8ccd9b70cfdac322bc51e1",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/earlysteadycapcompetition6.log"
+    ]
+   }
+  ]
+ },
+ "79/events-verified.json": {
+  "host": "79",
+  "container": "c2c71ad2861f",
+  "receipt": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/events-verified.json",
+  "entries": [
+   {
+    "remote": "/data/10.121.37.13/probeep-dsf-100082-2-lzyzl-2/rv-cbf0c2583a69927e.py",
+    "bytes": 268872,
+    "sha256": "cbf0c2583a69927e2a772bf1bb9562bbc2accb1ef9292da19e6074f3f7fceaeb",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rv-cbf0c2583a69927e.py"
+    ]
+   },
+   {
+    "remote": "/data/10.121.37.13/probeep-dsf-100082-2-lzyzl-2/rv-378223cb1ff1d348.py",
+    "bytes": 4542,
+    "sha256": "378223cb1ff1d348f923dc12de820cb97eb5ce841789120fa7f13a55ef0a453a",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rv-378223cb1ff1d348.py"
+    ]
+   },
+   {
+    "remote": "/data/10.121.37.13/probeep-dsf-100082-2-lzyzl-2/rv-366860911c72ec72.py",
+    "bytes": 53941,
+    "sha256": "366860911c72ec725f850579ee681d4721ea85bb6f3af79385a64c14e7738b75",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rv-366860911c72ec72.py"
+    ]
+   },
+   {
+    "remote": "/data/10.121.37.13/probeep-dsf-100082-2-lzyzl-2/rv-256a6d4a091c5452.py",
+    "bytes": 165765,
+    "sha256": "256a6d4a091c545239c07ea23f9cce47379bafab49c47044241975e9a5ff7ba0",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rv-256a6d4a091c5452.py"
+    ]
+   }
+  ]
+ },
+ "79/last-verified.json": {
+  "host": "79",
+  "container": "c2c71ad2861f",
+  "receipt": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/last-verified.json",
+  "entries": [
+   {
+    "remote": "/tmp/rvra17.log",
+    "bytes": 2246288,
+    "sha256": "7cf449a5ffe7ad8791848a640dee4e724f67fd49c1cdcfcdd9bfaa705c287fe5",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rvra17.log"
+    ]
+   },
+   {
+    "remote": "/tmp/rvrd17.log",
+    "bytes": 2326036,
+    "sha256": "3178d6b6554a9ec90bd8a8549972a101a9675092ff49cec215a6c2bc9900e688",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rvrd17.log"
+    ]
+   },
+   {
+    "remote": "/tmp/rvrc17.log",
+    "bytes": 480977,
+    "sha256": "671fd41fc57870fbd934ffe73771c7d830ec61bcd93670e1466e4f3a0e958b3f",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rvrc17.log"
+    ]
+   },
+   {
+    "remote": "/tmp/rvrb17.log",
+    "bytes": 477679,
+    "sha256": "1da7599aeae3af19aac330ad906b37e85b1474247a81de8015eba1741ebd727c",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rvrb17.log"
+    ]
+   },
+   {
+    "remote": "/tmp/benchbase.log",
+    "bytes": 821769,
+    "sha256": "2b6b3d0554108071c79e6728874f87aa7782d75629aa1e5a60fc80746d6dd338",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/benchbase.log"
+    ]
+   },
+   {
+    "remote": "/tmp/benchrouter.log",
+    "bytes": 599618,
+    "sha256": "0fe6999d108cb4543dc066422429fbd28cf6aa679f54f0d2eab64c8ddfba8e9b",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/benchrouter.log"
+    ]
+   },
+   {
+    "remote": "/tmp/router-before-rb17.log",
+    "bytes": 901546,
+    "sha256": "fd7b34a578e0ae42a58e2fe7ac78224de17e1f38a93715f100ec3f4c59bdf015",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/router-before-rb17.log"
+    ]
+   },
+   {
+    "remote": "/tmp/router-before-re17.log",
+    "bytes": 901870,
+    "sha256": "44fa19a935a5b6430d609fc530e9647dd2c70b81f881112e707e4ddd2d5860ae",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/router-before-re17.log"
+    ]
+   }
+  ]
+ },
+ "79/clock-verified.json": {
+  "host": "79",
+  "container": "c2c71ad2861f",
+  "receipt": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/clock-verified.json",
+  "entries": [
+   {
+    "remote": "/tmp/clock-1240-0.jsonl",
+    "bytes": 489000,
+    "sha256": "693d9c603892b6fd0700ed9fcc523ef860abf64eab23bb67bae02c859cef357e",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/clock-1240-0.jsonl"
+    ]
+   },
+   {
+    "remote": "/tmp/clock-1241-1.jsonl",
+    "bytes": 488821,
+    "sha256": "d557cf5bea69fd7975b36f03521c4af9ce0ed0e7281590c7b7813853134c7e5c",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/clock-1241-1.jsonl"
+    ]
+   },
+   {
+    "remote": "/tmp/clock-1242-2.jsonl",
+    "bytes": 488801,
+    "sha256": "569c9c0b61061df148237290e048d4da04fdf259942aafc7c821f4b1e7ca2b50",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/clock-1242-2.jsonl"
+    ]
+   },
+   {
+    "remote": "/tmp/clock-1243-3.jsonl",
+    "bytes": 488890,
+    "sha256": "e84f92a5ce4ca0a4f8f520efa456cb5ee15987d524c7f4aacac4079712d9a2d0",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/clock-1243-3.jsonl"
+    ]
+   },
+   {
+    "remote": "/tmp/clock-1244-4.jsonl",
+    "bytes": 488828,
+    "sha256": "76b37d17edbc1bd848b13f57097128ed836e480866fb97af8c01f89b70d41cb8",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/clock-1244-4.jsonl"
+    ]
+   },
+   {
+    "remote": "/tmp/clock-1245-5.jsonl",
+    "bytes": 488970,
+    "sha256": "db6dc1fdb79f894ef5a179382944da1c854ee3651a13cfe7823990097d882ffd",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/clock-1245-5.jsonl"
+    ]
+   },
+   {
+    "remote": "/tmp/clock-1246-6.jsonl",
+    "bytes": 488883,
+    "sha256": "1ff631ed5153048ae213c20ecccf7c0de56c0eab7663d056e5bc5c4d3d09603d",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/clock-1246-6.jsonl"
+    ]
+   },
+   {
+    "remote": "/tmp/clock-1247-7.jsonl",
+    "bytes": 488873,
+    "sha256": "c76535982161a905076cd3e6d612db069941eb1f254bb9b980c7e75435f5e4d4",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/clock-1247-7.jsonl"
+    ]
+   },
+   {
+    "remote": "/tmp/clock-1220-0.jsonl",
+    "bytes": 24775,
+    "sha256": "69b27408fd3c3afbe8a98f481d79ee0d41232dda44f8245b1b8de5683a746784",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/clock-1220-0.jsonl"
+    ]
+   },
+   {
+    "remote": "/tmp/clock-1221-1.jsonl",
+    "bytes": 24180,
+    "sha256": "1d58a5c4b733052d5f9969491386b6a41434a78dc2798d3a784d7d5a265ec4d7",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/clock-1221-1.jsonl"
+    ]
+   },
+   {
+    "remote": "/tmp/clock-1222-2.jsonl",
+    "bytes": 24884,
+    "sha256": "dbbdc5974d32d99b56a1c7926669e31a61bad0b509caf81b756b1d3d57f38ebc",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/clock-1222-2.jsonl"
+    ]
+   },
+   {
+    "remote": "/tmp/clock-1223-3.jsonl",
+    "bytes": 25128,
+    "sha256": "067a1877c2ee3bd3a3ce4ac1413b3ba3643594f98e4be57a750c5cdd25c164dc",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/clock-1223-3.jsonl"
+    ]
+   },
+   {
+    "remote": "/tmp/clock-1224-4.jsonl",
+    "bytes": 24652,
+    "sha256": "3aa8a91fcc0bf06947229d33dce0e83d5efa55785e2de514f54d8a45d87ae0ac",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/clock-1224-4.jsonl"
+    ]
+   },
+   {
+    "remote": "/tmp/clock-1225-5.jsonl",
+    "bytes": 24542,
+    "sha256": "0ad583ec35d317d6602df36569768dff3117c0763c4d992365c08a55c1b8de33",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/clock-1225-5.jsonl"
+    ]
+   },
+   {
+    "remote": "/tmp/clock-1226-6.jsonl",
+    "bytes": 24881,
+    "sha256": "06de5b8ced4ab7f02a90a0362813e06a7cd1cd6facdd0b0344eca254debcc4e1",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/clock-1226-6.jsonl"
+    ]
+   },
+   {
+    "remote": "/tmp/clock-1227-7.jsonl",
+    "bytes": 24989,
+    "sha256": "657eac95818e5257144e0ca714865b1f9ceaa746d1ec90256b334bd50f09ff7d",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/clock-1227-7.jsonl"
+    ]
+   }
+  ]
+ },
+ "79/launch-verified.json": {
+  "host": "79",
+  "container": "c2c71ad2861f",
+  "receipt": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/launch-verified.json",
+  "entries": [
+   {
+    "remote": "/data/10.121.37.13/probeep-dsf-100082-2-lzyzl-2/prefill.sh",
+    "bytes": 7382,
+    "sha256": "8fbc7b9e9499b6043c4debad0c851932be19825ee5092931aab58e3ffbb6277b",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/prefill.sh"
+    ]
+   },
+   {
+    "remote": "/data/10.121.37.13/probeep-dsf-100082-2-lzyzl-2/router.sh",
+    "bytes": 241,
+    "sha256": "4595ab1ae7a3fa173d2e9936dc1d9f192cf687973a419552f56152ac16ecfbcb",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/router.sh"
+    ]
+   },
+   {
+    "remote": "/data/10.121.37.13/probeep-dsf-100082-2-lzyzl-2/dsf_client.py",
+    "bytes": 2054,
+    "sha256": "639815e71aef976c628fe060a130727fe61865da7f9742eaf1c96be0322d1abe",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/dsf_client.py"
+    ]
+   },
+   {
+    "remote": "/data/10.121.37.13/probeep-dsf-100082-2-lzyzl-2/dsf_orders.py",
+    "bytes": 3440,
+    "sha256": "2b3eace1d3d6defb528198069b66de2c8dfb780554000d1f73008e0b5d20f6a0",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/dsf_orders.py"
+    ]
+   },
+   {
+    "remote": "/data/10.121.37.13/probeep-dsf-100082-2-lzyzl-2/dsf_probe.py",
+    "bytes": 3285,
+    "sha256": "74930dcdec52d8e78f7eab60815f184e80ac7d4cb37602fd387fa01a88cbe397",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/dsf_probe.py"
+    ]
+   },
+   {
+    "remote": "/data/10.121.37.13/probeep-dsf-100082-2-lzyzl-2/code-9b79e287cf27a6c7.py",
+    "bytes": 5848,
+    "sha256": "9b79e287cf27a6c7d1a9954a5f46e90d8ab6067f68551730508d356f8e29597f",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/code-9b79e287cf27a6c7.py"
+    ]
+   },
+   {
+    "remote": "/data/10.121.37.13/probeep-dsf-100082-2-lzyzl-2/code-48b7f7a425ca61a3.py",
+    "bytes": 5943,
+    "sha256": "48b7f7a425ca61a38aedb504d7359361ab5c9260ac9156ed7eb038bb3b6a04df",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/code-48b7f7a425ca61a3.py"
+    ]
+   },
+   {
+    "remote": "/data/10.121.37.13/probeep-dsf-100082-2-lzyzl-2/dialog-9c708ff54167c6d3.py",
+    "bytes": 7459,
+    "sha256": "9c708ff54167c6d31ff670eb68c7a92004c4ce680d83e34c702431c8b4fafe0c",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/dialog-9c708ff54167c6d3.py"
+    ]
+   },
+   {
+    "remote": "/data/10.121.37.13/probeep-dsf-100082-2-lzyzl-2/smoke-cd8d02909e00b7f8.py",
+    "bytes": 6543,
+    "sha256": "cd8d02909e00b7f82e2449e325ca8356066b07ead8c15e408af314af0434bfe4",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/smoke-cd8d02909e00b7f8.py"
+    ]
+   },
+   {
+    "remote": "/data/10.121.37.13/probeep-dsf-100082-2-lzyzl-2/rv-prefill-ec8204a3037dc5b7.sh",
+    "bytes": 7382,
+    "sha256": "ec8204a3037dc5b72c6e2ee3828ca0220a5bd9a797f1028e34f10531ef1ccd70",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rv-prefill-ec8204a3037dc5b7.sh"
+    ]
+   },
+   {
+    "remote": "/data/10.121.37.13/probeep-dsf-100082-2-lzyzl-2/rv-prefill-8ed90ab84082088d.sh",
+    "bytes": 7382,
+    "sha256": "8ed90ab84082088dbb4f31bf4da8ba36251529a7cb13eb630fa0de8ecd00a2ec",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rv-prefill-8ed90ab84082088d.sh"
+    ]
+   },
+   {
+    "remote": "/workspace/code/README.md",
+    "bytes": 556,
+    "sha256": "923b6cf3eabe5323ff8a71f2d3610869d9c5adeb23642b9cc708156c87067e5a",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/README.md"
+    ]
+   }
+  ]
+ },
+ "83/decold-verified.json": {
+  "host": "83",
+  "container": "decode-rootfs",
+  "receipt": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/83/decold-verified.json",
+  "entries": [
+   {
+    "remote": "/home/mccuseradmin/probeep-dsf-100082-2-lzyzl-2/decode.log",
+    "bytes": 7640158,
+    "sha256": "ecb1717bed9c8ab2d634d40db195f859230b75397ac29472532873d6181517ea",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/83/raw/decode.log"
+    ]
+   }
+  ]
+ },
+ "83/decodelogs-verified.json": {
+  "host": "83",
+  "container": "decode-rootfs",
+  "receipt": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/83/decodelogs-verified.json",
+  "entries": [
+   {
+    "remote": "/home/mccuseradmin/probeep-dsf-100082-2-lzyzl-2/residual-d.log",
+    "bytes": 808563,
+    "sha256": "4139c3b5f052a26f5b4ccc47327e2ad0a759087d861afd5bb24a003aa95b7487",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/83/raw/residual-d.log"
+    ]
+   },
+   {
+    "remote": "/home/mccuseradmin/probeep-dsf-100082-2-lzyzl-2/benchbaset.log",
+    "bytes": 491398,
+    "sha256": "2caf9e02d0d38057d25293212969535d45852145bd35ec910fbda64ced8ac60f",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/83/raw/benchbaset.log"
+    ]
+   },
+   {
+    "remote": "/home/mccuseradmin/probeep-dsf-100082-2-lzyzl-2/benchbase.log",
+    "bytes": 392788,
+    "sha256": "8f3ead01cdbd49f3ca116380017381a20a40e09795d46879b5d0dbb12c5f5ece",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/83/raw/benchbase.log"
+    ]
+   },
+   {
+    "remote": "/home/mccuseradmin/probeep-dsf-100082-2-lzyzl-2/benchmegat.log",
+    "bytes": 408012,
+    "sha256": "f1b6c1ac8763fadf8fba0a74444a16867a61d7d765a468d492867a4fe08230f9",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/83/raw/benchmegat.log"
+    ]
+   },
+   {
+    "remote": "/home/mccuseradmin/probeep-dsf-100082-2-lzyzl-2/benchmega.log",
+    "bytes": 121715,
+    "sha256": "dd6b91407da0d07732f8dfde183c356c1deed59de1d4c1b811e129a92d98356b",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/83/raw/benchmega.log"
+    ]
+   },
+   {
+    "remote": "/home/mccuseradmin/probeep-dsf-100082-2-lzyzl-2/decode-cc.log",
+    "bytes": 2248,
+    "sha256": "ddb790754101a3619c1cad63b40bcb4e7d38113dd8f573fa2b9f52e54cbe24ad",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/83/raw/decode-cc.log"
+    ]
+   }
+  ]
+ },
+ "83/decodesh-verified.json": {
+  "host": "83",
+  "container": "decode-rootfs",
+  "receipt": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/83/decodesh-verified.json",
+  "entries": [
+   {
+    "remote": "/home/mccuseradmin/probeep-dsf-100082-2-lzyzl-2/rootfs/workspace/dsf100082-decode.sh",
+    "bytes": 6851,
+    "sha256": "d5a3cbdecf2a953938070a940b7050c312c78fd90d087e4a40f986706ac82203",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/83/raw/dsf100082-decode.sh"
+    ]
+   },
+   {
+    "remote": "/home/mccuseradmin/probeep-dsf-100082-2-lzyzl-2/rootfs/workspace/benchbaset.sh",
+    "bytes": 6873,
+    "sha256": "bbf7a2c8f76fcb4331ca682a8158d19dd030cb27d94cd87da43c79e37e9a6433",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/83/raw/benchbaset.sh"
+    ]
+   },
+   {
+    "remote": "/home/mccuseradmin/probeep-dsf-100082-2-lzyzl-2/rootfs/workspace/benchmega.sh",
+    "bytes": 7033,
+    "sha256": "d2bc642c497d91bf45523df98d3e4116551d0799e08c556183a8561560b75e4e",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/83/raw/benchmega.sh"
+    ]
+   },
+   {
+    "remote": "/home/mccuseradmin/probeep-dsf-100082-2-lzyzl-2/rootfs/workspace/benchmegat.sh",
+    "bytes": 7055,
+    "sha256": "77ec2b7f2b705c6933e31ad49476857246f77e7fc180455ab68d8f2b57be94f9",
+    "local": [
+     "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/83/raw/benchmegat.sh"
+    ]
+   }
+  ]
+ }
+}

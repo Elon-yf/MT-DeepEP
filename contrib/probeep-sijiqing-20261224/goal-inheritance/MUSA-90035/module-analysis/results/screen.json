@@ -1,0 +1,139 @@
+{
+  "id": "screen",
+  "title": "发起前筛选：少发了多少，误拦了谁",
+  "question": "用历史负载提前否决预搬，会放弃比常驻副本更好的方案吗？",
+  "finding": "C1 Split在本组拦下22次（132MiB），其中4次打平、无严格误拦。C32拦下5次，帧21层号27误拦：新方案降21块，常驻降5块。",
+  "basis": "Car全发，Local只用常驻，Split在预测和前两次历史都判常驻更优时跳过。C1两组候选数不同，Split对Car净少发21次（126MiB），与本组跳过数分开算。",
+  "action": "C32先把否决改为只记录，保留发起。按层记录历史与当前的胜负翻转，优先复核层号27。",
+  "boundary": "误拦按同次真实路由、假设及时到达计算。C32每策略仅一帧，不能把16块折算成时延损失。",
+  "falsify": "若独立C32输入上严格误拦消失，且配对耗时稳定下降，再考虑启用硬筛选。",
+  "sources": [
+    "audit/q4-run-index-v2-20261229.json",
+    "audit/q4-whole-20261229.json",
+    "audit/q4-choice-20261229.json",
+    "data/decisions34.csv",
+    "data/polls34.csv",
+    "data/analyze34.py",
+    "data/gate34.cpp",
+    "code/decisions.py"
+  ],
+  "table": [
+    [
+      "并发与策略",
+      "评估",
+      "发起",
+      "跳过",
+      "误拦",
+      "跳过中打平"
+    ],
+    [
+      "C1 car",
+      112,
+      112,
+      0,
+      0,
+      0
+    ],
+    [
+      "C1 local",
+      112,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      "C1 split",
+      113,
+      91,
+      22,
+      0,
+      4
+    ],
+    [
+      "C32 car",
+      32,
+      32,
+      0,
+      0,
+      0
+    ],
+    [
+      "C32 split",
+      32,
+      27,
+      5,
+      1,
+      1
+    ]
+  ],
+  "metrics": {
+    "by_group": {
+      "C1 car": {
+        "evaluated": 112,
+        "issued": 112,
+        "skipped": 0,
+        "skipped_strict": 0,
+        "skipped_tie": 0,
+        "avoided_MiB": 0,
+        "missed_blocks": 0
+      },
+      "C1 local": {
+        "evaluated": 112,
+        "issued": 0,
+        "skipped": 0,
+        "skipped_strict": 0,
+        "skipped_tie": 0,
+        "avoided_MiB": 0,
+        "missed_blocks": 0
+      },
+      "C1 split": {
+        "evaluated": 113,
+        "issued": 91,
+        "skipped": 22,
+        "skipped_strict": 0,
+        "skipped_tie": 4,
+        "avoided_MiB": 132,
+        "missed_blocks": 0
+      },
+      "C32 car": {
+        "evaluated": 32,
+        "issued": 32,
+        "skipped": 0,
+        "skipped_strict": 0,
+        "skipped_tie": 0,
+        "avoided_MiB": 0,
+        "missed_blocks": 0
+      },
+      "C32 split": {
+        "evaluated": 32,
+        "issued": 27,
+        "skipped": 5,
+        "skipped_strict": 1,
+        "skipped_tie": 1,
+        "avoided_MiB": 30,
+        "missed_blocks": 16
+      }
+    },
+    "totals": {
+      "evaluated": 401,
+      "issued": 262,
+      "skipped": 27,
+      "skipped_strict": 1,
+      "skipped_tie": 5,
+      "avoided_MiB": 162,
+      "missed_blocks": 16
+    },
+    "missed": [
+      {
+        "frame": 21,
+        "step": 28,
+        "layer": 27,
+        "candidate": 21,
+        "resident": 5
+      }
+    ],
+    "c1_net_fewer": 21
+  },
+  "script": "decisions.py"
+}

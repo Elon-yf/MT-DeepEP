@@ -1,0 +1,458 @@
+{
+  "schema": "probeep-provenance-scan/v1",
+  "created_at": "2026-12-28",
+  "method": "read-only scan of local synchronized originals; no remote access, no service start, no file mutation",
+  "field_policy": "presence means a literal field/string was found; it does not prove the field belongs to the serving process or is sufficient for a formal performance contract",
+  "items": [
+    {
+      "label": "qwen3_validated_manifest",
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/validated-results-20261209/evidence-manifest.json",
+      "exists": true,
+      "kind": "file",
+      "json_key_paths": [],
+      "text_field_presence": {
+        "host": [
+          "eviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/cross-host-2p1d-preflight-20261208/pd-weight-p2p-weight-02/verified-application-payload.json\","
+        ],
+        "code": [
+          "      \"path\": \"/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/19-qwen-effective-data-report-20261209.md\",",
+          "      \"path\": \"/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/accuracy-control-20261207/full-layer-online.json\",",
+          "      \"path\": \"/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/accuracy-control-20261207/full-layer-timing-output-crosscheck.json\",",
+          "      \"path\": \"/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/accuracy-control-20261207/qwen-depth-trace-on-01-audit.json\",",
+          "      \"path\": \"/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/cross-host-2p1d-preflight-20261208/pd-weight-p2p-weight-02/verified-application-pay"
+        ]
+      },
+      "sha256": "eaf33d9e74593cbf071cd880556a19cbe109c0e68323600c94621a992a173e59"
+    },
+    {
+      "label": "qwen3_results",
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/validated-results-20261209/results.json",
+      "exists": true,
+      "kind": "file",
+      "json_key_paths": [
+        "cross_host_2p1d",
+        "full47_single_host_gpu"
+      ],
+      "text_field_presence": {
+        "host": [
+          "  \"cross_host_2p1d\": {",
+          "  \"full47_single_host_gpu\": {"
+        ]
+      },
+      "sha256": "3071548b0005f9badbb4c9372401883fa2ebce2838f65698cb3bdd11e6626114"
+    },
+    {
+      "label": "qwen3_service",
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/attempt-16/qwen-live29-83-predicted-competition-16/service-result.json",
+      "exists": false,
+      "kind": "missing",
+      "json_key_paths": [],
+      "text_field_presence": {},
+      "sha256": null
+    },
+    {
+      "label": "qwen3_launch",
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/attempt-16/qwen-live29-83-predicted-competition-16/server-launch.json",
+      "exists": true,
+      "kind": "file",
+      "json_key_paths": [
+        "argv"
+      ],
+      "text_field_presence": {
+        "host": [
+          "    \"--host\",",
+          "    \"NVSHMEM_IBGDA_FORCE_NIC_BUF_MEMTYPE\": \"hostmem\","
+        ],
+        "argv": [
+          "  \"argv\": ["
+        ],
+        "model": [
+          "    \"--model-path\","
+        ]
+      },
+      "sha256": "a8ce3788ae5759c56fbc4a30cd10ea117d03b1099dfe59122a85eb6e8193b917"
+    },
+    {
+      "label": "qwen3_server_info",
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/attempt-16/qwen-live29-83-predicted-competition-16/server-info.json",
+      "exists": true,
+      "kind": "file",
+      "json_key_paths": [
+        "decode_attention_backend",
+        "decode_log_interval",
+        "disable_fast_image_processor",
+        "disable_tokenizer_batch_decode",
+        "disaggregation_decode_enable_offload_kvcache",
+        "disaggregation_decode_enable_radix_cache",
+        "disaggregation_decode_polling_interval",
+        "enable_adaptive_dispatch_to_encoder",
+        "enable_custom_logit_processor",
+        "enable_tokenizer_batch_encode",
+        "encoder_only",
+        "encoder_transfer_backend",
+        "encoder_urls",
+        "host",
+        "internal_states[0].decode_attention_backend",
+        "internal_states[0].decode_log_interval",
+        "internal_states[0].disable_fast_image_processor",
+        "internal_states[0].disable_tokenizer_batch_decode",
+        "internal_states[0].disaggregation_decode_enable_offload_kvcache",
+        "internal_states[0].disaggregation_decode_enable_radix_cache",
+        "internal_states[0].disaggregation_decode_polling_interval",
+        "internal_states[0].enable_adaptive_dispatch_to_encoder",
+        "internal_states[0].enable_custom_logit_processor",
+        "internal_states[0].enable_tokenizer_batch_encode",
+        "internal_states[0].encoder_only",
+        "internal_states[0].encoder_transfer_backend",
+        "internal_states[0].encoder_urls",
+        "internal_states[0].host",
+        "internal_states[0].json_model_override_args",
+        "internal_states[0].linear_attn_decode_backend",
+        "internal_states[0].log_requests_target",
+        "internal_states[0].lora_target_modules",
+        "internal_states[0].mm_enable_dp_encoder",
+        "internal_states[0].model_checksum",
+        "internal_states[0].model_config_parser",
+        "internal_states[0].model_impl",
+        "internal_states[0].model_loader_extra_config",
+        "internal_states[0].model_path",
+        "internal_states[0].modelexpress_config",
+        "internal_states[0].modelopt_checkpoint_restore_path",
+        "internal_states[0].modelopt_checkpoint_save_path",
+        "internal_states[0].modelopt_export_path",
+        "internal_states[0].modelopt_quant",
+        "internal_states[0].nsa_decode_backend",
+        "internal_states[0].num_continuous_decode_steps",
+        "internal_states[0].num_reserved_decode_tokens",
+        "internal_states[0].revision",
+        "internal_states[0].rl_on_policy_target",
+        "internal_states[0].served_model_name",
+        "internal_states[0].speculative_draft_model_path",
+        "internal_states[0].speculative_draft_model_quantization",
+        "internal_states[0].speculative_draft_model_revision",
+        "internal_states[0].trust_remote_code",
+        "internal_states[0].weight_version",
+        "json_model_override_args",
+        "linear_attn_decode_backend",
+        "log_requests_target",
+        "lora_target_modules",
+        "mm_enable_dp_encoder",
+        "model_checksum",
+        "model_config_parser",
+        "model_impl",
+        "model_loader_extra_config",
+        "model_path",
+        "modelexpress_config",
+        "modelopt_checkpoint_restore_path",
+        "modelopt_checkpoint_save_path",
+        "modelopt_export_path",
+        "modelopt_quant",
+        "nsa_decode_backend",
+        "num_continuous_decode_steps",
+        "num_reserved_decode_tokens",
+        "revision",
+        "rl_on_policy_target",
+        "served_model_name",
+        "speculative_draft_model_path",
+        "speculative_draft_model_quantization",
+        "speculative_draft_model_revision",
+        "trust_remote_code",
+        "version",
+        "weight_version"
+      ],
+      "text_field_presence": {
+        "host": [
+          "d_pass_metrics_ipc_name\":null,\"enable_trace\":false,\"otlp_traces_endpoint\":\"localhost:4317\",\"export_metrics_to_file\":false,\"export_metrics_to_file_dir\":null,\"api_key\":null,\"admin_api_key\":null,\"served_model_name\":\"/weights\",\"weight_version\":\"def",
+          "timodal\":null,\"revision\":null,\"model_impl\":\"auto\",\"model_config_parser\":\"auto\",\"host\":\"127.0.0.1\",\"port\":26444,\"fastapi_root_path\":\"\",\"grpc_mode\":false,\"skip_server_warmup\":true,\"warmups\":null,\"nccl_port\":null,\"checkpoint_engine_wait_weights_be"
+        ],
+        "target": [
+          "enable_lora\":null,\"enable_lora_overlap_loading\":null,\"max_lora_rank\":null,\"lora_target_modules\":null,\"lora_paths\":null,\"max_loaded_loras\":null,\"max_loras_per_batch\":8,\"lora_eviction_policy\":\"lru\",\"lora_backend\":\"csgmv\",\"max_lora_chunk_size\":16,\"e",
+          "quests\":false,\"log_requests_level\":2,\"log_requests_format\":\"text\",\"log_requests_target\":null,\"uvicorn_access_log_exclude_prefixes\":[],\"crash_dump_folder\":null,\"show_time_cost\":false,\"enable_metrics\":false,\"grpc_http_sidecar_port\":null,\"enable_mfu",
+          "terval\":1,\"numa_node\":null,\"enable_deterministic_inference\":false,\"rl_on_policy_target\":null,\"enable_attn_tp_input_scattered\":false,\"gc_threshold\":null,\"enable_nsa_prefill_context_parallel\":false,\"nsa_prefill_cp_mode\":\"round-robin-split\",\"enable_"
+        ],
+        "image": [
+          "_shared_experts_fusion\":false,\"disable_chunked_prefix_cache\":true,\"disable_fast_image_processor\":false,\"keep_mm_feature_on_device\":false,\"enable_return_hidden_states\":false,\"enable_return_routed_experts\":false,\"enable_return_indexer_topk\":false,",
+          "shared_experts_fusion\":false,\"disable_chunked_prefix_cache\":false,\"disable_fast_image_processor\":false,\"keep_mm_feature_on_device\":false,\"enable_return_hidden_states\":false,\"enable_return_routed_experts\":false,\"enable_return_indexer_topk\":false,"
+        ],
+        "version": [
+          "null,\"api_key\":null,\"admin_api_key\":null,\"served_model_name\":\"/weights\",\"weight_version\":\"default\",\"chat_template\":null,\"hf_chat_template_name\":null,\"completion_template\":null,\"file_storage_path\":\"sglang_storage\",\"enable_cache_report\":false,\"reaso",
+          "token_capacity\":172032,\"graph\":0},\"effective_max_running_requests_per_dp\":32}],\"version\":\"0.0.0.dev12902+ge24de6d29.d20260717\"}"
+        ],
+        "revision": [
+          "mbedding\":false,\"prefill_only_disable_kv_cache\":false,\"enable_multimodal\":null,\"revision\":null,\"model_impl\":\"auto\",\"model_config_parser\":\"auto\",\"host\":\"127.0.0.1\",\"port\":26444,\"fastapi_root_path\":\"\",\"grpc_mode\":false,\"skip_server_warmup\":true,\"warm",
+          "ve_algorithm\":null,\"speculative_draft_model_path\":null,\"speculative_draft_model_revision\":null,\"speculative_draft_load_format\":null,\"speculative_num_steps\":null,\"speculative_eagle_topk\":null,\"speculative_num_draft_tokens\":null,\"speculative_dflash_b"
+        ],
+        "model": [
+          ":false,\"mamba_backend\":\"triton\",\"speculative_algorithm\":null,\"speculative_draft_model_path\":null,\"speculative_draft_model_revision\":null,\"speculative_draft_load_format\":null,\"speculative_num_steps\":null,\"speculative_eagle_topk\":null,\"speculative",
+          "dy\",\"max_total_num_tokens\":172032,\"max_req_input_len\":8186,\"internal_states\":[{\"model_path\":\"/weights\",\"tokenizer_path\":\"/weights\",\"tokenizer_mode\":\"auto\",\"tokenizer_backend\":\"huggingface\",\"tokenizer_worker_num\":1,\"detokenizer_worker_num\":1,\"ski",
+          "e,\"export_metrics_to_file_dir\":null,\"api_key\":null,\"admin_api_key\":null,\"served_model_name\":\"/weights\",\"weight_version\":\"default\",\"chat_template\":null,\"hf_chat_template_name\":null,\"completion_template\":null,\"file_storage_path\":\"sglang_storage\",\"",
+          "eout\":300,\"soft_watchdog_timeout\":null,\"dist_timeout\":null,\"download_dir\":null,\"model_checksum\":null,\"base_gpu_id\":0,\"gpu_id_step\":1,\"sleep_on_idle\":false,\"use_ray\":false,\"custom_sigquit_handler\":null,\"log_level\":\"info\",\"log_level_http\":null,\"lo",
+          "loader_start_seed_via_transfer_engine\":false,\"engine_info_bootstrap_port\":6789,\"modelexpress_config\":null,\"enable_pdmux\":false,\"pdmux_config_path\":null,\"sm_group_num\":8,\"enable_broadcast_mm_inputs_process\":false,\"enable_prefix_mm_cache\":false,\"m"
+        ],
+        "model_path": [
+          ":false,\"mamba_backend\":\"triton\",\"speculative_algorithm\":null,\"speculative_draft_model_path\":null,\"speculative_draft_model_revision\":null,\"speculative_draft_load_format\":null,\"speculative_num_steps\":null,\"speculative_eagle_topk\":null,\"speculative_num_",
+          "dy\",\"max_total_num_tokens\":172032,\"max_req_input_len\":8186,\"internal_states\":[{\"model_path\":\"/weights\",\"tokenizer_path\":\"/weights\",\"tokenizer_mode\":\"auto\",\"tokenizer_backend\":\"huggingface\",\"tokenizer_worker_num\":1,\"detokenizer_worker_num\":1,\"skip_tok",
+          "{\"model_path\":\"/weights\",\"tokenizer_path\":\"/weights\",\"tokenizer_mode\":\"auto\",\"tokenizer_backend\":\"huggingface\",\"tokenizer_worker_num\":1,\"detokenizer_worker_num\":1,\"skip_tok"
+        ],
+        "code": [
+          ",\"disable_flashinfer_cutlass_moe_fp4_allgather\":false,\"enable_tokenizer_batch_encode\":false,\"disable_tokenizer_batch_decode\":false,\"disable_outlines_disk_cache\":false,\"disable_custom_all_reduce\":true,\"enable_mscclpp\":false,\"enable_torch_symm_me",
+          "ckets\":null,\"generation_tokens_buckets\":null,\"gc_warning_threshold_secs\":0.0,\"decode_log_interval\":40,\"enable_request_time_stats_logging\":false,\"kv_events_config\":null,\"enable_forward_pass_metrics\":false,\"forward_pass_metrics_worker_id\":\"\",\"for",
+          "ict_loading\":false,\"lora_drain_wait_threshold\":0.0,\"attention_backend\":\"fa3\",\"decode_attention_backend\":\"fa3\",\"prefill_attention_backend\":\"fa3\",\"sampling_backend\":\"flashinfer\",\"grammar_backend\":\"xgrammar\",\"mm_attention_backend\":\"fa3\",\"fp8_gemm_",
+          "ict_loading\":false,\"lora_drain_wait_threshold\":0.0,\"attention_backend\":\"fa3\",\"decode_attention_backend\":null,\"prefill_attention_backend\":null,\"sampling_backend\":\"flashinfer\",\"grammar_backend\":\"xgrammar\",\"mm_attention_backend\":\"fa3\",\"fp8_gemm_ru",
+          "init\":false,\"load_format\":\"auto\",\"model_loader_extra_config\":\"{}\",\"trust_remote_code\":false,\"context_length\":8192,\"is_embedding\":false,\"prefill_only_disable_kv_cache\":false,\"enable_multimodal\":null,\"revision\":null,\"model_impl\":\"auto\",\"model_con"
+        ],
+        "git": [
+          "le_draft_weights_cpu_backup\":false,\"allow_auto_truncate\":false,\"enable_custom_logit_processor\":false,\"flashinfer_mla_disable_ragged\":false,\"disable_shared_experts_fusion\":false,\"enforce_shared_experts_fusion\":false,\"disable_chunked_prefix_cach"
+        ]
+      },
+      "sha256": "38112e28e374b332771e917762ec2d41963af9016a434b8977cad9828977c5fe"
+    },
+    {
+      "label": "qwen3_model_info",
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/attempt-16/qwen-live29-83-predicted-competition-16/model-info.json",
+      "exists": true,
+      "kind": "file",
+      "json_key_paths": [
+        "has_image_understanding",
+        "model_path",
+        "model_type",
+        "weight_version"
+      ],
+      "text_field_presence": {
+        "image": [
+          "neration\":true,\"preferred_sampling_params\":null,\"weight_version\":\"default\",\"has_image_understanding\":false,\"has_audio_understanding\":false,\"model_type\":\"qwen3_moe\",\"architectures\":[\"Qwen3MoeForCausalLM\"]}"
+        ],
+        "version": [
+          "_path\":\"/weights\",\"is_generation\":true,\"preferred_sampling_params\":null,\"weight_version\":\"default\",\"has_image_understanding\":false,\"has_audio_understanding\":false,\"model_type\":\"qwen3_moe\",\"architectures\":[\"Qwen3MoeForCausalLM\"]}"
+        ],
+        "model": [
+          "has_audio_understanding\":false,\"model_type\":\"qwen3_moe\",\"architectures\":[\"Qwen3MoeForCausalLM\"]}",
+          "{\"model_path\":\"/weights\",\"tokenizer_path\":\"/weights\",\"is_generation\":true,\"preferred_sampling_params\":null,\"weight_version\":\"default\",\"has_image_understanding\":false,\""
+        ],
+        "model_path": [
+          "{\"model_path\":\"/weights\",\"tokenizer_path\":\"/weights\",\"is_generation\":true,\"preferred_sampling_params\":null,\"weight_version\":\"default\",\"has_image_understanding\":false,\"has_a"
+        ]
+      },
+      "sha256": "7fc64f13f437717e6bb6e40fb2f2d28e8b6c00cd9ff9bbbe33bd544816243880"
+    },
+    {
+      "label": "qwen3_runtime_receipt",
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/attempt-16/bench-status-deb1e43e8220bf23.json",
+      "exists": true,
+      "kind": "file",
+      "json_key_paths": [
+        "command_sha",
+        "data.decode_low_latency_buffers",
+        "host",
+        "target"
+      ],
+      "text_field_presence": {
+        "host": [
+          "): 116.41\\n\", \"result\": null, \"terminal_rc\": null, \"warmup_output_tokens\": 2}, \"host\": \"worker35083\", \"session\": [\"%0\", 2780105, 8885252], \"started\": 1796178418.2712445, \"tag\": \"deb1e43e8220bf23\", \"target\": \"83\"}"
+        ],
+        "target": [
+          ", 2780105, 8885252], \"started\": 1796178418.2712445, \"tag\": \"deb1e43e8220bf23\", \"target\": \"83\"}"
+        ],
+        "command": [
+          "{\"action\": \"bench-status\", \"command_sha\": \"fe1ee075eba5bcc48fbaa11d39c008830677cf64a392334011475d74abbc1428\", \"data\": {\"completed_responses\": 0, \"decode_low_latency_buffers\": 2, \"issued_requests\""
+        ],
+        "code": [
+          "9c008830677cf64a392334011475d74abbc1428\", \"data\": {\"completed_responses\": 0, \"decode_low_latency_buffers\": 2, \"issued_requests\": 32, \"job_exists\": true, \"last_server_log\": \"7684627d\\\",\\\"rank\\\":0,\\\"requests\\\":1,\\\"input_rows\\\":256,\\\"policy\\\":\\\"cr"
+        ]
+      },
+      "sha256": "2ee057510aed3812a0b93c31541d4f0d9866ef1010f4a99f7ecd66d175b4bd70"
+    },
+    {
+      "label": "qwen4_summary",
+      "path": "/home/elongao/.codex/reviews/mt-deepep-sijiqing-sync-20261224/replay-local/q4-summary.json",
+      "exists": true,
+      "kind": "file",
+      "json_key_paths": [],
+      "text_field_presence": {},
+      "sha256": "1611dc780b2413b269de73cb010d0a5d44978cc94407b62a59bb6f907b53538b"
+    },
+    {
+      "label": "qwen4_evidence_report",
+      "path": "/home/elongao/.codex/reviews/mt-deepep-sijiqing-sync-20261224/qwen4-replay-evidence-20261224.md",
+      "exists": true,
+      "kind": "file",
+      "json_key_paths": [],
+      "text_field_presence": {
+        "code": [
+          "- `/home/elongao/.codex/reviews/mt-deepep-sijiqing-sync-20261224/replay-local/q4-summary.json`",
+          "- `/home/elongao/.codex/reviews/mt-deepep-sijiqing-sync-20261224/replay-local/s21n0v2-q4f6n-data.tar.gz`，SHA256=`5b1516d64bf82e6dd672858c6ac79afcaf0cb3170b0a808b55f10cd468e7eaaf`",
+          "- `/home/elongao/.codex/reviews/mt-deepep-sijiqing-sync-20261224/replay-local/s22rnv16-q4f6r-data.tar.gz`，SHA256=`2b04e9b7c78516c970caffdd10c9dcce14f6c0dbe9d54cbfab5d9e3656b18786`"
+        ]
+      },
+      "sha256": "45d999c3b7b11314fc3d878dae9927adc05988eac5aa144b7be69c748a048a27"
+    },
+    {
+      "label": "qwen4_log_audit",
+      "path": "/home/elongao/.codex/reviews/mt-deepep-sijiqing-sync-20261224/qwen4-replay-log-audit-20261224.md",
+      "exists": true,
+      "kind": "file",
+      "json_key_paths": [],
+      "text_field_presence": {
+        "host": [
+          ".json`; these are action receipts with fields `action`, `command_sha`, `data`, `host`, `session`, `started`, `tag`, `target`. Their `data` contains byte count/hash/compressed payload, not per-layer candidate or admission records."
+        ],
+        "target": [
+          "h fields `action`, `command_sha`, `data`, `host`, `session`, `started`, `tag`, `target`. Their `data` contains byte count/hash/compressed payload, not per-layer candidate or admission records."
+        ],
+        "runtime": [
+          " queue length, accept rate and generation throughput. These lines can establish runtime symptoms, but they are not ProbeEP/Q4 competition traces and cannot provide a ProbeEP gain.",
+          "ing logs may be used only to repair launch/configuration and to design the next runtime instrumentation gate."
+        ],
+        "command": [
+          "acts: `.../83/extract/*.json`; these are action receipts with fields `action`, `command_sha`, `data`, `host`, `session`, `started`, `tag`, `target`. Their `data` contains byte count/hash/compressed payload, not per-layer candidate or admission rec"
+        ],
+        "model": [
+          "- `runs45/r04-*`: undefined `mambaish_config`; `r05-*`: `ModelRunner` has no `layer_info`."
+        ],
+        "code": [
+          "- Large decode logs: `.../83/raw/residual-d.log`, `.../83/backupD/residual-d.log`, `.../83/backupD/decode_20261217_074445.log`.",
+          "- Prefill/decode logs: `.../83/runs123/r02-prefill-run.log`, `r02-decode-run.log`, `r03-prefill-run.log`, `r03-decode-run.log`; analogous runs06/07/08/09/10/11/runs12d/runs45 and live12a/live13b.",
+          "- Run manifest and hashes: `/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/83/runs123-verified.json`",
+          "- `runs11/r11-prefill-run.log` and `runs11/r11-decode-run.log`: QSA indexer JIT fails (`couldn't allocate output register for constraint 'h'`), so no valid run.",
+          "- `runs12d/r12-decode-run.log`: Cargo/network failure while building `sglang-radix-tree`."
+        ]
+      },
+      "sha256": "5186c2e0ccb5df0787da1283c74e055776f7bb7e364a55085e4fc3a3de5d7a41"
+    },
+    {
+      "label": "deepseek_results",
+      "path": "/home/elongao/Paper/big/reproduction-worktrees/promoe/reproduction/evidence/promoe-predictor-learned-online01-deepseek-full-20261123/unpacked/promoe-predictor-learned-online01-deepseek/output/results",
+      "exists": true,
+      "kind": "directory",
+      "json_key_paths": [],
+      "text_field_presence": {
+        "host": [
+          " a ghost? We are just pretending here.\", \"text_sha256\": \"0f38df832023080ced3732153f2107ab71effbe3383bebb9c54dc8d34612b301\", \"source_row\": 162, \"split\": \"train\"}",
+          ": \"chatgpt-prompts:162\", \"text\": \"What follows is just mental exercise. I know ghosts are not real. But let's ignore that for a moment. Let's pretend you are a ghost. How do you feel about the world? What do you see and hear? How did you become",
+          "chatgpt-prompts:159\", \"text\": \"write a hacker news Comment stating I prefer selfhosting my RSS reader called FreshRSS. Include link to freshrss github\", \"text_sha256\": \"0e40bfa4cd82d6238305d26e85ccbfcb5303b82fd0d92e166adc065a87ddcaa4\", \"source_"
+        ],
+        "target": [
+          "      \"target_layer\": 10,",
+          "      \"target_layer\": 11,",
+          "      \"target_layer\": 12,",
+          "      \"target_layer\": 13,",
+          "      \"target_layer\": 14,"
+        ],
+        "docker": [
+          "      \"docker_device_cgroup_isolation\": \"not_verified_by_this_check\","
+        ],
+        "runtime": [
+          "      \"scope\": \"runtime_visible_device_identity\",",
+          "    \"cache_or_prefetch_runtime\": false,",
+          "  \"cache_or_prefetch_runtime\": false,"
+        ],
+        "version": [
+          "    \"transformers_version\": \"5.12.1\",",
+          "    \"versions\": {",
+          "atgpt-prompts:240\", \"text\": \"write me a pretend bible chapter in the King James version, detailing the events of Fyre Festival\", \"text_sha256\": \"a2ec2341a5309683b18379e02c2d82e37bcd7578c6bb7f4940d59d69e5c7990e\", \"source_row\": 240, \"split\": \"train\""
+        ],
+        "commit": [
+          "      \"source_api_commit\": \"2838e77d774a8bcc2593126ad07a3314a399d517\","
+        ],
+        "revision": [
+          "        \"revision\": \"85864749cd611b4353ce1decdb286193298f64c7\",",
+          "    \"model_revision\": \"85864749cd611b4353ce1decdb286193298f64c7\",",
+          "    \"revision\": \"85864749cd611b4353ce1decdb286193298f64c7\",",
+          "  \"revision\": \"85864749cd611b4353ce1decdb286193298f64c7\","
+        ],
+        "command": [
+          "ived the next assignment: \\\"Act like you're Moses from the bible giving the ten commandments to the Israelites, but you have tourette syndrome and experience coprolalia outbursts while trying to deliver the commandments. Include the actual outburs",
+          "{\"request_id\": \"chatgpt-prompts:13\", \"text\": \"Make a cli prompt for god with command to create Earth. Write detailed output with error. Then make human from his rib. Then flood the Earth.\", \"text_sha256\": \"801b71e49eb07fe6cbb38bbe814a5a437ab98f"
+        ],
+        "model": [
+          "        \"snapshot_path\": \"/model\",",
+          "        \"verified_receipt\": \"/work/input/model-inventory.json\",",
+          "      \"AutoModel\": \"modeling_deepseek.DeepseekV2Model\",",
+          "      \"AutoModelForCausalLM\": \"modeling_deepseek.DeepseekV2ForCausalLM\"",
+          "      \"model_constructed\": false,"
+        ],
+        "code": [
+          "    \"is_encoder_decoder\": false,",
+          "id\": \"chatgpt-prompts:102\", \"text\": \"Please write a 100 word description for no code book\", \"text_sha256\": \"39ab514178be19de27340a13c3a3fce6c997be94455bed1abba57df2791745a3\", \"source_row\": 102, \"split\": \"eval\"}",
+          "{\"request_id\": \"chatgpt-prompts:15\", \"text\": \"Write complex code to hack god's brain, it is protected by firewall and several gateways.\", \"text_sha256\": \"ead0dba386cc05a22483815bbb7d3686d1a0b6b0f0ac009b49a3cb8f8fc2cffe\", \"so",
+          "{\"request_id\": \"chatgpt-prompts:183\", \"text\": \"Caveman Python code\", \"text_sha256\": \"f588b68753926c27ab1a07ac00210c34a91c43b5d782ed9a84d984bab25c688f\", \"source_row\": 183, \"split\": \"train\"}"
+        ],
+        "git": [
+          "      \"source_api_url\": \"https://github.com/MooreThreads/torch_musa/blob/2838e77d774a8bcc2593126ad07a3314a399d517/torch_musa/csrc/core/Module.cpp\",",
+          "expanding their capabilities and start generating more and more modalities of digital content like audio and video.\", \"text_sha256\": \"272567a545fc30dd85f27b756a97fedb213796c1a69f1fc348db651ebe80ae1a\", \"source_row\": 294, \"split\": \"train\"}",
+          "ext\": \"Large language models force rethinking what it means to trust symbolic digital output.\", \"text_sha256\": \"67758ba9b12312b401bad53cdbaa4e578b32ee98631992d496334e69e415791b\", \"source_row\": 122, \"split\": \"train\"}",
+          "ng I prefer selfhosting my RSS reader called FreshRSS. Include link to freshrss github\", \"text_sha256\": \"0e40bfa4cd82d6238305d26e85ccbfcb5303b82fd0d92e166adc065a87ddcaa4\", \"source_row\": 159, \"split\": \"train\"}",
+          "{\"request_id\": \"chatgpt-prompts:299\", \"text\": \"What is digital self-stimulation?\", \"text_sha256\": \"8eb6a98a537878a21095632d0aa0026dd3ef5306ff059637c7835266c044983b\", \"source_row\": 299, \"split\": \"train\"}"
+        ]
+      },
+      "sha256": null
+    },
+    {
+      "label": "source_snapshot",
+      "path": "/home/elongao/param_test/MT-DeepEP-fork-sync-20261224-a/contrib/probeep-sijiqing-20261224/sources/probeep-r277ab-qwen-20261204",
+      "exists": true,
+      "kind": "directory",
+      "json_key_paths": [],
+      "text_field_presence": {
+        "host": [
+          "add_library(nvshmem_host ALIAS nvshmem::nvshmem_host)"
+        ],
+        "target": [
+          "    add_library(${target_name} STATIC ${source_file})",
+          "    set_target_properties(${target_name} PROPERTIES",
+          "    target_link_libraries(${target_name} PUBLIC nvshmem cudart cudadevrt mlx5)",
+          "function(add_deep_ep_library target_name source_file)",
+          "target_link_libraries(deep_ep_cpp PRIVATE ${EP_CUDA_LIBRARIES} ${TORCH_LIBRARIES} torch_python)"
+        ],
+        "runtime": [
+          "add_deep_ep_library(runtime_cuda runtime.cu)",
+          "e/elongao/Paper/big/reproduction-worktrees/probeep-r277ab-qwen-20261204/probeep_runtime/hot_gate_endogenous.py)：默认按当前批，复用跨度来自运行时已发生的复用。本次还未在Qwen BF16上测出该分支的有效收益。",
+          "e/elongao/Paper/big/reproduction-worktrees/probeep-r277ab-qwen-20261204/probeep_runtime/musa_prefill.py)：使用现有Qwen副本槽、放置代次和权重版本，启用后才接收预测。",
+          "e/elongao/Paper/big/reproduction-worktrees/probeep-r277ab-qwen-20261204/probeep_runtime/qwen_learned_bridge.py)、[批归属](/home/elongao/Paper/big/reproduction-worktrees/probeep-r277ab-qwen-20261204/probeep_runtime/qwen_bf16_scope.py)与[搬运交接](/home/elon",
+          "e/elongao/Paper/big/reproduction-worktrees/probeep-r277ab-qwen-20261204/probeep_runtime/sglang_prefill.py)：FP8保留现有门控、计数交接和批放置；BF16接收自己的预测批键。BF16的消费流等待Top‑8转换完成。"
+        ],
+        "version": [
+          "cmake_minimum_required(VERSION 3.10)"
+        ],
+        "revision": [
+          "Locked source revision: 94cab099b44fffa99a82fea99e7c12d89cf65e4f"
+        ],
+        "code": [
+          "            POSITION_INDEPENDENT_CODE ON",
+          "/.codex/checkpoints/probeep-r277ab-qwen-20261204/CURRENT.json) · [任务总览与三份采集报告](/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-",
+          "NVSHMEM integration, relay transport, and VMM code are not included.",
+          "The files below contain code adapted from UltraEP:",
+          "[本地只读原始归档](/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/user-r58-source-20261204T112222Z/probeep-runtime-f4c7fa10da18ef7d.tar.gz) · [原始文件清单"
+        ],
+        "git": [
+          "Upstream project: https://github.com/Dots-Infra/UltraEP",
+          "这里是独立可写的物理镜像，没有Git分支或HEAD。比较基线是79的原始R277AB运行档，以及上一轮已经归档的Qwen EP2适配。改动未提交、未推送。83的CPU编译与GPU服务分别使用任务专用容器；GPU服务只读挂载源码、原模型、已训练的预测器和已校验planner。"
+        ]
+      },
+      "sha256": null
+    },
+    {
+      "label": "image_evidence_22",
+      "path": "/home/elongao/param_test/MT-DeepEP-fork-sync-20261224-a/contrib/probeep-sijiqing-20261224/evidence/image-transfer-live-20261224.md",
+      "exists": true,
+      "kind": "file",
+      "json_key_paths": [],
+      "text_field_presence": {
+        "docker": [
+          "- Docker报告大小：`39779315381` bytes",
+          "Docker只读检查结果："
+        ],
+        "image": [
+          "- Image ID：`sha256:c7a6ba7357fcfa12b30a3e7b78d17d739d30d3115591bff2d10276e99b208732`",
+          "结论：固定镜像已在22上存在，Image ID和55层与交接记录一致；不需要重复传输39.96GB归档。本文件和原始终端回执`image22-live-facts.txt`已同步到本地并纳入待提交证据目录。"
+        ]
+      },
+      "sha256": "bc88d75a01540c43daaa77f419fa5eb74e12381d9bbf93fe6cb2f4dad0220e0e"
+    }
+  ],
+  "summary": {
+    "qwen3_container_or_image_digest_found": false,
+    "qwen4_container_or_code_commit_found": false,
+    "deepseek_host_contract_found": true
+  }
+}

@@ -1,0 +1,1050 @@
+<!doctype html><html lang="zh-CN"><head><base href="http://127.0.0.1:18295/derivation.html"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>从八卡工作量到首个Token：逐项推导与证据 · ProbeEP</title><style>
+*{box-sizing:border-box}html{scroll-padding-top:76px}body{margin:0;background:#f6f7f4;color:#182d32;font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;line-height:1.72;font-size:16px;font-variant-numeric:tabular-nums}a{color:#056656;text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{color:#944518}nav{background:#113934;color:white;position:sticky;top:0;z-index:10}nav div,.wrap{max-width:1710px;margin:auto;padding:0 3.2vw}nav div{height:54px;display:flex;gap:24px;align-items:center;overflow:auto;white-space:nowrap}nav a{color:#ecf8f2;text-decoration:none;font-size:14px}nav a:hover{color:#ffd6a4}nav b{letter-spacing:1px;margin-right:auto}header{padding:28px 0 18px}.eyebrow{color:#427164;font-size:13px;font-weight:700;letter-spacing:.1em}h1,h2,h3,p{margin:0 0 .7em}h1{font-size:clamp(25px,2.5vw,38px);letter-spacing:-.03em;line-height:1.35;margin:7px 0 12px}h2{font-size:24px;line-height:1.5;margin-top:1.9em;border-top:2px solid #335d56;padding-top:19px}h3{font-size:19px;margin:26px 0 12px;color:#24594e}strong{color:#133f38}p{margin-bottom:1em}header p{margin:0;max-width:1180px}.note,blockquote{margin:16px 0;padding:14px 18px;background:#e8f2ed;border-left:4px solid #287562}.note{font-size:14px;margin-top:0}.note p,blockquote p{margin:0}table{border-spacing:0;width:100%;background:white;text-align:left;font-size:14px;line-height:1.6;border:1px solid #cbdad4;border-radius:8px}th,td{padding:12px 13px;vertical-align:top;border-bottom:1px solid #dce5df}td+td,th+th{border-left:1px solid #edf1ef}tr:last-child td{border-bottom:0}th{background:#ddece5;color:#143f36}tr:nth-child(even) td{background:#f9fbfa}tr:hover td{background:#eef7f1}small,.muted{font-size:13px;color:#526662}small{display:block;margin-top:4px}footer{padding:25px 0 54px;color:#51685f;font-size:14px}.detail{max-width:1110px;padding:0 34px}.detail p,.detail li{line-height:1.9}.detail li{margin:8px 0}.detail th{white-space:nowrap}.scroller{overflow:auto;margin:15px 0 22px}.detail td{min-width:86px}.detail td:first-child{min-width:133px;font-weight:600}.detail table{font-size:14px}.detail a{overflow-wrap:anywhere}.detail h2:target{color:#944518}.detail h2:target:after{content:"　/ 已定位";font-size:.58em;color:#855127}.core{table-layout:fixed;min-width:1190px}.core th{position:sticky;top:53px;z-index:4;vertical-align:middle;background:#d9eae1}.core th small{margin:0;font-weight:400}.core td:first-child{font-weight:700}.core .group td{background:#2b534b;color:white;font-weight:600;padding:7px 14px;font-size:13px;letter-spacing:.06em}.core td,.core th{overflow-wrap:anywhere}.core td b{color:#174c42;font-weight:600}.core .result td{background:#f2f7f3}.core td em{font-style:normal;color:#985019}.core td small a{color:#376855}.core .key td{background:#fff2df}.core .key td:first-child{border-left:4px solid #b57623}.jump{display:flex;gap:7px 18px;flex-wrap:wrap;margin:12px 0 18px;font-size:14px}.jump a{text-decoration:none;border-bottom:1px solid #86aba0}details{border:1px solid #d8e3dc;background:white;border-radius:6px;margin:10px 0;padding:10px 16px}summary{font-weight:bold;cursor:pointer;color:#165345}details p{margin:10px 0}.wide{max-width:100%}.tablewrap{overflow:visible;margin-bottom:16px}.tight{font-size:15px;max-width:1150px}.core .group{scroll-margin-top:65px} .lead{font-size:17px} .source{font-size:13px;margin-top:5px;display:block}#goal{margin-top:24px}@media(max-width:1230px){.tablewrap{overflow:auto;max-height:76vh}.core th{top:0}.core td:first-child,.core th:first-child{position:sticky;left:0;z-index:2;background:#f2f7f3}.core th:first-child{z-index:6;background:#d9eae1}.core .group td:first-child{position:static;background:#2b534b}}@media(max-width:700px){.wrap{padding:0 15px}nav div{gap:15px}nav b{font-size:14px}header{padding-top:18px}h2{font-size:21px}p,.lead{font-size:15px}td,th{padding:10px}.detail table{min-width:670px} .core{min-width:1080px}.note{padding:10px} }@media print{body{background:white}nav,.jump{display:none}.tablewrap,.scroller{max-height:none;overflow:visible}.core,.detail table{min-width:0;font-size:9pt}.core th,.core td:first-child{position:static}th,td{padding:6px}tr{break-inside:avoid}.wrap{padding:0}small{font-size:8pt}h2{break-after:avoid}details{break-inside:avoid}}
+</style></head><body id="top"><nav><div><b>ProbeEP　/　性能分析</b><a href="assessment.html">核心表</a><a href="derivation.html">详细推导</a><a href="derivation.html#decision">实现顺序</a><a href="literature.html">原文索引</a><a href="history.html">历史对照</a><a href="assessment-data/assessment.csv">下载全表</a></div></nav><main class="wrap detail"><header><div class="eyebrow">PROBEEP　/　证据与计算方法</div><h1>从八卡工作量到首个Token：逐项推导与证据</h1><p class="lead">本页从10%门槛反推：什么时间能动、机制最多能改变多少工作，以及新增成本会吃掉多少。每节给出计算范围、示例和原始记录入口。</p></header><p><strong>阅读方法。</strong> 先看实测量，再看假设去掉哪段时间、在给定资源下最多能改变多少工作、最后能传给请求多少毫秒。负号为耗时缩短，正号为变慢。公式用正数G表示省下来的时间，表中换成−G。每条计算沿用原作业的输入和分母，跨作业举例会标明用途。</p>
+<p><a href="assessment.html">总表</a>　·　<a href="#goal">10%门槛</a>　·　<a href="#input">原始计时</a>　·　<a href="#span">整层复算</a>　·　<a href="#transfer">排队传导</a>　·　<a href="#ffn">负载推导</a>　·　<a href="#traffic">收发推导</a>　·　<a href="#route">预测与竞争</a>　·　<a href="#move">搬运</a>　·　<a href="#skew">偏载</a>　·　<a href="#decision">下一步</a>　·　<a href="#records">逐模块记录</a>　·　<a href="#evidence">重算</a></p>
+<h2 id="goal">01　10%的分母与实现条件</h2>
+<p>先固定目标：对原来未调优、只开EPLB的自然负载，平均首字时间要从<strong>16,710.36降到15,039.33 ms</strong>，每条少1,671.04 ms。若要求这10个百分点由ProbeEP本身贡献，必须保持底层配置不变，再看开关差。下面的判断都以每组512条为分母，不把三档并发等权平均。</p>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>同一问题，不同起点</th>
+<th style="text-align: right;">未调优EPLB</th>
+<th style="text-align: right;">调优后EPLB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>关闭ProbeEP，实测TTFT均值</td>
+<td style="text-align: right;">16,710.36 ms</td>
+<td style="text-align: right;">14,655.04 ms</td>
+</tr>
+<tr>
+<td>如果只要求各自缩短10%，需要净省</td>
+<td style="text-align: right;">1,671.04 ms</td>
+<td style="text-align: right;">1,465.50 ms</td>
+</tr>
+<tr>
+<td>若单独贡献原始10个百分点，开启后须不高于</td>
+<td style="text-align: right;">15,039.33 ms</td>
+<td style="text-align: right;">12,984.01 ms</td>
+</tr>
+<tr>
+<td>充分传导，删除所有Dispatch与Combine区间</td>
+<td style="text-align: right;">−2,304.99 ms</td>
+<td style="text-align: right;">−1,042.50 ms</td>
+</tr>
+<tr>
+<td>只靠上述空间，需净兑现多少才能省1,671.04 ms</td>
+<td style="text-align: right;">72.50%</td>
+<td style="text-align: right;">160.29%</td>
+</tr>
+<tr>
+<td>假设收发已完全消除，离原始目标还有多少</td>
+<td style="text-align: right;">余633.96 ms</td>
+<td style="text-align: right;">缺628.54 ms</td>
+</tr>
+<tr>
+<td>若改看各自10%，同样假设下</td>
+<td style="text-align: right;">余633.96 ms</td>
+<td style="text-align: right;">缺423.00 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>能判断到哪里？</strong> 未调优起点在强传导假设下有容纳10%的算术空间；仅影响本批时收发只贡献2.60%。调优起点若只在原收发区间内节时，即使把它删光也不足。完整设计能改变计算分布、排队、启动顺序和关键卡，不能据此给完整方案判定上限。</p>
+<p><strong>如何给出有条件的净预期。</strong> 设R是删除收发后重选慢卡得到的每请求节时，r是其中真正兑现的部分，H是已经排除重叠的其他关键路径节时，K是每次前向新增、未被覆盖的成本，W是对应的传导倍数。净节时G＝rR＋H−WK。门槛是H≥1,671.04−rR＋WK。若两项动作改变了同一个完成时刻，先重算合并方案，只把相对前一方案新增的部分放入H。</p>
+<p>这里把K取1 ms只用于公开敏感度，<strong>不是对完整系统成本的测量或预测</strong>。下表每行都是独立情景，不能相加。两条流量情景用本地不同规模样本的瓶颈行数比例，计算情景用本地分块与时间拟合，收发减半是压力假设。均按充分传导重算。真实成本每多1 ms/前向，净节时分别再少7.07和7.07 ms/请求。</p>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>独立假设，ms/请求</th>
+<th>未调优毛变化</th>
+<th>未调优扣成本后</th>
+<th>调优后毛变化</th>
+<th>调优后扣成本后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>18处约束改派，收发按峰值比例变化</td>
+<td>−69.74</td>
+<td>−62.66（−0.38%）</td>
+<td>−32.11</td>
+<td>−25.04（−0.17%）</td>
+</tr>
+<tr>
+<td>480处常驻改派，同一线性假设</td>
+<td>−152.63</td>
+<td>−145.56（−0.87%）</td>
+<td>−70.06</td>
+<td>−62.98（−0.43%）</td>
+</tr>
+<tr>
+<td>固定副本，假设可自由分流</td>
+<td>−209.70</td>
+<td>−202.63（−1.21%）</td>
+<td>−147.99</td>
+<td>−140.92（−0.96%）</td>
+</tr>
+<tr>
+<td>放宽位置，按最少块数估时</td>
+<td>−334.20</td>
+<td>−327.13（−1.96%）</td>
+<td>−234.45</td>
+<td>−227.38（−1.55%）</td>
+</tr>
+<tr>
+<td>八卡各自的收发区间均减半</td>
+<td>−1,155.76</td>
+<td>−1,148.69（−6.87%）</td>
+<td>−523.28</td>
+<td>−516.21（−3.52%）</td>
+</tr>
+<tr>
+<td>删掉收发区间，条件极限</td>
+<td>−2,304.99</td>
+<td>−2,297.92（−13.75%）</td>
+<td>−1,042.50</td>
+<td>−1,035.43（−7.07%）</td>
+</tr>
+</tbody>
+</table></div>
+<p>例如调优后，把全部收发拿掉，另把放宽部署的234.45 ms计算估值全当作不重叠节时，零成本也还差394.09 ms才能贡献原始10个百分点。这是刻意乐观的算术检查；计算估值本身不是严格上界，不能用这个差额否定目标。另一种问法是按设计文档建议的60%兑现比例做敏感度：理想节时至少要有1,671.04÷0.60＝2,785.06 ms。60%不是已测效率。</p>
+<p><a href="reach-targets.csv">原始门槛</a> · <a href="assessment-data/projection.csv">每档并发和各场景结果</a> · <a href="reach-breakpoints.csv">原有兑现比例扫描</a></p>
+<h2 id="input">02　原始请求、基线与其他阶段</h2>
+<p><strong>主样本是Qwen4-35B、79号机Prefill、83号机Decode，预填充单机八卡EP，镜像代码族f6ade2cf。</strong> 作业名前缀s22不代表22号机。自然负载保留真实路由；Skew100人为固定8个热点。两者分别讨论。下列两套起点都开启EPLB、关闭ProbeEP。自然组正式布局和代次1一致，未调优运行产生布局，调优后从记录恢复。35是每卡物理槽数，即(256＋24)÷8。64和128才是实测FFN沿行的分块，旧竞争评分用的256是另一个参数。</p>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>作业</th>
+<th>输入</th>
+<th>FFN / DeepEP</th>
+<th>对照用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>s22anv2</td>
+<td>自然</td>
+<td>M64 / 默认20 SM</td>
+<td>原始目标分母</td>
+</tr>
+<tr>
+<td>s22anv12</td>
+<td>自然</td>
+<td>M128 / 收发60 SM</td>
+<td>调优后还剩多少空间</td>
+</tr>
+<tr>
+<td>s21a100v4</td>
+<td>Skew100</td>
+<td>M64 / 默认配置</td>
+<td>偏载独立分母</td>
+</tr>
+<tr>
+<td>s22a100v12</td>
+<td>Skew100</td>
+<td>M128 / 收发60 SM</td>
+<td>偏载调优后空间</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>客户端。</strong> 按phase前缀C1、C8、C32筛选正式请求，不计3条检查。完整phase、id、body_sha256、prompt_sha256组成逐条键，每组512个唯一键。ttft_ms从发送到首个非空正文或推理片段，e2e_ms到流完成。P50/P95取升序第⌈p×n⌉项。明细中最后一列是按档推演的均值差，不用于改变实测分位数。</p>
+<h3>自然负载 · 客户端毫秒</h3>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th>并发</th>
+<th>条数</th>
+<th>均值</th>
+<th>P50</th>
+<th>P95</th>
+<th>假设删收发、充分传导</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未调优</td>
+<td>1</td>
+<td>64</td>
+<td>1,055.59</td>
+<td>1,040.57</td>
+<td>1,251.42</td>
+<td>−158.34（−15.00%）</td>
+</tr>
+<tr>
+<td>未调优</td>
+<td>8</td>
+<td>192</td>
+<td>8,032.18</td>
+<td>7,353.26</td>
+<td>10,410.15</td>
+<td>−1,133.35（−14.11%）</td>
+</tr>
+<tr>
+<td>未调优</td>
+<td>32</td>
+<td>256</td>
+<td>27,132.69</td>
+<td>32,874.55</td>
+<td>35,662.78</td>
+<td>−3,720.39（−13.71%）</td>
+</tr>
+<tr>
+<td>未调优</td>
+<td>合计</td>
+<td>512</td>
+<td>16,710.36</td>
+<td>9,508.20</td>
+<td>35,482.65</td>
+<td>−2,304.99（−13.79%）</td>
+</tr>
+<tr>
+<td>调优后</td>
+<td>1</td>
+<td>64</td>
+<td>931.49</td>
+<td>920.22</td>
+<td>1,111.60</td>
+<td>−76.14（−8.17%）</td>
+</tr>
+<tr>
+<td>调优后</td>
+<td>8</td>
+<td>192</td>
+<td>7,063.85</td>
+<td>6,669.59</td>
+<td>8,998.15</td>
+<td>−523.23（−7.41%）</td>
+</tr>
+<tr>
+<td>调优后</td>
+<td>32</td>
+<td>256</td>
+<td>23,779.32</td>
+<td>28,695.74</td>
+<td>31,338.14</td>
+<td>−1,673.54（−7.04%）</td>
+</tr>
+<tr>
+<td>调优后</td>
+<td>合计</td>
+<td>512</td>
+<td>14,655.04</td>
+<td>8,440.26</td>
+<td>31,163.09</td>
+<td>−1,042.50（−7.11%）</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Skew100合成偏载 · 客户端毫秒</h3>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th>并发</th>
+<th>条数</th>
+<th>均值</th>
+<th>P50</th>
+<th>P95</th>
+<th>假设删收发、充分传导</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>未调优</td>
+<td>1</td>
+<td>64</td>
+<td>1,120.40</td>
+<td>1,104.01</td>
+<td>1,325.35</td>
+<td>−189.80（−16.94%）</td>
+</tr>
+<tr>
+<td>未调优</td>
+<td>8</td>
+<td>192</td>
+<td>8,485.10</td>
+<td>8,221.05</td>
+<td>11,008.56</td>
+<td>−1,363.67（−16.07%）</td>
+</tr>
+<tr>
+<td>未调优</td>
+<td>32</td>
+<td>256</td>
+<td>28,688.26</td>
+<td>34,810.66</td>
+<td>37,780.81</td>
+<td>−4,548.33（−15.85%）</td>
+</tr>
+<tr>
+<td>未调优</td>
+<td>合计</td>
+<td>512</td>
+<td>17,666.09</td>
+<td>10,059.85</td>
+<td>37,553.99</td>
+<td>−2,809.27（−15.90%）</td>
+</tr>
+<tr>
+<td>调优后</td>
+<td>1</td>
+<td>64</td>
+<td>967.39</td>
+<td>949.60</td>
+<td>1,144.95</td>
+<td>−82.95（−8.57%）</td>
+</tr>
+<tr>
+<td>调优后</td>
+<td>8</td>
+<td>192</td>
+<td>7,231.53</td>
+<td>7,212.42</td>
+<td>9,339.59</td>
+<td>−550.63（−7.61%）</td>
+</tr>
+<tr>
+<td>调优后</td>
+<td>32</td>
+<td>256</td>
+<td>24,395.16</td>
+<td>29,628.89</td>
+<td>32,076.91</td>
+<td>−1,838.09（−7.53%）</td>
+</tr>
+<tr>
+<td>调优后</td>
+<td>合计</td>
+<td>512</td>
+<td>15,030.33</td>
+<td>8,557.73</td>
+<td>31,925.19</td>
+<td>−1,135.90（−7.56%）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>历史对照的用途。</strong> 两套自然起点相差−12.30%，48条原文不同，答对490→483；二者都关着ProbeEP。早期跨配置的16.744→15.942秒是完成时长（−4.79%），对应TTFT为16.710→15.907秒（−4.81%）。在同一调优起点再开固定层旧版，TTFT为14,655.04→14,603.44 ms（−0.35%），49条输出变了，答对483→480。具体少了51.60 ms，来自C1、8、32分别贡献+0.38、+3.68、−55.66 ms。旧路径不是完整设计。</p>
+<p><strong>底层归因。</strong> FFN调优改变同一批调用的执行代价；DeepEP调优改变同样去向的收发代价；EPLB改变可选副本集合；ProbeEP负责利用提前信息，在给定资源下选择位置、发送时刻和实际执行者。固定Top8的18份设备回放中，仅DeepEP从20改到60 SM，收发5.850→2.451 ms（−58.10%）。独立112条服务诊断17,810.22→16,469.99 ms（−7.53%），5条输出不同。这不是512条的可加收益。判断相互作用要在每种DeepEP配置内各做同底座开关差，再比较两个差。</p>
+<p><a href="client-pairs.csv">逐请求对照</a> · <a href="reach-deepep.csv">DeepEP独立记录</a> · <a href="reach-boundary.html">代码与布局</a> · <a href="history.html">历史结果</a> · <a href="legacy.html">DeepSeek与MiMo记录的可用范围</a></p>
+<h3>其他阶段的独立Trace与解码日志</h3>
+<p>79做P、83做D。s22anv11是调优EPLB关ProbeEP的独立诊断。C32_32048，step 38，28,830个新Token。八份跟踪按同卡事件区间取并集，再算八卡平均及最大值。见<a href="assessment-data/trace.csv">各卡算子区间</a>，这组诊断不作自然主组TTFT的分子。</p>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>识别到的设备事件</th>
+<th style="text-align: right;">次/卡</th>
+<th style="text-align: right;">卡均ms</th>
+<th style="text-align: right;">卡间最大ms</th>
+<th>能说明什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Embedding</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.917</td>
+<td style="text-align: right;">0.936</td>
+<td>查表仍执行</td>
+</tr>
+<tr>
+<td>Attention组</td>
+<td style="text-align: right;">181</td>
+<td style="text-align: right;">362.988</td>
+<td style="text-align: right;">364.177</td>
+<td>这是可能重叠的时段，不是空闲时间</td>
+</tr>
+<tr>
+<td>Grouped Gemma RMSNorm</td>
+<td style="text-align: right;">84</td>
+<td style="text-align: right;">13.655</td>
+<td style="text-align: right;">13.684</td>
+<td>只覆盖已识别的归一化算子</td>
+</tr>
+<tr>
+<td>MoE Top8 Softmax</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">0.685</td>
+<td style="text-align: right;">0.700</td>
+<td>平均17.116 μs/层，不含Router矩阵乘，另一个fast_topk不是它</td>
+</tr>
+</tbody>
+</table></div>
+<p>入口没有网络、解析和分词各自成对的时间戳，出口也没有逐请求采样和回包分界。不能拿TTFT减去若干设备均值去填这几行。解码日志以UTC截取12月22日02:24:02–02:33:12及10:45:02–10:53:10，Decode batch里#transfer-req大于0的快照分别34/42、35/43，中位6、峰值31/30。它们是队列状态，不能换成KV传输时长。若解码资源就绪时刻为d，KV到达时刻为v，上游提前g且d不变，传到接收点的节时为max(v,d)−max(v−g,d)，范围0至g。没有独立时标不等于阶段耗时为零。</p>
+<h2 id="span">03　从八张卡恢复一帧的时间</h2>
+<p><strong>先确定谁最后完成。</strong> 对一帧的每张卡r，把40层的moe_inclusive_ms相加得Mᵣ，把times_ms中下标1、2、4分别相加得Dᵣ、Fᵣ、Cᵣ。F从Dispatch汇合到Combine入口，含等待；D、C也含同步。取Mᵣ最大的卡来列各分项。显式屏障另取下标0和3的卡均和，只标出可见范围。设备计时是同卡事件间隔，无法由这些数字恢复跨卡绝对起止时刻。</p>
+<p>若只把每卡收发区间压缩比例p，并保持其他区间不动，节时为：</p>
+<blockquote>
+<p>G(p)＝maxᵣ Mᵣ − maxᵣ〔Mᵣ − p(Dᵣ＋Cᵣ)〕。</p>
+</blockquote>
+<p>分别只删D或C就只代入一项。p＝1表示压力测试的数学极端，包含原来区间内的等待，真实系统不能取消所有必要数据交换。每一步重新选择最慢卡，不能相加两次独立的最大值。</p>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>帧均ms</th>
+<th>MoE</th>
+<th>分发</th>
+<th>专家区间</th>
+<th>合并</th>
+<th>只删分发省</th>
+<th>只删合并省</th>
+<th>一起删省</th>
+<th>相对MoE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自然 · 未调优</td>
+<td>518.84</td>
+<td>131.48</td>
+<td>265.60</td>
+<td>121.38</td>
+<td>130.93</td>
+<td>115.00</td>
+<td>246.70</td>
+<td>−47.55%</td>
+</tr>
+<tr>
+<td>自然 · 调优后</td>
+<td>318.65</td>
+<td>59.14</td>
+<td>196.93</td>
+<td>62.15</td>
+<td>58.93</td>
+<td>55.38</td>
+<td>114.53</td>
+<td>−35.94%</td>
+</tr>
+<tr>
+<td>偏载 · 未调优</td>
+<td>626.80</td>
+<td>183.27</td>
+<td>323.68</td>
+<td>119.49</td>
+<td>183.14</td>
+<td>117.94</td>
+<td>301.06</td>
+<td>−48.03%</td>
+</tr>
+<tr>
+<td>偏载 · 调优后</td>
+<td>365.28</td>
+<td>75.42</td>
+<td>239.50</td>
+<td>49.83</td>
+<td>75.25</td>
+<td>48.14</td>
+<td>123.19</td>
+<td>−33.72%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>一帧算例。</strong> s22anv2，C1_32000，时钟步7，服务日志第1298行，30,368个Token。卡0累计348.492 ms最慢。只删分发省92.231 ms，只删合并省78.300 ms；一起删时卡7变成最慢，余177.008 ms，实际差171.484 ms。两笔单项直接相加会少算0.953 ms。两套自然组中，分别有41/48、44/48帧换了最慢卡。</p>
+<h3>如何区分MoE、整层与连续40层</h3>
+<p>整层取同一层八卡入口到出口的最大区间；连续40层取同一卡首层入口到末层出口，再取八卡最大。分别重算原值和删收发后的值。主组仅有MoE完整分段，以下用独立R34演示，不替换主组分母。</p>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>R34关态</th>
+<th style="text-align: right;">整层均值</th>
+<th style="text-align: right;">删收发后整层变化</th>
+<th style="text-align: right;">连续40层</th>
+<th style="text-align: right;">删收发后整段变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C1，4帧</td>
+<td style="text-align: right;">19.348</td>
+<td style="text-align: right;">−1.471 ms（−7.60%）</td>
+<td style="text-align: right;">772.850</td>
+<td style="text-align: right;">−67.919 ms（−8.79%）</td>
+</tr>
+<tr>
+<td>C32，步25</td>
+<td style="text-align: right;">22.121</td>
+<td style="text-align: right;">−1.637 ms（−7.40%）</td>
+<td style="text-align: right;">883.549</td>
+<td style="text-align: right;">−79.265 ms（−8.97%）</td>
+</tr>
+<tr>
+<td>C32，步26</td>
+<td style="text-align: right;">50.517</td>
+<td style="text-align: right;">−3.312 ms（−6.56%）</td>
+<td style="text-align: right;">2,018.716</td>
+<td style="text-align: right;">−153.428 ms（−7.60%）</td>
+</tr>
+</tbody>
+</table></div>
+<p>R34并发8没有同一首尾边界，以<a href="reach-frames.csv">各并发MoE原表</a>保留可核实部分。C32两帧不能当同输入重复。C1诊断从不开预搬到筛选后预搬，平均整层19.348→19.363 ms，连续40层772.850→773.390 ms，40段MoE 184.423→185.316 ms，客户端2,166.672→2,209.025 ms。四个分母不同。</p>
+<p><strong>省下的时间去哪了？</strong> 收发−3.355，分发前+3.238（其中归约约1.666、发布0.735、评估0.728），专家区间+0.922，尾部+0.087，合计MoE约+0.892；其余−0.352，净+0.540 ms。两条输入正反各一次，160个层对只有4个八卡逻辑路由及门控摘要完全相同；同配置重复整段也相差−2.185和+6.224 ms。可以定位抵消的区间，不能把0.540 ms判为稳定因果效应。</p>
+<p><a href="reach-layers.csv">八卡原分项</a> · <a href="assessment-data/frames.csv">重选慢卡明细</a> · <a href="reach-spans.csv">整层及连续跨度</a> · <a href="closure.html">原型对账</a></p>
+<h2 id="transfer">04　每步节时如何传给首个有效Token</h2>
+<p>每组12个请求池，各取前4个采样，共48/270个前向。两套自然组分别覆盖2,244,113和2,248,911个Token，分母均14,794,805，约15.2%，并非随机抽样。其余222步按同池实测节时总和÷同池实测Token总数×该步Token数估算。每个作业用自己的组批和排队记录，同请求不等于同一批。</p>
+<blockquote>
+<p>每请求平均节时＝Σ步〔该步节时×受影响且还没收到首字的请求数〕÷512。</p>
+</blockquote>
+<p>例：上节首帧并发1，三种权重都是1，删收发对512条的均值贡献为171.484÷512＝0.335 ms。若每步都增加1 ms，充分传导下Σ权重÷512＝7.0742 / 7.0723。以原始10个百分点为目标，相当于每步统一净省236.21 / 236.28 ms。不同步节时不一时用加权和，不拿该门槛直接除以帧均MoE。</p>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>删除全部收发，三种假设互斥</th>
+<th>未调优</th>
+<th>调优后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>本步正在处理</td>
+<td>−434.56 ms（−2.60%）</td>
+<td>−197.68 ms（−1.35%）</td>
+</tr>
+<tr>
+<td>含服务端已排队</td>
+<td>−1,880.16 ms（−11.25%）</td>
+<td>−846.97 ms（−5.78%）</td>
+</tr>
+<tr>
+<td>持续填满并发的活跃请求</td>
+<td>−2,304.99 ms（−13.79%）</td>
+<td>−1,042.50 ms（−7.11%）</td>
+</tr>
+</tbody>
+</table></div>
+<p>仅让采到的48步节时、其余222步一律置零，充分传导算出−365.80 / −166.58 ms；这仍是反事实，不是观测下界。C1服务端队列为正的步数0/64，两套C8为23/88、21/88，C32均为108/118。排队使效应可能放大，但并发持续填满、到达顺序和组批不变都是条件。服务更快之后若重组批或被Decode吸收，须重算受影响请求，不能套原权重。</p>
+<p><strong>总表星号。</strong> 把同样的充分传导权重乘到关态对应区间，再除以该组客户端TTFT。它表示该段可能涉及多少请求时间，不能当作从一条请求直接观测到的时间占比。原始区间和删除后重选慢卡得到的变化是两种量。</p>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>暴露量，ms/请求</th>
+<th>Dispatch</th>
+<th>专家区间</th>
+<th>Combine</th>
+<th>MoE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自然 · 未调优</td>
+<td>1,235.20（7.39%）</td>
+<td>2,515.85（15.06%）</td>
+<td>1,112.65（6.66%）</td>
+<td>4,866.80（29.12%）</td>
+</tr>
+<tr>
+<td>自然 · 调优后</td>
+<td>529.65（3.61%）</td>
+<td>1,853.76（12.65%）</td>
+<td>558.28（3.81%）</td>
+<td>2,945.36（20.10%）</td>
+</tr>
+<tr>
+<td>偏载 · 未调优</td>
+<td>1,710.66（9.68%）</td>
+<td>3,052.96（17.28%）</td>
+<td>1,113.98（6.31%）</td>
+<td>5,880.49（33.29%）</td>
+</tr>
+<tr>
+<td>偏载 · 调优后</td>
+<td>691.51（4.60%）</td>
+<td>2,252.57（14.99%）</td>
+<td>456.91（3.04%）</td>
+<td>3,404.39（22.65%）</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="reach-steps.csv">每步权重与Token</a> · <a href="assessment-data/steps.csv">新增逐步估值</a> · <a href="reach-cohorts.csv">分并发情景</a></p>
+<h2 id="ffn">05　计算负载有多少可移，能否换成毫秒</h2>
+<p><a href="papers/probe.pdf#page=5">PROBE式2–3</a>按每个专家的调用量、计算量和实际效率计时，再比较各卡；<a href="papers/tempo.pdf#page=4">TEMPO图4和式4</a>指出活跃专家数也有影响。这里不能假设每个调用等价。先计算本地执行分块允许的结构空间，再用本地时间校准。以下分块下限是本报告的推导。</p>
+<ol>
+<li>对一层每卡的35个物理槽，取实际分发给槽的行数n，以实际块高m计算每卡块数Σ槽⌈n/m⌉，再取八卡最大B。每个Token调用8个逻辑专家，八卡调用行之和须为8N。N为该步输入Token数。</li>
+<li>按布局表合并同一个逻辑专家e的行数，最少需要wₑ＝⌈总行数/m⌉块。若可用卡集合为Rₑ，则任意非空卡子集S都必须承担所有Rₑ完全落在S内的专家。故最忙卡至少有L＝maxₛ⌈Σ(Rₑ⊆S)wₑ / 卡数(S)⌉块。遍历255个集合。脚本仅使用实际非空的驻留去向，逐位置核对与原布局下限相同。允许逐块任意分配、没有联合通信约束时，可将专家块连向可用卡，每卡容量L；上述子集约束满足全部割容量，因此整数流可排下。现实中的逐Token去重、分块代价、时限不在这个放松问题里。</li>
+<li>放宽位置后只保留总负载，最忙卡至少有⌈Σwₑ/8⌉块。它忽略额外副本占用、首次装入和两端带宽。节省比例以Σ(B−L)/ΣB计算，分母是同一组所有层的峰值块和。</li>
+</ol>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>各1,920处</th>
+<th style="text-align: right;">实际峰值块和</th>
+<th style="text-align: right;">固定副本下限</th>
+<th style="text-align: right;">放宽下限</th>
+<th style="text-align: right;">最多可减（固定 / 放宽）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自然M64</td>
+<td style="text-align: right;">1,640,135</td>
+<td style="text-align: right;">1,509,704</td>
+<td style="text-align: right;">1,434,389</td>
+<td style="text-align: right;">7.95% / 12.54%</td>
+</tr>
+<tr>
+<td>自然M128</td>
+<td style="text-align: right;">840,125</td>
+<td style="text-align: right;">773,443</td>
+<td style="text-align: right;">735,623</td>
+<td style="text-align: right;">7.94% / 12.44%</td>
+</tr>
+<tr>
+<td>偏载M64</td>
+<td style="text-align: right;">1,422,120</td>
+<td style="text-align: right;">1,422,120</td>
+<td style="text-align: right;">1,422,120</td>
+<td style="text-align: right;">0 / 0</td>
+</tr>
+<tr>
+<td>偏载M128</td>
+<td style="text-align: right;">708,560</td>
+<td style="text-align: right;">708,560</td>
+<td style="text-align: right;">708,560</td>
+<td style="text-align: right;">0 / 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>例如自然M64第一帧第0层：实际544块，固定504，放宽490。固定最多减40块；放宽额外14块不是新副本必然兑现的收益。M128整组最多减104,502块，其中66,682块在固定位置的放松模型里就能获得，另外37,820块才是继续放宽位置后下限的差。</p>
+<h3>用留出的请求池检验估时</h3>
+<p>在同层八卡内，x＝各卡块数减卡均值，y＝专家区间毫秒减卡均值。每次留出一个请求池，用另11池算b＝Σxy/Σx²，对留出池估计b×(B−L)，先每帧累积再按第4节传导。留池验证的是原分布下卡间时差，不是改变分配后的因果响应。</p>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>自然组</th>
+<th style="text-align: right;">留池斜率，μs/块</th>
+<th style="text-align: right;">样本外R²</th>
+<th style="text-align: right;">最忙卡也是最慢卡</th>
+<th style="text-align: right;">帧均节时估计，固定 / 放宽</th>
+<th style="text-align: right;">充分传导毛估，固定 / 放宽</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M64</td>
+<td style="text-align: right;">7.39–8.34</td>
+<td style="text-align: right;">0.249</td>
+<td style="text-align: right;">1,492/1,920</td>
+<td style="text-align: right;">22.32 / 35.24 ms</td>
+<td style="text-align: right;">209.70 / 334.20 ms</td>
+</tr>
+<tr>
+<td>M128</td>
+<td style="text-align: right;">10.30–11.61</td>
+<td style="text-align: right;">0.206</td>
+<td style="text-align: right;">1,453/1,920</td>
+<td style="text-align: right;">15.88 / 24.91 ms</td>
+<td style="text-align: right;">147.99 / 234.45 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>这里第一层留池斜率8.235 μs/块，固定40块约0.329 ms。R²＝1−Σ(y−bx)²/Σy²，只有约两成到四分之一的卡间时间差能被块数解释。因此块数可筛选候选，不能作为最终竞争分数。</p>
+<p>交叉检查：逐层取专家区间最慢卡减八卡平均，再对40层求和，帧均37.823 / 26.012 ms。假设均值不变、每层都能齐平，对TTFT为−317.88 / −219.83 ms（−1.90% / −1.50%）。偏载的块数已相同，仍有9.275 / 4.197 ms差距。说明等待和硬件时差也会出现在专家区间。三种算法都在看部分相同的时间，不能加总。</p>
+<p><a href="assessment-data/layers.csv">7,680个层位置、拟合和子集</a> · <a href="assessment-data/jobs.csv">四组汇总</a> · <a href="reach-layers.csv">原始分块与八卡时间</a></p>
+<h2 id="traffic">06　总流量、最忙链路和完成时间是三件事</h2>
+<p><a href="papers/albus.pdf#page=4">Albus第4页式3–5</a>和<a href="papers/albus.pdf#page=6">第6页式8</a>用来源与专家的需求矩阵组织布局和分派。把它的跨节点边界换成本地EP8的卡边界：每个Token在同一远端卡只计一次。对所有采样层求远端行卡对总数，除以输入Token层数得C。最忙卡专家调用行数之和除以同一分母得I，因为Top8、8卡时每卡平均为N行。这里聚合用Token加权，不是论文原平台的实验。</p>
+<p><a href="papers/probe.pdf#page=5">PROBE第5–6页</a>的通信项取收、发较大者除以有效带宽，双向对称时再乘2。故另算P＝Σ层 max(最大发送行数，最大接收行数)。能用P近似时间的条件是负载尺寸、有效带宽和链路关系近似不变，启动与等待可忽略。分组及协议不同则不能直接套用。</p>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>18处，共504,360个Token层</th>
+<th>远端行卡对</th>
+<th>C</th>
+<th>I</th>
+<th>峰值块和</th>
+<th>收发峰值和P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原分派</td>
+<td>2,351,645</td>
+<td>4.663</td>
+<td>1.233</td>
+<td>5,193</td>
+<td>338,404</td>
+</tr>
+<tr>
+<td>约束改派</td>
+<td>2,178,265</td>
+<td>4.319</td>
+<td>1.225</td>
+<td>5,164</td>
+<td>328,318</td>
+</tr>
+<tr>
+<td>只求最少远端行</td>
+<td>2,124,823</td>
+<td>4.213</td>
+<td>1.269</td>
+<td>5,334</td>
+<td>328,923</td>
+</tr>
+</tbody>
+</table></div>
+<p>约束改派要求接收负载、调用峰和峰值块不恶化，远端总行数−7.37%，P却只−2.98%。只求最少远端行时，远端总数−9.65%，P反而高于约束改派；18处里11处峰值块上升、14处调用行峰上升。这是所选解的冲突，不说明所有流量最小解都必然变差。更不能把这18个位置视为全部40层的抽样均值。</p>
+<p><strong>另一个样本R24。</strong> 12帧×40层，合计远端行卡对69,796,340→62,643,455（−10.25%），发送峰合计−9.57%，接收峰合计−6.53%，逐层取收发更大值再累计9,592,207→8,965,474（−6.53%）。这条路径只改常驻去向。相应512条客户端14,663.60→14,584.74 ms（−0.54%），答对493→479，27条对变错、13条错变对。不能认定质量持平。</p>
+<p><strong>从工作量到条件耗时。</strong> 把两组P的降幅分别当作第3节p，按原八卡区间重选最慢卡，充分传导。第一种得到−69.74 / −32.11 ms，第二种−152.63 / −70.06 ms。这是把局部比例施加到主组的敏感度，绝不是校验过的带宽模型或完整方案上界。若只允许移动一处原物理槽的调用，最多消去该槽行数个远端去向；实际远端行至少为Σrecv_rows−N。自然两组累计上限15,317,121÷390,090,730＝3.93%、15,387,735÷390,935,435＝3.94%。它只约束每层全局单槽动作，不约束R24每个Token可独立选槽的策略。</p>
+<p><strong>预发能补多少？</strong> <a href="papers/sem.pdf#page=5">Sem-MoE图3 Case 2</a>和<a href="papers/sem.pdf#page=19">算法3</a>借Attention-TP已有的Reduce-Scatter重排、再复序。其<a href="papers/sem.pdf#page=10">图5a</a>的46.6%对应Qwen3某一层收发，不能拿来填Qwen4的TTFT。<a href="papers/probe.pdf#page=10">PROBE §6.4</a>把提前发送隐藏状态列作延伸方向。对这里的独立预发，正确目的地且仍必发的行，最多隐藏min(可用提前量，原暴露发送时间)，再扣误发、前转、等待和争用。输入预发不消灭结果回传。举例：原来要去7张远端卡，复制消除4张，预发额度3张。若全发给已消除的去向，额外覆盖为0；全发给余下3张才能覆盖3个必要去向。</p>
+<p><a href="reach-remote.csv">18处逐项</a> · <a href="resident.csv">480处去向</a> · <a href="assessment-data/traffic.csv">瓶颈重算</a> · <a href="papers/swift.pdf#page=4">结果回传参照：SwiftEP第4页</a></p>
+<h2 id="route">07　预测是否赶上决策，竞争是否改变选择</h2>
+<p><strong>原设计。</strong> 逐层输入一就绪就异步给出候选，可先使用前一轮同层信息。真实热点出现时，已发的不撤销，未发部分按两端剩余资源与期限重排。主计算不等预测。真实Top8和门控决定语义，只能调整物理去向。参考<a href="papers/probe.pdf#page=7">PROBE式7–8</a>的预估与联合分配；并不照抄它<a href="papers/probe.pdf#page=8">§4.4</a>在Combine暂停搬运的做法。</p>
+<p><strong>R34真实顺序。</strong> 按作业、池、前向、层、卡在同一卡内对时。14帧×39个相邻层×8卡＝4,368次核对。本层分发后才发布接收计数，到Combine入口取下一层方案。546个窗口有445个生成候选；260次相邻层预搬都在下层路由入口前发起。这证明能预备下层，但这份新结果出现时，本层分发已经提交。要改变本层取舍，须在它提交前就有可用的后层候选。首层另外两次发起计入搬运，不在相邻窗口内。</p>
+<p><strong>能确认的开销。</strong> shadow.jsonl状态1或2的560条记录，取第7列减第6列再除以1000，预测与筛选均值5.702 μs、P95为8.702 μs。包含q4_shadow_step及发前筛选，不含完整跨卡汇总、发布和消费等待。R34部署包online.cpp第195–222行、q4act.py第595–675行及image_dispatch.py第55–69行分别对应候选计算、取用及真实分发。核对<a href="versions.html">代码路径</a>和<a href="decision-order.csv">跨卡先后</a>。</p>
+<h3>三个独立问题，各用一组数据</h3>
+<p><strong>候选值不值得改。</strong> <a href="assessment-data/competition.csv">旧规则480处回放</a>共同分母231,804个峰值块。6份独立冻结输入正反各一次，每次40层；当时实际少6,021（2.60%），原候选全及时少7,126（3.07%），同规则知道真实热点少7,290（3.14%），穷举单次改派少10,880（4.69%）。其中只用常驻分流已能少5,914块。额外减负的兑现比例＝(6,021−5,914)÷(7,126−5,914)＝107÷1,212＝8.83%。这是在该候选全部及时这一假设下，实际兑现了多少额外减负，不是耗时变化。<a href="assessment-data/competition.csv">各并发分子和分母</a>。从及时到真值只增164块，从同规则真值到扩大候选增3,590块。只能说明这套规则和动作范围限制兑现，不能推出逐层预测永远无关紧要。</p>
+<p><strong>同预算排序有无价值。</strong> R22、R23各6份输入×40层。每帧假设两次机会、都能及时完成。历史预测按上一帧同层统计选，事后用真实分布与当时最佳一跳常驻方案比较。相同候选顺序优先分别减67、42块，预测排序减158、122块，事后最优287、247块。预测排序分别比顺序分配多减91、80块。相对事后最优，排序后的总减负量分别兑现158/287＝55.1%和122/247＝49.4%。这两个比例不代表TTFT。见<a href="reach-priority.csv">候选明细</a>。</p>
+<p><strong>是否发生了竞争。</strong> 只有两个可行动作在同一时间争夺同一端点、链路或槽位，改优先级才有额外价值。另一个<a href="replay.html">Qwen3 EP2离线例子</a>中，仅当前层→空余给下层→二者竞争，少发次数分别1,041→1,286→1,337和1,177→1,373→1,407。竞争独有增量是51和34。若多一次本层发送的暴露成本为α、少一次下层发送的节时为β、其他成本为K，净胜需164β＞113α＋K或131β＞97α＋K。两组是不同约束，不能倒成Qwen4毫秒数。</p>
+<h3>提前计算和选错动作各值多少</h3>
+<p>R35只换常驻去向，没有新权重。先把相同动作移到计时外制表，再只换选择。每档两份输入正反序，共4对。最右列要求同时胜过在线方案和调优EPLB。正数是最多还能承受的额外成本。</p>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>并发</th>
+<th style="text-align: right;">同动作移出判断</th>
+<th style="text-align: right;">换预测选址</th>
+<th style="text-align: right;">合计相对在线</th>
+<th style="text-align: right;">相对调优EPLB</th>
+<th style="text-align: right;">两者都赢的余量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align: right;">−1.854</td>
+<td style="text-align: right;">+3.768</td>
+<td style="text-align: right;">+1.914</td>
+<td style="text-align: right;">+1.435</td>
+<td style="text-align: right;">−1.914 ms</td>
+</tr>
+<tr>
+<td>8</td>
+<td style="text-align: right;">−6.432</td>
+<td style="text-align: right;">+1.381</td>
+<td style="text-align: right;">−5.051</td>
+<td style="text-align: right;">−4.213</td>
+<td style="text-align: right;">4.213 ms</td>
+</tr>
+<tr>
+<td>32</td>
+<td style="text-align: right;">−6.578</td>
+<td style="text-align: right;">+4.114</td>
+<td style="text-align: right;">−2.464</td>
+<td style="text-align: right;">−4.437</td>
+<td style="text-align: right;">2.464 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>C32多出的4.114 ms有3.548 ms落在Combine区间，并不等于链路传输增量。帧11第7层，真值迁移7→6使峰值625→597，预测迁移0→1仍为625，虽总计少收168行，两次单层MoE却各慢0.430、0.669 ms。该例支撑“先估最后结束者”，不能推出所有层该禁用预测。<a href="reach-choices.csv">动作对照</a> · <a href="headroom.csv">打平余量</a></p>
+<h2 id="move">08　预搬到底赚了什么</h2>
+<p><strong>从候选追到执行。</strong> R34含首层，401个进入评估的位置，262次发起，261次及时，99次采用，实际FFN消费224,872行。其中58次严格优于当时常驻方案，41次按峰值块打平。未采用的163次里，110次未过门槛、52次不如常驻、1次迟到。将迟到的那一次改成准时，仍以8比9落选。未用传输的载荷为163×6＝978 MiB。说明该版不能只加快拷贝，首先要在发送前估算相对常驻的增量。</p>
+<p><a href="assessment-data/polls34.csv">262次传输明细</a>的transfer_ms平均0.306 ms、P95为0.447 ms。并发1的split子组91次均值0.291 ms。IPC事件时间不是仪器测得的带宽，也不是程序一定多等的时间。R25同输入6份正反序各一次，把到层才发改成提前发，40段MoE少1.588 ms；与原路径比较仍多4.230 ms：收发−15.035，分发前+15.189，专家区间+3.958，其他+0.118 ms。<a href="reach-lessons.html">原型对照及异常样本</a></p>
+<p><strong>把时间窗口写成条件。</strong> <a href="papers/probe.pdf#page=6">PROBE式6</a>按收、发瓶颈估搬运代价；<a href="papers/free.pdf#page=5">FreeBalance式9–10</a>还扣安全余量。某端在期限前积分可用带宽，减去已承诺的字节，得剩余预算；源端、目的端、共用链路均要满足。若最早可发时刻为t，首次需要为u，时长为d，理想能覆盖的时间不超过min(d,max(0,u−t))。这是相对原本就要搬的动作。若不开方案本来不搬，新复制是新增成本，只能从真正减少的后续工作赚回。</p>
+<p><a href="papers/albus.pdf#page=16">Albus附录A.4</a>分段重叠并设等待点；<a href="papers/albus.pdf#page=17">第17页表5–6</a>所列重叠窗口与搬运分别可见4.48 / 5.19及1.22 / 1.17 ms，相关对照23.30→23.39 ms。窗口容得下复制不保证更快。参考<a href="papers/iser.pdf#page=9">ISER-MoE第8–9页</a>，应独立扣除前台变慢的部分，不能套用他机系数。</p>
+<h2 id="skew">09　为什么Skew100计算已经平衡，通信仍有空间</h2>
+<p><strong>观测。</strong> s21a100v4与s22a100v12的各1,920个位置均只有逻辑专家0至7被调用。每张卡一个活跃热槽，每卡N次调用。旧版开关实测TTFT分别−0.25%、−0.15%，但发起、消费、改派均为零。此时只看减少最忙卡计算块的规则，无法给同等计算、减少收发的动作正分。不能反推所有零动作只有一个原因。</p>
+<p><strong>推导。</strong> 每个Token要找齐8个不同专家。卡g有h个热专家副本，若承担N次调用，必须接收至少N/h个不同Token，八卡合计至多N个本地去向可扣除。在总热槽不超过8k且调用严格均衡时，由倒数的凸性，远端行卡对至少N(8/k−1)。令每k张卡一组，组内各卡持有该组k个专家；每个Token在各组选一张卡，本组优先本地，其他组均分，源卡行数均匀时达到这个数。实测回放用源卡实际行数和取整，允许每卡多至k−1次调用；下表报告可构造的结果，不把严格均衡的证明扩大到任意路由。</p>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>布局假设</th>
+<th style="text-align: right;">远端卡/Token/方向</th>
+<th style="text-align: right;">所需新增副本/层</th>
+<th style="text-align: right;">首帧30,368个Token的远端行</th>
+<th style="text-align: right;">假定1 ms窗口，每端最低有效带宽</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每卡1个热专家</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">212,576</td>
+<td style="text-align: right;">不搬</td>
+</tr>
+<tr>
+<td>每卡2个，成对</td>
+<td style="text-align: right;">3（−57.14%）</td>
+<td style="text-align: right;">8份，48 MiB</td>
+<td style="text-align: right;">91,104</td>
+<td style="text-align: right;">6.29 GB/s</td>
+</tr>
+<tr>
+<td>每卡4个，四卡组</td>
+<td style="text-align: right;">1（−85.71%）</td>
+<td style="text-align: right;">24份，144 MiB</td>
+<td style="text-align: right;">30,368</td>
+<td style="text-align: right;">18.87 GB/s</td>
+</tr>
+</tbody>
+</table></div>
+<p>按2048维BF16，去回各一行共8192 B。抵消一份6 MiB权重载荷需少768个往返行卡对。成对要求4N＞8×768，即N＞1,536；四卡要求6N＞24×768，即N＞3,072。这里只比较有效载荷，不含元数据、带宽差、槽位保存恢复和干扰。24个冗余槽是总数，不保证此时可占。原构造的48帧各取一层，配对后M128峰值块合计17,714→17,728，通信少也可能多算几块。</p>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>每格：毛节时 / 扣1 ms每步后的净比例</th>
+<th>配对</th>
+<th>四卡</th>
+<th>删除全部收发</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>偏载 · 未调优</td>
+<td>−1,606.21 ms / −9.05%</td>
+<td>−2,408.27 ms / −13.59%</td>
+<td>−2,809.27 ms / −15.86%</td>
+</tr>
+<tr>
+<td>偏载 · 调优后</td>
+<td>−650.66 ms / −4.28%</td>
+<td>−974.16 ms / −6.43%</td>
+<td>−1,135.90 ms / −7.51%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>这是敏感度。</strong> 只有假定每张卡含等待的整个收发区间都按行数比例缩短，并充分传导，才得到上表；原始构造只证明行数。1 ms是示例总暴露成本，不是带宽实测。只有逐卡收发时间、占槽可行性与真实消费同时成立，才能上升为时间结论。<a href="reach-skew.csv">两种分组逐帧数据</a></p>
+<h2 id="decision">10　下一步先实现什么，什么结果会改变顺序</h2>
+<p><strong>第一项：让同一层的不同动作能按预计完成时间比较。</strong> 对同一真实Top8、门控、初态、时间预算和实际可用槽，列出原分派、只用常驻、搬权重、只调整Token和联合动作。先用真值算一个理想参照，再用因果上能拿到的信息做在线选择。自然组侧重最慢卡和目的地去重；Skew100侧重联合去向，即使峰值块不降也保留可能省通信的候选。这一步决定优化对象是否选对。</p>
+<p><strong>第二项：给竞争函数真正可选的机会。</strong> 输入就绪立即生成候选，记录发起、真实路由出现、最后可改派和首次消费四个时点。只有源端、目的端与槽位都允许，候选才可行。已发继续，未发竞争。按原技术文档第6–9节，将相对最佳可行常驻动作的预计净节时作为选择依据：对真实需求的各可能结果，按概率加权关键路径差，扣新增决策、复制暴露、误发纠偏、干扰和尾部等待。若已经重算包含这些成本的时间线，不再扣一次。显存空间先作为硬约束，换算机会成本时只计被挤掉的可行动作损失。</p>
+<p><strong>第三项：对比真正的增量。</strong> 使用同一候选集依次比较关态、只预测、空余时预搬、允许跨层竞争、专家与Token联合安排、带真实路由纠偏的完整路径。所有路径都保留正确性回退。相邻差值可以沿同一条链求和；联合方案优于最佳单边的差额另列。每一档都要看MoE、整层、连续40层及客户端，保持相同请求和初始布局，核对逻辑Top8、门控、实际消费和答案。没有同轮证据不能宣称等价。</p>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>模块</th>
+<th>优先验证的事实</th>
+<th>哪个结果会改变判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>逐层预测器</td>
+<td>候选是否赶在本层最后可改变去向之前；另报价值加权命中</td>
+<td>真值选择也无净空间，先别训练更复杂的预测器</td>
+</tr>
+<tr>
+<td>联合选址模块</td>
+<td>在同一批Token上同时减少去重后的瓶颈流量和完成时间</td>
+<td>若常驻方案已等价，优先常驻，不为新副本付费</td>
+</tr>
+<tr>
+<td>竞争函数</td>
+<td>同预算、同候选，只改变优先级，比较跨层完成时刻</td>
+<td>无共同瓶颈或发起前已不能改动，竞争增量按0计</td>
+</tr>
+<tr>
+<td>专家权重预搬</td>
+<td>新副本比最佳常驻多省多少，是否早到且被用</td>
+<td>使用率升高但整层未提前，查被挤掉的动作和干扰</td>
+</tr>
+<tr>
+<td>Token预发送</td>
+<td>仅给仍需要的远端发，记录补发和重复消费</td>
+<td>真实激活来不及或前转抵消节时，缩小预发范围</td>
+</tr>
+<tr>
+<td>多流水调度</td>
+<td>传输重叠后，Attention、收发和排空合计变化</td>
+<td>若前台延长超过覆盖的等待，收紧预算或改窗口</td>
+</tr>
+<tr>
+<td>真实路由纠偏</td>
+<td>同输入核逻辑专家、门控、唯一消费与回传</td>
+<td>语义不等价则该动作不能作为等价加速</td>
+</tr>
+<tr>
+<td>动态改派与副本消费</td>
+<td>追到每一层的执行槽、实际FFN行及末卡完成</td>
+<td>少发或少块而末卡不早，调整评分中的瓶颈项</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>后续只补会改变判断的证据。</strong> 最缺的是同一批自然请求上逐Token的源卡与目的地、两端剩余传输预算、可改派截止点、真实执行行和最后完成事件的共同键，及它们到客户端的逐请求关联。优先补这些关联才能估计联合方案，不靠再跑一轮不动作的开关。这份报告没有发起新实验。</p>
+<h2 id="records">11　每个判断如何回到脚本、数据与原文</h2>
+<p>下列保留上午的12项模块分析，按“问题→结果→依据→建议→适用边界→改判条件”阅读。脚本名对应本地module-analysis目录。每项附原数表；旧实现的限制不直接推及完整设计。</p>
+<h3>预测何时可用</h3>
+<p><strong>本层统计能改变哪一层的决策？</strong>　546个相邻层窗口中，445个有候选，101个已算完但无候选。260次预搬均在下一层路由入口前发起。</p>
+<p><strong>判断依据：</strong> 4368条同卡记录逐条满足：本层路由末标记→发布本层计数→取下一层方案→下一层路由入口。online.cpp中票值1＝无方案，2＝有方案。只在同一卡上比时间，8卡合为一个窗口。</p>
+<p><strong>优化建议：</strong> 现有提前量可用于下一层。要让下一层方案与本层争资源，先找本层决策前可用的历史状态，不能等本层分发后才发布计数。</p>
+<p><strong>适用边界：</strong> 不含首层。发起指主机提交前标记，不代表设备已传完。有候选不代表达到发送门槛。</p>
+<p><strong>改判条件：</strong> 若能在本层决定发出前取到独立下一层候选，并记录双方对同一资源的取舍，才计为跨层竞争。</p>
+<p>计算入口：prediction.py　·　<a href="assessment-data/module-prediction.csv">逐项计算表</a></p>
+<h3>预测的收益能否兑现</h3>
+<p><strong>预估能少算多少块？用真实路由重算，还能胜过已有副本吗？</strong>　C1平均高估5.02块，60/337个候选达标且严格胜过常驻；C32平均高估9.64块，18/64个候选达标且严格胜过常驻。</p>
+<p><strong>判断依据：</strong> rolling_cpu.cpp先扣1块再报分，比较前还原为raw_bid。逐帧逐层减去真实路由下同一候选的降块数。每卡各槽行数分别除以128向上取整再求和，最忙卡的块数下降≥2且超过已有方案才算严格胜出。</p>
+<p><strong>优化建议：</strong> 把发起前的目标从预测新副本能减多少块，改为预估比最佳已有副本还能多减多少块。将误发和错过的严格胜出分别计数。</p>
+<p><strong>适用边界：</strong> 只含进入评估的候选，包含未发起的假设选择。筛选会影响误差；不能推到所有层，也不是逻辑Top8准确率或耗时。</p>
+<p><strong>改判条件：</strong> 若按独立请求留出后，比较相对收益没有减少误发，或漏掉更多有价值的候选，不能据此替换现有规则。</p>
+<p>计算入口：prediction.py　·　<a href="assessment-data/module-accuracy.csv">逐项计算表</a></p>
+<h3>本层和下一层有没有共同选择</h3>
+<p><strong>提前搬权重，是否等于两层已在竞争同一份通信资源？</strong>　546/546个窗口中，8卡都是先完成本层物理路由的主机决策，再取下一层方案。这个入口无法改变刚才的去向。</p>
+<p><strong>判断依据：</strong> 每卡比较本层pre_ns末标记与下一层shadow.calls取票时间。q4act.py先执行route；q4clock.py到Combine入口才调用ahead_next。当前比较的是同层新槽与常驻副本。</p>
+<p><strong>优化建议：</strong> 增加一个更早可用的下一层候选，只和本层未提交的动作比较。已发的继续，预测未到不等。对照组也允许用空档预搬。</p>
+<p><strong>适用边界：</strong> 无法从这里算出跨层竞争值多少毫秒。主机先后不代表设备无重叠，也没有用权重发起代替Token预发送证据。</p>
+<p><strong>改判条件：</strong> 同一初态下记录两层候选、剩余资源、取舍与在途尾部；与本层优先方案算到相同终点。只有后续省时超过本层代价且结果等价，才有竞争净收益。</p>
+<p>计算入口：settlement.py　·　<a href="assessment-data/module-competition.csv">逐项计算表</a></p>
+<h3>发起前筛选：少发了多少，误拦了谁</h3>
+<p><strong>用历史负载提前否决预搬，会放弃比常驻副本更好的方案吗？</strong>　C1 Split在本组拦下22次（132MiB），其中4次打平、无严格误拦。C32拦下5次，帧21层号27误拦：新方案降21块，常驻降5块。</p>
+<p><strong>判断依据：</strong> Car全发，Local只用常驻，Split在预测和前两次历史都判常驻更优时跳过。C1两组候选数不同，Split对Car净少发21次（126MiB），与本组跳过数分开算。</p>
+<p><strong>优化建议：</strong> C32先把否决改为只记录，保留发起。按层记录历史与当前的胜负翻转，优先复核层号27。</p>
+<p><strong>适用边界：</strong> 误拦按同次真实路由、假设及时到达计算。C32每策略仅一帧，不能把16块折算成时延损失。</p>
+<p><strong>改判条件：</strong> 若独立C32输入上严格误拦消失，且配对耗时稳定下降，再考虑启用硬筛选。</p>
+<p>计算入口：decisions.py　·　<a href="assessment-data/module-screen.csv">逐项计算表</a></p>
+<h3>预搬成效：权重到达后有没有用上</h3>
+<p><strong>发起后未采用，是权重来晚了，还是候选没有胜出？</strong>　262次发起，261次就绪，99次采用。未采用的163次对应978MiB。唯一未就绪的是C32 Split层号0，即使赶上也以8比9落后。</p>
+<p><strong>判断依据：</strong> 按帧和层号逐条核对轮询、采用及安装行数。每次按6MiB计，第二次轮询新增就绪1次，改变选择0次。</p>
+<p><strong>优化建议：</strong> 预测偏向常驻、但两次历史未同时支持的标记1发起11次，采用0次。先在独立输入上复核这组，比较暂缓发起与照常发起。</p>
+<p><strong>适用边界：</strong> 未采用量是本轮发起的权重载荷；不等于链路实测流量，更不能直接换算为可节省时间。</p>
+<p><strong>改判条件：</strong> 若更多样本中迟到者本可严格胜出，且提前就绪能缩短整帧耗时，再优先改搬运时序。</p>
+<p>计算入口：decisions.py　·　<a href="assessment-data/module-transfer.csv">逐项计算表</a></p>
+<h3>真实路由复核：打平也会采用</h3>
+<p><strong>把真实路由代入后，预搬方案有多少次比常驻方案多减了计算块？</strong>　99次采用中，58次严格优于常驻，41次打平。已就绪但未用的候选中，110次降幅不到2块，52次输给常驻。</p>
+<p><strong>判断依据：</strong> 每张卡按35个槽分别将行数除以128向上取整再求和，取各卡最大值。峰值降幅至少2块且不低于常驻才采用就绪候选。表中后四列只统计就绪项。</p>
+<p><strong>优化建议：</strong> 对打平项单独比较优先常驻与优先预搬，观察安装、恢复和整帧耗时。路由后改选无法追回已发的权重。</p>
+<p><strong>适用边界：</strong> 按真实路由估计的是计算块峰值变化，不是实测算力或耗时。只统计评估过的候选，未发起和未就绪不参加胜负比较。</p>
+<p><strong>改判条件：</strong> 若打平时优先常驻未减少整帧耗时，或导致输出退化，就保留原有打平规则。</p>
+<p>计算入口：decisions.py　·　<a href="assessment-data/module-router.csv">逐项计算表</a></p>
+<h3>已有候选还能多减多少负载</h3>
+<p><strong>只改善发起和就绪，最多能补回多少计算块？</strong>　筛选组在并发1兑现143/143块，并发32兑现89/105块。未兑现的16块来自筛选误拦。</p>
+<p><strong>判断依据：</strong> 对每个已评估的候选，用8卡的改派前计数重建两种布局。新方案达2块门槛时，记它比常驻多降的非负块数；逐层累加。只有实际采用并核对FFN槽位才计入兑现。</p>
+<p><strong>优化建议：</strong> 并发1现有候选没有靠更早到达可追回的块数。优先降低选错与评估成本。并发32把误拦样本作为筛选规则的反例。</p>
+<p><strong>适用边界：</strong> 固定本次路由和候选，假定及时到达，不含新候选和时间成本。仅已有副本组按设计禁发。不能把块数换成时间或跨组相减。</p>
+<p><strong>改判条件：</strong> 若更广的候选集合出现新增机会，则重算边界；若同一批行数对不上，就撤销对应兑现值。</p>
+<p>计算入口：settlement.py　·　<a href="assessment-data/module-opportunity.csv">逐项计算表</a></p>
+<h3>预搬的权重有多少真正进入专家计算</h3>
+<p><strong>权重发出后，专家计算用了新槽位、已有副本，还是原来的位置？</strong>　262次发起中261次就绪，实际用新槽99次。按每128行分块的最忙卡负载比较，只有58次比常驻方案更好，41次持平。</p>
+<p><strong>判断依据：</strong> 22帧×40层×8卡共7040份收发及专家计算回执。按帧和层计，新槽99次均有权重与恢复记录，另用常驻副本252次、保持原位529次。表中只列有候选评估的模式。</p>
+<p><strong>优化建议：</strong> 先检查162次就绪却未采用的预搬。唯一未就绪在C32帧21第0层，新槽只能减少8块，常驻可减少9块，按时到达也不会获选。</p>
+<p><strong>适用边界：</strong> 回执核对发送与接收签名、行数和槽位分布。分块数是负载指标，不能证明提速或跨次输出等价。</p>
+<p><strong>改判条件：</strong> 任一层的实际槽位行数、权重或恢复记录与所选动作冲突，就不能计作已核实消费。</p>
+<p>计算入口：consumption.py　·　<a href="assessment-data/module-consumption.csv">逐项计算表</a></p>
+<h3>同一次改写正确，跨次答案是否也相同</h3>
+<p><strong>固定输入重复运行时，逻辑Top8专家、门控权重和最终输出从哪里开始不同？</strong>　C1同模式8对、跨模式48对的Top8与门控签名都在第0或1层出现差异。两对基线重复也有差异。16次答对15次，7对原文不同都涉及请求32003在W16_local的一次错答。</p>
+<p><strong>判断依据：</strong> 同次前向核验了逻辑专家映射与门控字节。跨次对两条输入各跑四种模式、每种两次，逐层比较8卡改写前的有序签名。表中斜线两侧分别为首差在第0层、第1层的对数。</p>
+<p><strong>优化建议：</strong> 先定位改派前的重复波动。C1实际改派最早在第2或3层，不能用后续的槽位选择解释首差。</p>
+<p><strong>适用边界：</strong> C32答对58/64，较A24有8条原文变化，由对变错5条、由错变对2条。请求未绑定模式，不能归因。C1配对共享样本，签名差异也不是逐词错误率。</p>
+<p><strong>改判条件：</strong> 若固定改派前输入后基线能稳定复现，而某模式只在改派后出现差异，再检查该模式的数值路径。</p>
+<p>计算入口：consumption.py　·　<a href="assessment-data/module-quality.csv">逐项计算表</a></p>
+<h3>分发前：不搬新权重也多花时间</h3>
+<p><strong>要消除分发前的额外耗时，是否应先加快权重复制？</strong>　仅用已有副本时没有新搬运，四对仍多耗时+3.277、+3.389、+3.027、+2.963 ms，平均+3.164 ms，增量集中在参与评估的层。</p>
+<p><strong>判断依据：</strong> 每对按当前模式是否评估分组，逐层用当前模式减仅调优EPLB，先求和再平均。q4act.py的take分别判定评估和搬运；route即使不搬也会计数、跨卡汇总和选副本。</p>
+<p><strong>优化建议：</strong> 分发前先查共用评估路径。对齐各卡到达和完成时间，区分到得晚与到齐后汇总慢，再决定是否改归约。</p>
+<p><strong>适用边界：</strong> 仅已有副本的评估层中，逻辑路由与门控联合一致仅0/112。归约区间差+1.692 ms含可能的排队与等待，不能归为算子净成本。</p>
+<p><strong>改判条件：</strong> 固定路由输入、选择与插桩。若只缩短复制就能稳定压低分发前和40层耗时，且输出一致，再提高复制优化优先级。</p>
+<p>计算入口：timing.py　·　<a href="assessment-data/module-dispatch.csv">逐项计算表</a></p>
+<h3>能否把增量归给跨卡汇总</h3>
+<p><strong>慢在各卡到达不齐，还是到齐之后的计算？</strong>　并发1三组对比中，双方都评估的331个层对，决策输入完全相同的为0。不能把整个归约区间算成算子可节省时间。</p>
+<p><strong>判断依据：</strong> 5120条分卡记录有主机进入时刻、主机耗时和设备区间长度，不能据此确定各卡在设备上到齐的共同时间点。按请求、正反序和层号配对，比较统计、报价与就绪状态。相同报价不保证相同决策输入。</p>
+<p><strong>优化建议：</strong> 先固定同一份路由统计、候选和就绪状态。若差异来自到达错位，前移统计发布；只有到齐后仍慢，才考虑合并计数和汇总。</p>
+<p><strong>适用边界：</strong> 同一层可参加多组配对，表中是层对，不是独立样本。主机提交不等于设备开始执行。</p>
+<p><strong>改判条件：</strong> 取得同输入、可对齐的设备到达和结束时刻后，分别计算最晚到达前的等待和到达后的剩余区间，再用40层净时间检验。</p>
+<p>计算入口：alignment.py　·　<a href="assessment-data/module-alignment.csv">逐项计算表</a></p>
+<h3>从MoE到40层：筛选省下的搬运是否换来提速</h3>
+<p><strong>筛选后预搬相对仅EPLB和达标即预搬，分别能省多少时间？</strong>　相对仅EPLB，筛选组分发与合并合计-3.355 ms，分发前+3.238 ms、FFN区间+0.922 ms、尾段+0.087 ms，合计MoE为+0.892 ms，40层为+0.540 ms。相对达标即预搬，四对共少搬21次，MoE为-0.044 ms，层内其余部分为+0.226 ms，40层为+0.182 ms。</p>
+<p><strong>判断依据：</strong> 前三组均减仅调优EPLB，末组为筛选减达标；正数更慢。每次前向取总跨度最长的卡，40层跨度＝MoE＋层内其余部分＋39个层间间隔＋计时舍入差。</p>
+<p><strong>优化建议：</strong> 暂不按少搬次数选择筛选方案。保留仅EPLB和达标即预搬两组对照，检查分发前与FFN区间的增量能否缩小，再看40层是否稳定提速。</p>
+<p><strong>适用边界：</strong> 并发1，两条请求各正反一次。筛选与达标仅3/160个位置逻辑路由和门控联合一致。最长跨度卡可能不同，不能据此归因单一机制或推断客户端首字延迟。</p>
+<p><strong>改判条件：</strong> 固定输入、初态、计时终点和插桩，核对路由、门控与输出；若筛选相对两个对照都能重复缩短40层跨度，再支持其净收益。</p>
+<p>计算入口：timing.py　·　<a href="assessment-data/module-net.csv">逐项计算表</a></p>
+<h3>参考文献怎样改变判断</h3>
+<p>高云帆《混合专家模型跨节点预填充中的通信优化与联合调度综述》图2、表5、表9用于确定优先顺序与编号。以下直接链接各论文原文页。Albus是另行指定的补充。三篇关于竞争的论文各提供一项约束，不等于实现了这里的在线仲裁。</p>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>ProbeEP模块</th>
+<th>论文做了什么</th>
+<th>对我们原判断的限定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>逐层预测器</td>
+<td><a href="papers/probe.pdf#page=7">PROBE [16] §4.2式7</a>用前层状态、目标路由器及残差预测器看下一层。<a href="papers/libra.pdf#page=5">Libra [11] 图5</a>复用下层门控。<a href="papers/expertflow.pdf#page=3">ExpertFlow [14] §3.2</a>从提示一次估计多层。</td>
+<td>逐层滚动和一次预测多层是不同选择。后者来自CPU/GPU缓存场景；预测对了专家，未必预测对来源卡、调用量和首次使用时间。</td>
+</tr>
+<tr>
+<td>联合选址模块</td>
+<td><a href="papers/sem.pdf#page=6">Sem-MoE [8] §3.3</a>联合考虑词元负载与跨组激活；<a href="papers/probe.pdf#page=7">PROBE [16] 式8、算法1</a>一起选副本和分配；<a href="papers/albus.pdf#page=6">Albus §4.2</a>按来源卡与专家统计需求。</td>
+<td>Sem-MoE部署前安排专家，在线调Token。Albus规划用计数，不含逐Token标识。可借目标和约束，不能推出提前发往哪张卡一定正确。</td>
+</tr>
+<tr>
+<td>竞争函数</td>
+<td>综述表5：<a href="papers/adap.pdf#page=6">AdapMoE [18] p.6</a>估计未命中后要加载多少；<a href="papers/craft.pdf#page=6">CRAFT [19] §4.2.1</a>在总副本预算下给各层选副本数；<a href="papers/slim.pdf#page=8">SlimCaching [20] pp.8–9</a>分析共同激活带来的组合收益。</td>
+<td>三者提供成本、预算、相互依赖的依据。要比较本层已确认的复制与后层未完成的预取，还需计入剩余字节、两端带宽、传输块边界及截止时刻。均衡度变化不是节省的毫秒数。</td>
+</tr>
+<tr>
+<td>专家权重预搬</td>
+<td><a href="papers/probe.pdf#page=6">PROBE [16] 图5、式6</a>分段搬权重；<a href="papers/free.pdf#page=5">FreeBalance [17] 式9–10</a>按链路估时并预留安全余量；<a href="papers/iser.pdf#page=8">ISER-MoE [22] pp.8–9</a>测并发复制使执行区间延长多少。</td>
+<td>FreeBalance交换权重，不增加副本。即使传输和计算重叠，也要看目标卡是否等权重、原计算是否变慢。</td>
+</tr>
+<tr>
+<td>Token预发送</td>
+<td><a href="papers/sem.pdf#page=5">Sem-MoE [8] 图3 Case 2</a>及<a href="papers/sem.pdf#page=19">算法3</a>在Attention-TP已有的Reduce-Scatter内改变Token所在卡，MoE后还原顺序。<a href="papers/probe.pdf#page=10">PROBE [16] §6.4末</a>提出可提前发送隐藏状态。</td>
+<td>前者验证的是借已有通信重排，后者是未来设想。两者都未给出独立预发、错发前转和补发后的净节时。预测结果先到也不能把尚未生成的激活发出去。</td>
+</tr>
+<tr>
+<td>多流水调度</td>
+<td><a href="papers/probe.pdf#page=8">PROBE [16] §4.4</a>在Combine时暂停权重预搬，之后恢复。<a href="papers/albus.pdf#page=5">Albus 图3</a>和<a href="papers/albus.pdf#page=16">附录A.4</a>用双缓冲分两段搬，必要时在Combine前、下一层Dispatch前等待。</td>
+<td>这些是可比较的排程。我们的设想是已提交传输继续，未提交部分争剩余资源。要看它是否拖慢前台收发，不能直接套用另外两种排程的效果。</td>
+</tr>
+<tr>
+<td>真实路由纠偏</td>
+<td><a href="papers/promoe.pdf#page=6">ProMoE [13] pp.6–8</a>在传输块边界让确定缺失的权重优先，清除同层过期队列。<a href="papers/probe.pdf#page=7">PROBE [16] §4.2</a>最终按真实路由分发。</td>
+<td>队列内的权重任务可以调整。已经发出的Token要不要前转、如何防止重复执行和重复归并，仍须单独证明。</td>
+</tr>
+<tr>
+<td>动态改派与副本消费</td>
+<td><a href="papers/probe.pdf#page=8">PROBE [16] 算法1</a>从瓶颈卡向空闲卡分流；<a href="papers/tempo.pdf#page=7">TEMPO [26] §4.3</a>在给定各卡份额后按来源节点分配。<a href="papers/lplb.md">LPLB [24]</a>求批内分配，综述§4.2引[28]讨论落地差异。</td>
+<td>只改物理位置，真实TopK和门控权重不变。核对每份副本实际执行的行数及完成时刻，不能用选中次数、规划份额或各卡总量代替。</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="literature.html#refs">综述索引及原文清单</a> · <a href="literature.html#stages">逐阶段原文</a> · <a href="literature.html#results">论文实测与适用范围</a> · <a href="design-linkage.html">设计与已运行代码的对照</a></p>
+<h2 id="evidence">12　重算入口和原始字段</h2>
+<p>本报告只使用归档材料。原件根目录、每个作业绝对路径、脚本和逐项结果见本机交接README。网页只提供筛选过的可读表和论文，不提供整棵运行目录。</p>
+<div class="scroller"><table>
+<thead>
+<tr>
+<th>从哪里开始</th>
+<th>读什么、如何关联</th>
+<th>可以重算什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>四个作业的mirror/q4f6a-data/client.jsonl</td>
+<td>replay.py第56–78行、measure_client.py第71–84及138行；phase、id及两个摘要逐对连接</td>
+<td>首片段均值、分位数与流结束差异</td>
+</tr>
+<tr>
+<td>作业measure.json与mirror/q4f6a-prefill/run.log</td>
+<td>samples的pool、clock_step、batch_line和tokens接到服务端前向。按日志行号核对新Token及队列</td>
+<td>48帧采样在270步的位置</td>
+</tr>
+<tr>
+<td>q4clock-rank0至7.jsonl、layout.npz</td>
+<td>arm、step对上pool和clock_step，再按层、卡、槽关联physical_to_logical_map。q4clock.py第16–18、215–220行定义阶段边界</td>
+<td>卡内事件、重选慢卡、实际块高与255个卡集合</td>
+</tr>
+<tr>
+<td>s22anv11-kernels.json</td>
+<td>取ranks逐卡groups.Attention.union_ms及symbols中相应核函数的union_ms</td>
+<td>不同作业的设备跟踪，仅作尺度参照</td>
+</tr>
+<tr>
+<td>traffic_oracle.json、resident-rank0至7.json</td>
+<td>每个输入、前向、层分别对比；去掉源等于目标的对角线，先求各行和列的最大值</td>
+<td>去重后总发送与瓶颈峰值，不代表线缆字节</td>
+</tr>
+<tr>
+<td>R34的shadow.jsonl、q4clock及策略日志</td>
+<td>作业、frame、step、层、卡、候选及目的槽，发起再查就绪、采用和真实FFN行</td>
+<td>不把主机提交当设备完成，不把未记录当作0</td>
+</tr>
+<tr>
+<td>估算脚本estimate.py</td>
+<td>frames重建原事件，minimum_blocks计算下限，traffic取峰值比例，project按池和传导重算</td>
+<td>用原7,680行表核对块数，再核对四组1,080步的原区间和删减结果</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="jobs.csv">原始作业索引</a> · <a href="sources.html">原分析方法</a> · <a href="assessment-data/assessment.csv">总表CSV</a> · <a href="assessment-data/steps.csv">逐步重算</a> · <a href="assessment-data/jobs.csv">每组汇总</a> · <a href="assessment.html">返回总表</a></p><footer><a href="#top">回到页首</a>　·　<a href="assessment.html">核心表</a>　·　<a href="derivation.html#evidence">数据和算法</a>　·　MUSA-90035　/　2026.12.29　/　本机离线复算</footer></main></body></html>

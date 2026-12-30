@@ -1,0 +1,35 @@
+{
+  "timestamp_local": "2026-12-30T13:05:19+08:00",
+  "workdir": "/home/elongao/param_test/vllm-workspace/generated/MUSA-90035/verified-20261230",
+  "offline_only": true,
+  "new_hardware_experiment": false,
+  "runtime_code_modified": false,
+  "commands": [
+    {
+      "command": "python3 -B verify.py",
+      "exit_code": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "command": "python3 -B project.py",
+      "exit_code": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "command": "python3 -B actions.py",
+      "exit_code": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    },
+    {
+      "command": "python3 -B kernels.py",
+      "exit_code": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    }
+  ],
+  "result": "passed",
+  "note": "四个脚本均以退出码0完成；运行环境注入的 Binding already registered 提示不属于脚本输出。"
+}

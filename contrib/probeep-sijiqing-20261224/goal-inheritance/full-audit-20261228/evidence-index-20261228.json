@@ -1,0 +1,573 @@
+{
+  "schema": "probeep-full-audit-index/v2",
+  "created_at": "2026-12-28",
+  "method": "local read-only index; no remote mutation and no experiment rerun",
+  "entries": [
+    {
+      "label": "qwen3_results",
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/validated-results-20261209/results.json",
+      "identity": "83 historical campaign",
+      "role": "formal historical Qwen3 OFF/ON result",
+      "exists": true,
+      "kind": "file",
+      "bytes": 1530,
+      "sha256": "3071548b0005f9badbb4c9372401883fa2ebce2838f65698cb3bdd11e6626114"
+    },
+    {
+      "label": "qwen3_index",
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/validated-results-20261209/experiment-index.csv",
+      "identity": "83 historical campaign",
+      "role": "experiment contract classification",
+      "exists": true,
+      "kind": "file",
+      "bytes": 1006,
+      "sha256": "60ab3db2c8360cea209316edd7604ac435c98751619cc2adf8c33736ee7ebcb7"
+    },
+    {
+      "label": "qwen3_service",
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/attempt-16/qwen-live29-83-predicted-competition-16/service-result.json",
+      "identity": "83/worker35083",
+      "role": "historical service result",
+      "exists": true,
+      "kind": "file",
+      "bytes": 769,
+      "sha256": "af9e9be8f32168307ec8511fa836df0db38edc65161d8ed7f00067da21275980"
+    },
+    {
+      "label": "qwen3_launch",
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/attempt-16/qwen-live29-83-predicted-competition-16/server-launch.json",
+      "identity": "83/worker35083",
+      "role": "launch contract",
+      "exists": true,
+      "kind": "file",
+      "bytes": 1377,
+      "sha256": "a8ce3788ae5759c56fbc4a30cd10ea117d03b1099dfe59122a85eb6e8193b917"
+    },
+    {
+      "label": "qwen3_info",
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/attempt-16/qwen-live29-83-predicted-competition-16/server-info.json",
+      "identity": "83/worker35083",
+      "role": "server/model state",
+      "exists": true,
+      "kind": "file",
+      "bytes": 24563,
+      "sha256": "38112e28e374b332771e917762ec2d41963af9016a434b8977cad9828977c5fe"
+    },
+    {
+      "label": "qwen3_runtime",
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/attempt-16/bench-status-deb1e43e8220bf23.json",
+      "identity": "83/worker35083",
+      "role": "runtime event evidence",
+      "exists": true,
+      "kind": "file",
+      "bytes": 1423,
+      "sha256": "2ee057510aed3812a0b93c31541d4f0d9866ef1010f4a99f7ecd66d175b4bd70"
+    },
+    {
+      "label": "qwen4_summary",
+      "path": "/home/elongao/.codex/reviews/mt-deepep-sijiqing-sync-20261224/replay-local/q4-summary.json",
+      "identity": "read-only NFS worker35079",
+      "role": "Qwen4 replay summary",
+      "exists": true,
+      "kind": "file",
+      "bytes": 2233,
+      "sha256": "1611dc780b2413b269de73cb010d0a5d44978cc94407b62a59bb6f907b53538b"
+    },
+    {
+      "label": "qwen4_archive_s21",
+      "path": "/home/elongao/.codex/reviews/mt-deepep-sijiqing-sync-20261224/replay-local/s21n0v2-q4f6n-data.tar.gz",
+      "identity": "read-only NFS worker35079",
+      "role": "Qwen4 raw archive",
+      "exists": true,
+      "kind": "file",
+      "bytes": 778529,
+      "sha256": "5b1516d64bf82e6dd672858c6ac79afcaf0cb3170b0a808b55f10cd468e7eaaf"
+    },
+    {
+      "label": "qwen4_archive_s22",
+      "path": "/home/elongao/.codex/reviews/mt-deepep-sijiqing-sync-20261224/replay-local/s22rnv16-q4f6r-data.tar.gz",
+      "identity": "read-only NFS worker35079",
+      "role": "Qwen4 raw archive",
+      "exists": true,
+      "kind": "file",
+      "bytes": 1020517,
+      "sha256": "2b04e9b7c78516c970caffdd10c9dcce14f6c0dbe9d54cbfab5d9e3656b18786"
+    },
+    {
+      "label": "qwen4_evidence_report",
+      "path": "/home/elongao/.codex/reviews/mt-deepep-sijiqing-sync-20261224/qwen4-replay-evidence-20261224.md",
+      "identity": "local synchronized report",
+      "role": "Qwen4 provenance",
+      "exists": true,
+      "kind": "file",
+      "bytes": 1977,
+      "sha256": "45d999c3b7b11314fc3d878dae9927adc05988eac5aa144b7be69c748a048a27"
+    },
+    {
+      "label": "qwen4_log_audit",
+      "path": "/home/elongao/.codex/reviews/mt-deepep-sijiqing-sync-20261224/qwen4-replay-log-audit-20261224.md",
+      "identity": "local synchronized report",
+      "role": "Qwen4 startup/log audit",
+      "exists": true,
+      "kind": "file",
+      "bytes": 3229,
+      "sha256": "5186c2e0ccb5df0787da1283c74e055776f7bb7e364a55085e4fc3a3de5d7a41"
+    },
+    {
+      "label": "deepseek_results",
+      "path": "/home/elongao/Paper/big/reproduction-worktrees/promoe/reproduction/evidence/promoe-predictor-learned-online01-deepseek-full-20261123/unpacked/promoe-predictor-learned-online01-deepseek/output/results",
+      "identity": "host/container not closed by JSON set",
+      "role": "DeepSeek layer metrics",
+      "exists": true,
+      "kind": "directory",
+      "file_count": 1850,
+      "sample_files": [
+        "environment.json",
+        "events.jsonl",
+        "gate-specs.pt",
+        "installed-source/modeling_deepseek.py",
+        "inventory.json",
+        "loader-audit/derived-exact-source/__init__.py",
+        "loader-audit/derived-exact-source/configuration_deepseek.py",
+        "loader-audit/derived-exact-source/modeling_deepseek.py",
+        "loader-audit/loader-before-model.json",
+        "loader-audit/loader-result.json",
+        "loader-audit/loading-info.json",
+        "manifest.json"
+      ]
+    },
+    {
+      "label": "source_probeep",
+      "path": "/home/elongao/param_test/MT-DeepEP-fork-sync-20261224-a/contrib/probeep-sijiqing-20261224/sources/probeep-r277ab-qwen-20261204",
+      "identity": "local source snapshot r277ab-qwen-20261204",
+      "role": "ProbeEP source",
+      "exists": true,
+      "kind": "directory",
+      "file_count": 248,
+      "sample_files": [
+        "README.md",
+        "adapter/async_hotspots.py",
+        "adapter/batch_evidence.py",
+        "adapter/bf16_worker.py",
+        "adapter/competition.py",
+        "adapter/decode_mask.py",
+        "adapter/dispatch_metadata.py",
+        "adapter/ep2_attach.py",
+        "adapter/ep2_layer_trace.py",
+        "adapter/ep2_predict.py",
+        "adapter/ep2_rank.py",
+        "adapter/ep2_schedule_identity.py"
+      ]
+    },
+    {
+      "label": "image_transfer",
+      "path": "/home/elongao/param_test/MT-DeepEP-fork-sync-20261224-a/contrib/probeep-sijiqing-20261224/evidence/image-transfer-live-20261224.md",
+      "identity": "22/worker31022",
+      "role": "image handoff evidence",
+      "exists": true,
+      "kind": "file",
+      "bytes": 783,
+      "sha256": "bc88d75a01540c43daaa77f419fa5eb74e12381d9bbf93fe6cb2f4dad0220e0e"
+    },
+    {
+      "label": "current_session",
+      "path": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/current-session-readonly-status-20261228.json",
+      "identity": "local control sessions",
+      "role": "current read-only session state",
+      "exists": true,
+      "kind": "file",
+      "bytes": 1549,
+      "sha256": "c3618231bc99734ca02b4bcb6a7f61410a21c5fb4f219c3bb5aa60d8cb17c76a",
+      "updated_at": "2026-12-28T17:03:54.014058+08:00"
+    },
+    {
+      "label": "probeep_skill",
+      "path": "/home/elongao/.codex/skills/probeep-qwen-ep2/SKILL.md",
+      "identity": "local Codex skill / task contract",
+      "role": "normative experiment and audit protocol; not runtime proof",
+      "exists": true,
+      "kind": "file",
+      "bytes": 138541,
+      "sha256": "9d2cad8f829d2fa257759b71ce19169f45a6d89048538e4317f13b9355dd6655"
+    },
+    {
+      "label": "ep2_readme",
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/README.md",
+      "identity": "local synchronized 22 EP2 campaign index",
+      "role": "historical experiment index and linked raw artifacts",
+      "exists": true,
+      "kind": "file",
+      "bytes": 484576,
+      "sha256": "bb77fcde7601695744c3e5d987ede18dbf6b4349425bf2fe5d76bd5ab9af4fff"
+    },
+    {
+      "label": "sync_task_state",
+      "path": "/home/elongao/.codex/task-state/mt-deepep-sijiqing-sync-20261224.json",
+      "identity": "local task state for source/image handoff",
+      "role": "source branch, commit, PR and 22 image identity",
+      "exists": true,
+      "kind": "file",
+      "bytes": 2427,
+      "sha256": "d96a4d6624b2286ed59ff6efdb408fb2eba2ab87224e7791b0a543e8441a3a5d"
+    },
+    {
+      "label": "qwen4_readonly_task_state",
+      "path": "/home/elongao/.codex/task-state/sijiqing-qwen4-ds-readonly-20261224.txt",
+      "identity": "local capture of verified 79/83/22 sessions",
+      "role": "historical host identities, image handoff and script candidates",
+      "exists": true,
+      "kind": "file",
+      "bytes": 14410,
+      "sha256": "743c3721a0a038f7d75467f9b9dab898d47147a92e06649d25e2360bece51085"
+    },
+    {
+      "label": "qwen4_experiment_root",
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214",
+      "identity": "22 EP2 historical campaign directory",
+      "role": "raw experiment artifacts and linked checks",
+      "exists": true,
+      "kind": "directory",
+      "file_count": 171152,
+      "sample_files": [
+        ".service.lock",
+        "1p1d/001-preflight.command.json",
+        "1p1d/001-preflight.rc.json",
+        "1p1d/001-preflight.stderr",
+        "1p1d/001-preflight.stdout",
+        "1p1d/002-preflight.command.json",
+        "1p1d/002-preflight.rc.json",
+        "1p1d/002-preflight.stderr",
+        "1p1d/002-preflight.stdout",
+        "1p1d/003-boot.command.json",
+        "1p1d/003-boot.rc.json",
+        "1p1d/003-boot.stderr"
+      ]
+    },
+    {
+      "label": "qwen4_replay_root",
+      "path": "/home/elongao/.codex/reviews/mt-deepep-sijiqing-sync-20261224/replay-local",
+      "identity": "local replay mirror from worker35079/NFS",
+      "role": "Qwen4 replay archives; not same-contract A/B proof",
+      "exists": true,
+      "kind": "directory",
+      "file_count": 26,
+      "sample_files": [
+        "README.txt",
+        "q4-summary.json",
+        "s21n0v2-q4f6n-data.tar.gz",
+        "s22rnv16-q4f6r-data-extracted-20261225/q4f6r-data/client.jsonl",
+        "s22rnv16-q4f6r-data-extracted-20261225/q4f6r-data/ffn-guard-rank0.jsonl",
+        "s22rnv16-q4f6r-data-extracted-20261225/q4f6r-data/ffn-guard-rank1.jsonl",
+        "s22rnv16-q4f6r-data-extracted-20261225/q4f6r-data/ffn-guard-rank2.jsonl",
+        "s22rnv16-q4f6r-data-extracted-20261225/q4f6r-data/ffn-guard-rank3.jsonl",
+        "s22rnv16-q4f6r-data-extracted-20261225/q4f6r-data/ffn-guard-rank4.jsonl",
+        "s22rnv16-q4f6r-data-extracted-20261225/q4f6r-data/ffn-guard-rank5.jsonl",
+        "s22rnv16-q4f6r-data-extracted-20261225/q4f6r-data/ffn-guard-rank6.jsonl",
+        "s22rnv16-q4f6r-data-extracted-20261225/q4f6r-data/ffn-guard-rank7.jsonl"
+      ]
+    },
+    {
+      "label": "root_catalog",
+      "path": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/root-catalog-20261228.json",
+      "identity": "local read-only inventory",
+      "role": "scale/type inventory for relevant experiment roots",
+      "exists": true,
+      "kind": "file",
+      "bytes": 11909,
+      "sha256": "9549f28f7ddab48ecd45633b454179b18a39d68f7d2d2e529b2ab0a23c997ba3"
+    },
+    {
+      "label": "provenance_scan",
+      "path": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/provenance-scan-20261228.json",
+      "identity": "local read-only provenance scan",
+      "role": "field presence and explicit metadata gap evidence",
+      "exists": true,
+      "kind": "file",
+      "bytes": 31239,
+      "sha256": "4f7757c545af3931ddf7ef251949cb370c9c1bd6d3a9b736bcf2ec2cba2b2ae0"
+    },
+    {
+      "label": "provenance_closure_matrix",
+      "path": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/provenance-closure-matrix-20261228.json",
+      "identity": "local generated closure classification from indexed evidence",
+      "role": "per-artifact host/container/image/code/authenticity closure matrix",
+      "exists": true,
+      "kind": "file",
+      "bytes": 20125,
+      "sha256": "06fbaebaec61fcd59b3f037bb71c3f2574d13502327bb6e46d60634a0f79a2c5"
+    }
+  ],
+  "source_anchors": [
+    {
+      "path": "/home/elongao/param_test/MT-DeepEP-fork-sync-20261224-a/contrib/probeep-sijiqing-20261224/sources/probeep-r277ab-qwen-20261204/adapter/competition.py",
+      "exists": true,
+      "matches": [
+        {
+          "line": 100,
+          "text": "    \"\"\"Build a common feasible menu. Copy at most one current expert per window."
+        },
+        {
+          "line": 148,
+          "text": "def _select(policy: str, legal: tuple[Option, ...], limit_ns: int) -> Decision:"
+        },
+        {
+          "line": 164,
+          "text": "def compare(window: Window) -> tuple[tuple[Option, ...], tuple[Decision, ...]]:"
+        },
+        {
+          "line": 171,
+          "text": "def plan(window: Window, policy: str) -> Decision:"
+        }
+      ]
+    },
+    {
+      "path": "/home/elongao/param_test/MT-DeepEP-fork-sync-20261224-a/contrib/probeep-sijiqing-20261224/sources/probeep-r277ab-qwen-20261204/adapter/async_hotspots.py",
+      "exists": true,
+      "matches": [
+        {
+          "line": 153,
+          "text": "    def __init__(self, predict, try_submit, *, choose=None, max_inflight=1,"
+        },
+        {
+          "line": 154,
+          "text": "                 max_per_window=32, max_pending=1, trace=False, max_events=4096):"
+        },
+        {
+          "line": 156,
+          "text": "               (max_inflight, max_per_window, max_pending, max_events)):"
+        },
+        {
+          "line": 161,
+          "text": "        self.max_inflight = max_inflight"
+        },
+        {
+          "line": 164,
+          "text": "        self._requests = deque(maxlen=max_pending)"
+        },
+        {
+          "line": 200,
+          "text": "    def on_input(self, batch, layer, version, snapshot):"
+        },
+        {
+          "line": 300,
+          "text": "    def _arbitrate(self):"
+        },
+        {
+          "line": 309,
+          "text": "                if w is None or self._fault or len(self._inflight) >= self.max_inflight:"
+        },
+        {
+          "line": 371,
+          "text": "    def on_ready(self, ticket):"
+        }
+      ]
+    },
+    {
+      "path": "/home/elongao/param_test/MT-DeepEP-fork-sync-20261224-a/contrib/probeep-sijiqing-20261224/sources/probeep-r277ab-qwen-20261204/probeep_runtime/qwen_learned_bridge.py",
+      "exists": true,
+      "matches": [
+        {
+          "line": 17,
+          "text": "MODEL = 'Qwen/Qwen3-30B-A3B'"
+        },
+        {
+          "line": 52,
+          "text": "    if (obj['format'],obj['identity'],obj['config']['identity'],obj['hidden_size'],"
+        }
+      ]
+    },
+    {
+      "path": "/home/elongao/param_test/MT-DeepEP-fork-sync-20261224-a/contrib/probeep-sijiqing-20261224/sources/probeep-r277ab-qwen-20261204/adapter/predicted_batch.py",
+      "exists": true,
+      "matches": [
+        {
+          "line": 241,
+          "text": "    def finish(self, batch, case, input_ids=None, stages=None, expert_stages=None, out=None):"
+        },
+        {
+          "line": 293,
+          "text": "def install(control: Path) -> None:"
+        },
+        {
+          "line": 305,
+          "text": "    from sglang.srt.models.qwen3_moe import Qwen3MoeForCausalLM"
+        },
+        {
+          "line": 312,
+          "text": "            (Qwen3MoeForCausalLM, QWEN_SRC),"
+        }
+      ]
+    },
+    {
+      "path": "/home/elongao/param_test/MT-DeepEP-fork-sync-20261224-a/contrib/probeep-sijiqing-20261224/sources/probeep-r277ab-qwen-20261204/probeep_runtime/sglang_plugin.py",
+      "exists": true,
+      "matches": [
+        {
+          "line": 3,
+          "text": "This is an identity placement control, not a dynamic replica planner. All"
+        },
+        {
+          "line": 34,
+          "text": "    # dispatch_a in Python for an identity route: that adds a call boundary to"
+        },
+        {
+          "line": 36,
+          "text": "    # A non-identity planner must replace this with a native route operation,"
+        },
+        {
+          "line": 40,
+          "text": "        \"PROBEEP_SGLANG_ACTIVE policy=owner_only planner=identity \""
+        },
+        {
+          "line": 187,
+          "text": "    \"\"\"Use ProbeEP's packed-W13 MATE path after official DeepEP dispatch."
+        },
+        {
+          "line": 261,
+          "text": "def register():"
+        },
+        {
+          "line": 263,
+          "text": "    # container-level policy or fused flag modify an official DeepEP run."
+        },
+        {
+          "line": 268,
+          "text": "    install_identity_hook = os.environ.get(\"PROBEEP_SGLANG_INSTALL_IDENTITY_HOOK\") == \"1\""
+        },
+        {
+          "line": 273,
+          "text": "        # The native owner-only layout is already the official DeepEP layout."
+        },
+        {
+          "line": 274,
+          "text": "        # Installing an identity __init__ hook on every dispatcher only adds"
+        },
+        {
+          "line": 278,
+          "text": "        if install_identity_hook:"
+        },
+        {
+          "line": 285,
+          "text": "            \"PROBEEP_SGLANG_ACTIVE policy=owner_only planner=identity \""
+        },
+        {
+          "line": 286,
+          "text": "            \"data_plane=official_deepep identity_dispatcher_hook=%s\","
+        },
+        {
+          "line": 287,
+          "text": "            \"1\" if install_identity_hook else \"0\","
+        }
+      ]
+    },
+    {
+      "path": "/home/elongao/param_test/MT-DeepEP-fork-sync-20261224-a/contrib/probeep-sijiqing-20261224/sources/probeep-r277ab-qwen-20261204/probeep_runtime/expert_migration.py",
+      "exists": true,
+      "matches": [
+        {
+          "line": 646,
+          "text": "class AsyncLag1CrossPlanner:"
+        },
+        {
+          "line": 815,
+          "text": "def cross_server_layer_limit():"
+        },
+        {
+          "line": 838,
+          "text": "    limit = cross_server_layer_limit() if limit is None else int(limit)"
+        },
+        {
+          "line": 1894,
+          "text": "                         estimated_global_gain_ms=horizon_gain,"
+        }
+      ]
+    },
+    {
+      "path": "/home/elongao/param_test/MT-DeepEP-fork-sync-20261224-a/contrib/probeep-sijiqing-20261224/sources/probeep-r277ab-qwen-20261204/scripts/audit_qwen_layers.py",
+      "exists": true,
+      "matches": [
+        {
+          "line": 14,
+          "text": "TARGETS = tuple(range(1, 48))"
+        },
+        {
+          "line": 149,
+          "text": "        note=\"Same calibration requests as early stopping. No speculative copies or timing claim.\","
+        }
+      ]
+    },
+    {
+      "path": "/home/elongao/param_test/MT-DeepEP-fork-sync-20261224-a/contrib/probeep-sijiqing-20261224/sources/probeep-r277ab-qwen-20261204/scripts/audit_qwen_run.py",
+      "exists": true,
+      "matches": [
+        {
+          "line": 56,
+          "text": "    winners, transfers, timeline = Counter(), [], []"
+        },
+        {
+          "line": 95,
+          "text": "            counts[\"prefetched_consumed\"] += a[\"hit\"]"
+        },
+        {
+          "line": 99,
+          "text": "                ready_at_scoring = dst.get(\"competition\", {}).get(\"prefetch_ready_at_scoring\")"
+        },
+        {
+          "line": 106,
+          "text": "            if aset != bset or a[\"competition\"] != b[\"competition\"]:"
+        },
+        {
+          "line": 107,
+          "text": "                raise RuntimeError(\"candidate or competition witness differs across ranks\")"
+        },
+        {
+          "line": 140,
+          "text": "                times = {event[\"stage\"]: event[\"host_ns\"] for event in row[\"timeline\"]}"
+        },
+        {
+          "line": 146,
+          "text": "                timeline.append({\"batch\": key, \"target_layer\": layer, \"rank\": row[\"rank\"], \"stages\": times,"
+        },
+        {
+          "line": 168,
+          "text": "        \"prefetched_consumed\": sum(t[\"used_by_ffn\"] for t in transfers),"
+        },
+        {
+          "line": 169,
+          "text": "        \"replica_ffn_rows\": replica_rows, \"timeline_host\": timeline if detailed else None,"
+        }
+      ]
+    }
+  ],
+  "remote_session_boundary": {
+    "79": "starting/not_selected",
+    "83": "starting/not_selected",
+    "22": "shell-detected; identity receipt exists; no new remote file listing"
+  },
+  "coverage": {
+    "requirements": [
+      "absolute paths",
+      "host identity",
+      "container/image identity",
+      "code revision",
+      "authenticity/evidence type",
+      "enablement gates",
+      "runtime events",
+      "design gap",
+      "minimal acceptance",
+      "per-artifact provenance closure matrix"
+    ],
+    "normative_sources": [
+      "probeep_skill",
+      "ep2_readme"
+    ],
+    "state_sources": [
+      "sync_task_state",
+      "qwen4_readonly_task_state"
+    ],
+    "experiment_roots": [
+      "qwen4_experiment_root",
+      "qwen4_replay_root"
+    ]
+  }
+}

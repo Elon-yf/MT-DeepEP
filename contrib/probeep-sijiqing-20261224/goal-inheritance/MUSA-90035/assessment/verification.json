@@ -1,0 +1,60 @@
+{
+  "repo": "/home/elongao/param_test/vllm-workspace",
+  "branch": "main",
+  "head": "1a3ac94d0d5cbefb3c1476fb8b8a6c8065a6d885",
+  "state": "worktree",
+  "files": {
+    "generated/MUSA-90035/assessment/assessment.md": "81a285f5d75aa7609187d6bf3fba66e15b958e0988929ffa8afa1641f2186a0c",
+    "generated/MUSA-90035/assessment/competition.csv": "2682a3b6867ad3c6bcc2d21f528fe5190862a043bfaf022633eacaa366659662",
+    "generated/MUSA-90035/assessment/assessment.csv": "42b835fe8959cdfc3da2c27b0e3558e17c5c9b043d2aa4e726eb37519740f88e",
+    "generated/MUSA-90035/assessment/polls34.csv": "e1cdae754bf40c6326c650dd212acf0d0b537741055b4ae44e82731d4417e2dc",
+    "generated/MUSA-90035/assessment/README.md": "ff6361c498821a28a1a1e3a9c71707158b6f0407b1f6c4ced3034a089ec105ba",
+    "generated/MUSA-90035/assessment/trace.csv": "bd1cd110a7dbf8b64e91e1a9e4d96a4607cd8f01fba39e672357b9b2d7b5899b",
+    "generated/MUSA-90035/assessment/audit.json": "0687e7710b064610c3388ff1137e9816702a424767f7df88706f590502c3380f",
+    "generated/MUSA-90035/assessment/frames.csv": "8fe4ad5800a610fc0d6caafaed32ed07d430f78646b997292437d0362dc21e19",
+    "generated/MUSA-90035/assessment/derivation.html": "07430ed468fe9b17f0f567d4931aebc36a17d30dd8d9e3b8e9529529b9d00f37",
+    "generated/MUSA-90035/assessment/layers.csv": "4e35d4bdb1aa70cdfc3413742e915f6dd67607305e92f2954c74488c96f0a645",
+    "generated/MUSA-90035/assessment/steps.csv": "beb9aa5a0a29f6083192aff9de562c82cb5161057509c017c6235b7c419fe42e",
+    "generated/MUSA-90035/assessment/assessment.html": "92c53b9be604fcbbe1dde0b2e84524f1e904bb8b83e4a8d85819d8220329ab5c",
+    "generated/MUSA-90035/assessment/estimate.py": "c762bd2bcd72832c3ddc64ac0dca60913a7b3bd105045abb946f664bc04d4333",
+    "generated/MUSA-90035/assessment/projection.csv": "8b816ebc37b87e99fd20740271f2b92db4b50d77823df7eafe28718e423caded",
+    "generated/MUSA-90035/assessment/jobs.csv": "83a9eebc70ed8a5b5ff79bdb9dcd87df757e02b8910407afee4a8841cea55c71",
+    "generated/MUSA-90035/assessment/traffic.csv": "ef945555841e638d4d5db6fc9d08ad331b98dca080bc31fdb24f3b9a0db9cb72",
+    "generated/MUSA-90035/assessment/derivation.md": "4cef4520c8497a4f74bee9ff10533a45b9ecc9e56274e14288271e9ae4f31a2b",
+    "generated/reader-sites/probeep-90035-review/assessment.html": "f71829a1bdca0b46a2bd23c905cd0d8650a8738a9825c5b3ff3ae0bc24a56c2c",
+    "generated/reader-sites/probeep-90035-review/derivation.html": "8c2402e6cc70525da16f5519475c7b63936ace9f3446bdd51efea9a3d3776de9",
+    "tickets/wip/MUSA-90035-probeep-layerwise-competition.md": "70a385e81db05080b44ae08b46954dbf5547fbb2ed168337c6ce3a432ac179be",
+    "generated/reader-sites/probeep-90035-review/assessment-data/competition.csv": "2682a3b6867ad3c6bcc2d21f528fe5190862a043bfaf022633eacaa366659662",
+    "generated/reader-sites/probeep-90035-review/assessment-data/module-alignment.csv": "66f35c89723773b71ca5967b79d6df6782290a589daf66690b0863152b6c6042",
+    "generated/reader-sites/probeep-90035-review/assessment-data/module-net.csv": "8d37c2cf1a5e11330fabd9aeea7af982b7272dc84fd751a264a8b711bedc9f24",
+    "generated/reader-sites/probeep-90035-review/assessment-data/module-quality.csv": "1e05a6b24f466e8ccb1d0beba2bfa743f9ee95baffabed621c4a19383484e535",
+    "generated/reader-sites/probeep-90035-review/assessment-data/assessment.csv": "42b835fe8959cdfc3da2c27b0e3558e17c5c9b043d2aa4e726eb37519740f88e",
+    "generated/reader-sites/probeep-90035-review/assessment-data/polls34.csv": "e1cdae754bf40c6326c650dd212acf0d0b537741055b4ae44e82731d4417e2dc",
+    "generated/reader-sites/probeep-90035-review/assessment-data/module-competition.csv": "2f7579e0280aa67095a5b7cac6ba146ce2b17a0491297a3bf95e0db20cba18ad",
+    "generated/reader-sites/probeep-90035-review/assessment-data/module-opportunity.csv": "1d3978fca6e23cbe8dccea3db3cb57f57eab77df8aaec29b8f105960e2ce7bd2",
+    "generated/reader-sites/probeep-90035-review/assessment-data/trace.csv": "bd1cd110a7dbf8b64e91e1a9e4d96a4607cd8f01fba39e672357b9b2d7b5899b",
+    "generated/reader-sites/probeep-90035-review/assessment-data/module-dispatch.csv": "59c2ad5ecc5cf21eb263e1fa529a58a2dc2404b049aebd4bab831dbacf5fccaf",
+    "generated/reader-sites/probeep-90035-review/assessment-data/frames.csv": "8fe4ad5800a610fc0d6caafaed32ed07d430f78646b997292437d0362dc21e19",
+    "generated/reader-sites/probeep-90035-review/assessment-data/layers.csv": "4e35d4bdb1aa70cdfc3413742e915f6dd67607305e92f2954c74488c96f0a645",
+    "generated/reader-sites/probeep-90035-review/assessment-data/module-router.csv": "c81df7b53a1398513094a98be294c7aaf31cb76e7b27c0d1f9f5d23ea50a5b5c",
+    "generated/reader-sites/probeep-90035-review/assessment-data/steps.csv": "beb9aa5a0a29f6083192aff9de562c82cb5161057509c017c6235b7c419fe42e",
+    "generated/reader-sites/probeep-90035-review/assessment-data/projection.csv": "8b816ebc37b87e99fd20740271f2b92db4b50d77823df7eafe28718e423caded",
+    "generated/reader-sites/probeep-90035-review/assessment-data/jobs.csv": "83a9eebc70ed8a5b5ff79bdb9dcd87df757e02b8910407afee4a8841cea55c71",
+    "generated/reader-sites/probeep-90035-review/assessment-data/module-screen.csv": "04ff8ea15880d99d6a272d2e57f3e7610c9582851567187078cd1ad21ec9e429",
+    "generated/reader-sites/probeep-90035-review/assessment-data/module-accuracy.csv": "7e0f3e554425cecdde8b99d640987ffeccd099d62972155038e4962a76174a5e",
+    "generated/reader-sites/probeep-90035-review/assessment-data/module-prediction.csv": "af0e9831be89b66f01fbbbf6c9542ab1427690a16acf2b6917976dbad234e21d",
+    "generated/reader-sites/probeep-90035-review/assessment-data/traffic.csv": "ef945555841e638d4d5db6fc9d08ad331b98dca080bc31fdb24f3b9a0db9cb72",
+    "generated/reader-sites/probeep-90035-review/assessment-data/module-transfer.csv": "fd6be74f6ad2ab474d4454ff3acfff7e66c317ec05b00b75d0eee986a8422802",
+    "generated/reader-sites/probeep-90035-review/assessment-data/module-consumption.csv": "89768e7bf2eaf2c8f485223daee26d1c1322127a26f7c9f66008bcb11929adec"
+  },
+  "smoke": {
+    "passed": true,
+    "evidence": {
+      "/home/elongao/param_test/vllm-workspace/generated/MUSA-90035/assessment/audit.json": "0687e7710b064610c3388ff1137e9816702a424767f7df88706f590502c3380f"
+    }
+  },
+  "open_file": {
+    "path": "/home/elongao/param_test/vllm-workspace/generated/MUSA-90035/assessment/estimate.py",
+    "sha256": "c762bd2bcd72832c3ddc64ac0dca60913a7b3bd105045abb946f664bc04d4333"
+  }
+}

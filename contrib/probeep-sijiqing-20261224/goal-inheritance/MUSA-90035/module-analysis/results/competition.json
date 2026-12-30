@@ -1,0 +1,76 @@
+{
+  "id": "competition",
+  "title": "本层和下一层有没有共同选择",
+  "question": "提前搬权重，是否等于两层已在竞争同一份通信资源？",
+  "finding": "546/546个窗口中，8卡都是先完成本层物理路由的主机决策，再取下一层方案。这个入口无法改变刚才的去向。",
+  "basis": "每卡比较本层pre_ns末标记与下一层shadow.calls取票时间。q4act.py先执行route；q4clock.py到Combine入口才调用ahead_next。当前比较的是同层新槽与常驻副本。",
+  "action": "增加一个更早可用的下一层候选，只和本层未提交的动作比较。已发的继续，预测未到不等。对照组也允许用空档预搬。",
+  "boundary": "无法从这里算出跨层竞争值多少毫秒。主机先后不代表设备无重叠，也没有用权重发起代替Token预发送证据。",
+  "falsify": "同一初态下记录两层候选、剩余资源、取舍与在途尾部；与本层优先方案算到相同终点。只有后续省时超过本层代价且结果等价，才有竞争净收益。",
+  "table": [
+    [
+      "并发",
+      "相邻层窗口",
+      "8卡都在本层决定后取票",
+      "同卡记录"
+    ],
+    [
+      "C1",
+      468,
+      468,
+      3744
+    ],
+    [
+      "C32",
+      78,
+      78,
+      624
+    ]
+  ],
+  "sources": [
+    "audit/q4-run-index-v2-20261229.json",
+    "audit/q4-order-20261229.json",
+    "audit/q4-whole-20261229.json",
+    "data/decisions34.csv",
+    "data/witness34.py",
+    "raw/q4clock-rank0.jsonl",
+    "raw/q4clock-rank1.jsonl",
+    "raw/q4clock-rank2.jsonl",
+    "raw/q4clock-rank3.jsonl",
+    "raw/q4clock-rank4.jsonl",
+    "raw/q4clock-rank5.jsonl",
+    "raw/q4clock-rank6.jsonl",
+    "raw/q4clock-rank7.jsonl",
+    "package/q4act.py",
+    "package/q4clock.py",
+    "design/report",
+    "design/paper",
+    "code/settlement.py"
+  ],
+  "metrics": {
+    "by_scope": {
+      "C1": {
+        "windows": 468,
+        "after": 468,
+        "ranks_after": 3744,
+        "current_evaluated": 325,
+        "next_evaluated": 337
+      },
+      "C32": {
+        "windows": 78,
+        "after": 78,
+        "ranks_after": 624,
+        "current_evaluated": 62,
+        "next_evaluated": 62
+      }
+    },
+    "totals": {
+      "windows": 546,
+      "after": 546,
+      "ranks_after": 4368,
+      "current_evaluated": 387,
+      "next_evaluated": 399
+    }
+  },
+  "script": "settlement.py"
+}

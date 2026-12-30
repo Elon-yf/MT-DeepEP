@@ -1,0 +1,1030 @@
+{
+  "packages": {
+    "run": {
+      "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/q4f6-code",
+      "host": "worker35079",
+      "version": "f6ade2cfd5319390b8d892863ebfb0ebfb37a5f5",
+      "container": "78053d7742569b20b5eefa74bab56fd917a8f4b64598c819c6a38b5a6f293a05",
+      "manifest": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/run/manifest.json",
+      "remote_receipt": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/live-20261229/79-early-packages.json",
+      "matched": 34,
+      "members": {
+        "admission.cpp": {
+          "sha256": "e425b5a42f0735e97d2cdf0d8c2e0bd7202848c5b8ece6133971a6761306876a",
+          "bytes": 213,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/admission.cpp",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/run/q4f6-code/admission.cpp",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/q4f6-code/admission.cpp"
+        },
+        "build_admission.py": {
+          "sha256": "e3670a94a6c43f32bdfb441877f0f16dc647b050e5351edd1350d2000908929e",
+          "bytes": 1151,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/build_admission.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/run/q4f6-code/build_admission.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/q4f6-code/build_admission.py"
+        },
+        "concurrent_g18.py": {
+          "sha256": "8214a5a546af082ce2cf8d0de35d28812068809383ae6bd0226b1de19d2cc2ba",
+          "bytes": 7725,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/concurrent_g18.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/run/q4f6-code/concurrent_g18.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/q4f6-code/concurrent_g18.py"
+        },
+        "gain_patch.py": {
+          "sha256": "5266e9f645ff1931ebbfe83ecdda53641a8762cccb50804bf18637c70e8d7055",
+          "bytes": 9811,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/gain_patch.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/run/q4f6-code/gain_patch.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/q4f6-code/gain_patch.py"
+        },
+        "gate.py": {
+          "sha256": "37653ec83f47339f9ec071e83e4235231dc9e27ca26112408c005b6d1eef893b",
+          "bytes": 7729,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/gate.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/run/q4f6-code/gate.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/q4f6-code/gate.py"
+        },
+        "image_control.py": {
+          "sha256": "a522f0742e2eecbf265ea1c1c74d574b45a873602c234858a98ae06024f969ef",
+          "bytes": 8228,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/image_control.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/run/q4f6-code/image_control.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/q4f6-code/image_control.py"
+        },
+        "image_dispatch.py": {
+          "sha256": "1a19c85f9dac870dba1e8626de5600a8808da5ec011a4e6434897617e3c6a721",
+          "bytes": 4501,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/image_dispatch.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/run/q4f6-code/image_dispatch.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/q4f6-code/image_dispatch.py"
+        },
+        "image_ep_moe.py": {
+          "sha256": "22cbd269c5e1a5260d5d139c63dae03af5ee92fff737cd48c1d039fa60e1cc8d",
+          "bytes": 2429,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/image_ep_moe.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/run/q4f6-code/image_ep_moe.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/q4f6-code/image_ep_moe.py"
+        },
+        "image_eplb.py": {
+          "sha256": "6c22142f44e93e9dd53c70f53e0a46eb9f28dbe56e1a2051496236828c280a71",
+          "bytes": 6683,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/image_eplb.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/run/q4f6-code/image_eplb.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/q4f6-code/image_eplb.py"
+        },
+        "image_model.py": {
+          "sha256": "592c64f73cfa8f5c38dca9a39b05e22181493b95b087c2beda20858cc931d77f",
+          "bytes": 3229,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/image_model.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/run/q4f6-code/image_model.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/q4f6-code/image_model.py"
+        },
+        "pr1-sources.json": {
+          "sha256": "9190600f2bfcc5a3809ec7ab122bf5b69f01c0d043b99d3e8af9f328eac70963",
+          "bytes": 1451,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1-sources.json",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/run/q4f6-code/pr1-sources.json",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/q4f6-code/pr1-sources.json"
+        },
+        "pr1/LICENSE-SGLang": {
+          "sha256": "1495e1e757ef4d0925a2350563cf5754bb23c51701a8ec4fb3c5cdcbedae6747",
+          "bytes": 11346,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/LICENSE-SGLang",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/run/q4f6-code/pr1/LICENSE-SGLang",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/q4f6-code/pr1/LICENSE-SGLang"
+        },
+        "pr1/README.md": {
+          "sha256": "9e38fc61dbe0f9ac2879b7193f9c19e8cd0d8532238cb338b750de579f818fce",
+          "bytes": 7097,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/README.md",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/run/q4f6-code/pr1/README.md",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/q4f6-code/pr1/README.md"
+        },
+        "pr1/native/csrc/admission_score.hpp": {
+          "sha256": "5f5545e2f96cd62d8621870354f66f49a2c41a38eda35ffe0dd3485b6602ebe2",
+          "bytes": 9870,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/native/csrc/admission_score.hpp",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/run/q4f6-code/pr1/native/csrc/admission_score.hpp",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/q4f6-code/pr1/native/csrc/admission_score.hpp"
+        },
+        "pr1/native/csrc/admission_score_bindings.hpp": {
+          "sha256": "c65545f679cb44d0351b50f30d9658d3e5abf86e9db49df724f8480571254386",
+          "bytes": 2886,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/native/csrc/admission_score_bindings.hpp",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/run/q4f6-code/pr1/native/csrc/admission_score_bindings.hpp",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/q4f6-code/pr1/native/csrc/admission_score_bindings.hpp"
+        },
+        "pr1/native/csrc/admission_search.hpp": {
+          "sha256": "b3c1f0229dcb6bdbca4138bb0d3a5d7ebd6f060a2f54a0dec8185d2ba8e18df7",
+          "bytes": 18958,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/native/csrc/admission_search.hpp",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/run/q4f6-code/pr1/native/csrc/admission_search.hpp",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/q4f6-code/pr1/native/csrc/admission_search.hpp"
+        },
+        "pr1/native/csrc/admission_search_bindings.hpp": {
+          "sha256": "c23d1846a9b53ce7f71367d80616d99777d145523692ddd28402b5b4e2169c4a",
+          "bytes": 10951,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/native/csrc/admission_search_bindings.hpp",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/run/q4f6-code/pr1/native/csrc/admission_search_bindings.hpp",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/q4f6-code/pr1/native/csrc/admission_search_bindings.hpp"
+        },
+        "pr1/probeep_runtime/__init__.py": {
+          "sha256": "aa55134440fff1da2823508e2ede238eb24c044617290de08980ecf0075e92e1",
+          "bytes": 1791,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/probeep_runtime/__init__.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/run/q4f6-code/pr1/probeep_runtime/__init__.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/q4f6-code/pr1/probeep_runtime/__init__.py"
+        },
+        "pr1/probeep_runtime/expert_migration.py": {
+          "sha256": "698613d114bcebee5271320c97e50caf8000d266d8de0ebdd595cd544818dfca",
+          "bytes": 99652,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/probeep_runtime/expert_migration.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/run/q4f6-code/pr1/probeep_runtime/expert_migration.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/q4f6-code/pr1/probeep_runtime/expert_migration.py"
+        },
+        "pr1/probeep_runtime/group_placement.py": {
+          "sha256": "37f5d702d39601957514d7473774cec9760ddcde478c252b28a95b7894f86629",
+          "bytes": 9949,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/probeep_runtime/group_placement.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/run/q4f6-code/pr1/probeep_runtime/group_placement.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/q4f6-code/pr1/probeep_runtime/group_placement.py"
+        },
+        "pr1/probeep_runtime/hot_gate_endogenous.py": {
+          "sha256": "4832a4414906b53de08425c68c8c80392705a4a79875edccd6a29db58a18a54a",
+          "bytes": 10307,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/probeep_runtime/hot_gate_endogenous.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/run/q4f6-code/pr1/probeep_runtime/hot_gate_endogenous.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/q4f6-code/pr1/probeep_runtime/hot_gate_endogenous.py"
+        },
+        "pr1/probeep_runtime/native_admission.py": {
+          "sha256": "37202400702a5da04f5dfca9ea60a3fa2af7fad7362728ac8146631c72258663",
+          "bytes": 7243,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/probeep_runtime/native_admission.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/run/q4f6-code/pr1/probeep_runtime/native_admission.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/q4f6-code/pr1/probeep_runtime/native_admission.py"
+        },
+        "pr1/probeep_runtime/replica_cache.py": {
+          "sha256": "61c73bf64d61bd463ff9698d9ad79defa0beebe818f69668d2df802548bf52f5",
+          "bytes": 11489,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/probeep_runtime/replica_cache.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/run/q4f6-code/pr1/probeep_runtime/replica_cache.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/q4f6-code/pr1/probeep_runtime/replica_cache.py"
+        },
+        "preflight_f6.py": {
+          "sha256": "07aa1924c26a9548973e959d83235077bba8ae812ff5da82b6aa0bdb7a6636bc",
+          "bytes": 5335,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/preflight_f6.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/run/q4f6-code/preflight_f6.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/q4f6-code/preflight_f6.py"
+        },
+        "q4_pr1_cpu.cpython-310-x86_64-linux-gnu.so": {
+          "sha256": "b0e519f6890152fc6ba82794484174a5772ccb320eefe9c29209e529c8fc796d",
+          "bytes": 361520,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/run/q4_pr1_cpu.cpython-310-x86_64-linux-gnu.so",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/run/q4f6-code/q4_pr1_cpu.cpython-310-x86_64-linux-gnu.so",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/q4f6-code/q4_pr1_cpu.cpython-310-x86_64-linux-gnu.so"
+        },
+        "q4calibrate.py": {
+          "sha256": "1c39e3676f56ac81b81d3c658c26202846fdc4ab08fb729c6131517e47626eb2",
+          "bytes": 5644,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/q4calibrate.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/run/q4f6-code/q4calibrate.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/q4f6-code/q4calibrate.py"
+        },
+        "q4clock.py": {
+          "sha256": "9c2be449f1255b4f344f55e52d50a81ca9701a7c3d6d251825589526c8713e95",
+          "bytes": 9056,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/q4clock.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/run/q4f6-code/q4clock.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/q4f6-code/q4clock.py"
+        },
+        "q4ffn.py": {
+          "sha256": "81c1cb8dde6c236c6962eb18c2b9b61fe36e3418fa688d28a4d8d4e369d5beab",
+          "bytes": 9201,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/q4ffn.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/run/q4f6-code/q4ffn.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/q4f6-code/q4ffn.py"
+        },
+        "q4ipc.py": {
+          "sha256": "bc04209e95c4040bf29f2937f01b0d6fcc1978802075a918610d9659654310ea",
+          "bytes": 5534,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/q4ipc.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/run/q4f6-code/q4ipc.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/q4f6-code/q4ipc.py"
+        },
+        "q4layout.py": {
+          "sha256": "c25fb227e732a1e7187e51d9d26a391cbc66f2df379d43ad4e557fb5555906cc",
+          "bytes": 9125,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/q4layout.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/run/q4f6-code/q4layout.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/q4f6-code/q4layout.py"
+        },
+        "q4plan.py": {
+          "sha256": "e650bfbdf9802c3428c3973da10fa0b6b1bf28e564d9c6b0b59c3be436714e8e",
+          "bytes": 6739,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/q4plan.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/run/q4f6-code/q4plan.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/q4f6-code/q4plan.py"
+        },
+        "q4probe.py": {
+          "sha256": "d615c7a8862812b84f0c8d7425a1c41a9244f9fcca310d93dee132f9979a6e58",
+          "bytes": 14080,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/q4probe.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/run/q4f6-code/q4probe.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/q4f6-code/q4probe.py"
+        },
+        "serve.sh": {
+          "sha256": "6376ac7897c7650f42ecf2c9d44fc073d82821ba56a345ee9fa8d73d45e6c194",
+          "bytes": 5129,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/serve.sh",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/run/q4f6-code/serve.sh",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/q4f6-code/serve.sh"
+        },
+        "sitecustomize.py": {
+          "sha256": "aac0a79c6ccb8fb169cac4d0c8b0401db3faa3b885a43bbf35b962164cfc4ae3",
+          "bytes": 282,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/sitecustomize.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/run/q4f6-code/sitecustomize.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/q4f6-code/sitecustomize.py"
+        }
+      }
+    },
+    "dual": {
+      "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6pair/q4f6-code",
+      "host": "worker35079",
+      "version": "f6ade2cfd5319390b8d892863ebfb0ebfb37a5f5",
+      "container": "78053d7742569b20b5eefa74bab56fd917a8f4b64598c819c6a38b5a6f293a05",
+      "manifest": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/dual/manifest.json",
+      "remote_receipt": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/live-20261229/79-early-packages.json",
+      "matched": 34,
+      "members": {
+        "admission.cpp": {
+          "sha256": "e425b5a42f0735e97d2cdf0d8c2e0bd7202848c5b8ece6133971a6761306876a",
+          "bytes": 213,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/admission.cpp",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/dual/q4f6-code/admission.cpp",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6pair/q4f6-code/admission.cpp"
+        },
+        "build_admission.py": {
+          "sha256": "e3670a94a6c43f32bdfb441877f0f16dc647b050e5351edd1350d2000908929e",
+          "bytes": 1151,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/build_admission.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/dual/q4f6-code/build_admission.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6pair/q4f6-code/build_admission.py"
+        },
+        "concurrent_g18.py": {
+          "sha256": "0401b5976514dd3ba3a4d374f7c0d370c1c57cfcc2f79ba14965e077d95bf2de",
+          "bytes": 7716,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/dual/p-overrides.tar!concurrent_g18.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/dual/q4f6-code/concurrent_g18.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6pair/q4f6-code/concurrent_g18.py"
+        },
+        "gain_patch.py": {
+          "sha256": "5266e9f645ff1931ebbfe83ecdda53641a8762cccb50804bf18637c70e8d7055",
+          "bytes": 9811,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/gain_patch.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/dual/q4f6-code/gain_patch.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6pair/q4f6-code/gain_patch.py"
+        },
+        "gate.py": {
+          "sha256": "37653ec83f47339f9ec071e83e4235231dc9e27ca26112408c005b6d1eef893b",
+          "bytes": 7729,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/gate.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/dual/q4f6-code/gate.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6pair/q4f6-code/gate.py"
+        },
+        "image_control.py": {
+          "sha256": "a522f0742e2eecbf265ea1c1c74d574b45a873602c234858a98ae06024f969ef",
+          "bytes": 8228,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/image_control.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/dual/q4f6-code/image_control.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6pair/q4f6-code/image_control.py"
+        },
+        "image_dispatch.py": {
+          "sha256": "1a19c85f9dac870dba1e8626de5600a8808da5ec011a4e6434897617e3c6a721",
+          "bytes": 4501,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/image_dispatch.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/dual/q4f6-code/image_dispatch.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6pair/q4f6-code/image_dispatch.py"
+        },
+        "image_ep_moe.py": {
+          "sha256": "22cbd269c5e1a5260d5d139c63dae03af5ee92fff737cd48c1d039fa60e1cc8d",
+          "bytes": 2429,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/image_ep_moe.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/dual/q4f6-code/image_ep_moe.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6pair/q4f6-code/image_ep_moe.py"
+        },
+        "image_eplb.py": {
+          "sha256": "6c22142f44e93e9dd53c70f53e0a46eb9f28dbe56e1a2051496236828c280a71",
+          "bytes": 6683,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/image_eplb.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/dual/q4f6-code/image_eplb.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6pair/q4f6-code/image_eplb.py"
+        },
+        "image_model.py": {
+          "sha256": "592c64f73cfa8f5c38dca9a39b05e22181493b95b087c2beda20858cc931d77f",
+          "bytes": 3229,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/image_model.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/dual/q4f6-code/image_model.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6pair/q4f6-code/image_model.py"
+        },
+        "pr1-sources.json": {
+          "sha256": "9190600f2bfcc5a3809ec7ab122bf5b69f01c0d043b99d3e8af9f328eac70963",
+          "bytes": 1451,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1-sources.json",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/dual/q4f6-code/pr1-sources.json",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6pair/q4f6-code/pr1-sources.json"
+        },
+        "pr1/LICENSE-SGLang": {
+          "sha256": "1495e1e757ef4d0925a2350563cf5754bb23c51701a8ec4fb3c5cdcbedae6747",
+          "bytes": 11346,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/LICENSE-SGLang",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/dual/q4f6-code/pr1/LICENSE-SGLang",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6pair/q4f6-code/pr1/LICENSE-SGLang"
+        },
+        "pr1/README.md": {
+          "sha256": "9e38fc61dbe0f9ac2879b7193f9c19e8cd0d8532238cb338b750de579f818fce",
+          "bytes": 7097,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/README.md",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/dual/q4f6-code/pr1/README.md",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6pair/q4f6-code/pr1/README.md"
+        },
+        "pr1/native/csrc/admission_score.hpp": {
+          "sha256": "5f5545e2f96cd62d8621870354f66f49a2c41a38eda35ffe0dd3485b6602ebe2",
+          "bytes": 9870,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/native/csrc/admission_score.hpp",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/dual/q4f6-code/pr1/native/csrc/admission_score.hpp",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6pair/q4f6-code/pr1/native/csrc/admission_score.hpp"
+        },
+        "pr1/native/csrc/admission_score_bindings.hpp": {
+          "sha256": "c65545f679cb44d0351b50f30d9658d3e5abf86e9db49df724f8480571254386",
+          "bytes": 2886,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/native/csrc/admission_score_bindings.hpp",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/dual/q4f6-code/pr1/native/csrc/admission_score_bindings.hpp",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6pair/q4f6-code/pr1/native/csrc/admission_score_bindings.hpp"
+        },
+        "pr1/native/csrc/admission_search.hpp": {
+          "sha256": "b3c1f0229dcb6bdbca4138bb0d3a5d7ebd6f060a2f54a0dec8185d2ba8e18df7",
+          "bytes": 18958,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/native/csrc/admission_search.hpp",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/dual/q4f6-code/pr1/native/csrc/admission_search.hpp",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6pair/q4f6-code/pr1/native/csrc/admission_search.hpp"
+        },
+        "pr1/native/csrc/admission_search_bindings.hpp": {
+          "sha256": "c23d1846a9b53ce7f71367d80616d99777d145523692ddd28402b5b4e2169c4a",
+          "bytes": 10951,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/native/csrc/admission_search_bindings.hpp",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/dual/q4f6-code/pr1/native/csrc/admission_search_bindings.hpp",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6pair/q4f6-code/pr1/native/csrc/admission_search_bindings.hpp"
+        },
+        "pr1/probeep_runtime/__init__.py": {
+          "sha256": "aa55134440fff1da2823508e2ede238eb24c044617290de08980ecf0075e92e1",
+          "bytes": 1791,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/probeep_runtime/__init__.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/dual/q4f6-code/pr1/probeep_runtime/__init__.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6pair/q4f6-code/pr1/probeep_runtime/__init__.py"
+        },
+        "pr1/probeep_runtime/expert_migration.py": {
+          "sha256": "698613d114bcebee5271320c97e50caf8000d266d8de0ebdd595cd544818dfca",
+          "bytes": 99652,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/probeep_runtime/expert_migration.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/dual/q4f6-code/pr1/probeep_runtime/expert_migration.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6pair/q4f6-code/pr1/probeep_runtime/expert_migration.py"
+        },
+        "pr1/probeep_runtime/group_placement.py": {
+          "sha256": "37f5d702d39601957514d7473774cec9760ddcde478c252b28a95b7894f86629",
+          "bytes": 9949,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/probeep_runtime/group_placement.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/dual/q4f6-code/pr1/probeep_runtime/group_placement.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6pair/q4f6-code/pr1/probeep_runtime/group_placement.py"
+        },
+        "pr1/probeep_runtime/hot_gate_endogenous.py": {
+          "sha256": "4832a4414906b53de08425c68c8c80392705a4a79875edccd6a29db58a18a54a",
+          "bytes": 10307,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/probeep_runtime/hot_gate_endogenous.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/dual/q4f6-code/pr1/probeep_runtime/hot_gate_endogenous.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6pair/q4f6-code/pr1/probeep_runtime/hot_gate_endogenous.py"
+        },
+        "pr1/probeep_runtime/native_admission.py": {
+          "sha256": "37202400702a5da04f5dfca9ea60a3fa2af7fad7362728ac8146631c72258663",
+          "bytes": 7243,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/probeep_runtime/native_admission.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/dual/q4f6-code/pr1/probeep_runtime/native_admission.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6pair/q4f6-code/pr1/probeep_runtime/native_admission.py"
+        },
+        "pr1/probeep_runtime/replica_cache.py": {
+          "sha256": "61c73bf64d61bd463ff9698d9ad79defa0beebe818f69668d2df802548bf52f5",
+          "bytes": 11489,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/probeep_runtime/replica_cache.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/dual/q4f6-code/pr1/probeep_runtime/replica_cache.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6pair/q4f6-code/pr1/probeep_runtime/replica_cache.py"
+        },
+        "preflight_f6.py": {
+          "sha256": "05892d0dbb5840548e5dd96105fdf989e2c980af5546331b5568afa46adbd2d8",
+          "bytes": 5342,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/dual/p-overrides.tar!preflight_f6.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/dual/q4f6-code/preflight_f6.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6pair/q4f6-code/preflight_f6.py"
+        },
+        "q4_pr1_cpu.cpython-310-x86_64-linux-gnu.so": {
+          "sha256": "b0e519f6890152fc6ba82794484174a5772ccb320eefe9c29209e529c8fc796d",
+          "bytes": 361520,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/run/q4_pr1_cpu.cpython-310-x86_64-linux-gnu.so",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/dual/q4f6-code/q4_pr1_cpu.cpython-310-x86_64-linux-gnu.so",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6pair/q4f6-code/q4_pr1_cpu.cpython-310-x86_64-linux-gnu.so"
+        },
+        "q4calibrate.py": {
+          "sha256": "1c39e3676f56ac81b81d3c658c26202846fdc4ab08fb729c6131517e47626eb2",
+          "bytes": 5644,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/q4calibrate.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/dual/q4f6-code/q4calibrate.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6pair/q4f6-code/q4calibrate.py"
+        },
+        "q4clock.py": {
+          "sha256": "9c2be449f1255b4f344f55e52d50a81ca9701a7c3d6d251825589526c8713e95",
+          "bytes": 9056,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/q4clock.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/dual/q4f6-code/q4clock.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6pair/q4f6-code/q4clock.py"
+        },
+        "q4ffn.py": {
+          "sha256": "81c1cb8dde6c236c6962eb18c2b9b61fe36e3418fa688d28a4d8d4e369d5beab",
+          "bytes": 9201,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/q4ffn.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/dual/q4f6-code/q4ffn.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6pair/q4f6-code/q4ffn.py"
+        },
+        "q4ipc.py": {
+          "sha256": "bc04209e95c4040bf29f2937f01b0d6fcc1978802075a918610d9659654310ea",
+          "bytes": 5534,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/q4ipc.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/dual/q4f6-code/q4ipc.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6pair/q4f6-code/q4ipc.py"
+        },
+        "q4layout.py": {
+          "sha256": "c25fb227e732a1e7187e51d9d26a391cbc66f2df379d43ad4e557fb5555906cc",
+          "bytes": 9125,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/q4layout.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/dual/q4f6-code/q4layout.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6pair/q4f6-code/q4layout.py"
+        },
+        "q4plan.py": {
+          "sha256": "e650bfbdf9802c3428c3973da10fa0b6b1bf28e564d9c6b0b59c3be436714e8e",
+          "bytes": 6739,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/q4plan.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/dual/q4f6-code/q4plan.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6pair/q4f6-code/q4plan.py"
+        },
+        "q4probe.py": {
+          "sha256": "d615c7a8862812b84f0c8d7425a1c41a9244f9fcca310d93dee132f9979a6e58",
+          "bytes": 14080,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/q4probe.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/dual/q4f6-code/q4probe.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6pair/q4f6-code/q4probe.py"
+        },
+        "serve.sh": {
+          "sha256": "a6919377eeadabf42d03f131e5a178fc5d820fa1a827eda0740d849bf6cdb37e",
+          "bytes": 5182,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/dual/p-overrides.tar!serve.sh",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/dual/q4f6-code/serve.sh",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6pair/q4f6-code/serve.sh"
+        },
+        "sitecustomize.py": {
+          "sha256": "aac0a79c6ccb8fb169cac4d0c8b0401db3faa3b885a43bbf35b962164cfc4ae3",
+          "bytes": 282,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/sitecustomize.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/dual/q4f6-code/sitecustomize.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6pair/q4f6-code/sitecustomize.py"
+        }
+      }
+    },
+    "reduce": {
+      "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6reduce/q4f6-code",
+      "host": "worker35079",
+      "version": "f6ade2cfd5319390b8d892863ebfb0ebfb37a5f5",
+      "container": "78053d7742569b20b5eefa74bab56fd917a8f4b64598c819c6a38b5a6f293a05",
+      "manifest": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/reduce/manifest.json",
+      "remote_receipt": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/live-20261229/79-early-packages.json",
+      "matched": 35,
+      "members": {
+        "admission.cpp": {
+          "sha256": "e425b5a42f0735e97d2cdf0d8c2e0bd7202848c5b8ece6133971a6761306876a",
+          "bytes": 213,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/admission.cpp",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/admission.cpp",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6reduce/q4f6-code/admission.cpp"
+        },
+        "build_admission.py": {
+          "sha256": "e3670a94a6c43f32bdfb441877f0f16dc647b050e5351edd1350d2000908929e",
+          "bytes": 1151,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/build_admission.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/build_admission.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6reduce/q4f6-code/build_admission.py"
+        },
+        "concurrent_g18.py": {
+          "sha256": "0401b5976514dd3ba3a4d374f7c0d370c1c57cfcc2f79ba14965e077d95bf2de",
+          "bytes": 7716,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/dual/p-overrides.tar!concurrent_g18.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/concurrent_g18.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6reduce/q4f6-code/concurrent_g18.py"
+        },
+        "gain_patch.py": {
+          "sha256": "d66222cbfed657f8b189194f2ad157b86afb8c9d301463062776f67abcd9662e",
+          "bytes": 9996,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/reduce/patch.tar!gain_patch.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/gain_patch.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6reduce/q4f6-code/gain_patch.py"
+        },
+        "gate.py": {
+          "sha256": "37653ec83f47339f9ec071e83e4235231dc9e27ca26112408c005b6d1eef893b",
+          "bytes": 7729,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/gate.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/gate.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6reduce/q4f6-code/gate.py"
+        },
+        "image_control.py": {
+          "sha256": "a522f0742e2eecbf265ea1c1c74d574b45a873602c234858a98ae06024f969ef",
+          "bytes": 8228,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/image_control.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/image_control.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6reduce/q4f6-code/image_control.py"
+        },
+        "image_dispatch.py": {
+          "sha256": "1a19c85f9dac870dba1e8626de5600a8808da5ec011a4e6434897617e3c6a721",
+          "bytes": 4501,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/image_dispatch.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/image_dispatch.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6reduce/q4f6-code/image_dispatch.py"
+        },
+        "image_ep_moe.py": {
+          "sha256": "22cbd269c5e1a5260d5d139c63dae03af5ee92fff737cd48c1d039fa60e1cc8d",
+          "bytes": 2429,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/image_ep_moe.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/image_ep_moe.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6reduce/q4f6-code/image_ep_moe.py"
+        },
+        "image_eplb.py": {
+          "sha256": "6c22142f44e93e9dd53c70f53e0a46eb9f28dbe56e1a2051496236828c280a71",
+          "bytes": 6683,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/image_eplb.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/image_eplb.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6reduce/q4f6-code/image_eplb.py"
+        },
+        "image_model.py": {
+          "sha256": "592c64f73cfa8f5c38dca9a39b05e22181493b95b087c2beda20858cc931d77f",
+          "bytes": 3229,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/image_model.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/image_model.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6reduce/q4f6-code/image_model.py"
+        },
+        "image_reduce.py": {
+          "sha256": "d95d64354692e24819b0d74a9875786646d77203e05cb52cd7b1022b7046eea4",
+          "bytes": 1402,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/reduce/patch.tar!image_reduce.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/image_reduce.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6reduce/q4f6-code/image_reduce.py"
+        },
+        "pr1-sources.json": {
+          "sha256": "9190600f2bfcc5a3809ec7ab122bf5b69f01c0d043b99d3e8af9f328eac70963",
+          "bytes": 1451,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1-sources.json",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/pr1-sources.json",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6reduce/q4f6-code/pr1-sources.json"
+        },
+        "pr1/LICENSE-SGLang": {
+          "sha256": "1495e1e757ef4d0925a2350563cf5754bb23c51701a8ec4fb3c5cdcbedae6747",
+          "bytes": 11346,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/LICENSE-SGLang",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/pr1/LICENSE-SGLang",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6reduce/q4f6-code/pr1/LICENSE-SGLang"
+        },
+        "pr1/README.md": {
+          "sha256": "9e38fc61dbe0f9ac2879b7193f9c19e8cd0d8532238cb338b750de579f818fce",
+          "bytes": 7097,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/README.md",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/pr1/README.md",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6reduce/q4f6-code/pr1/README.md"
+        },
+        "pr1/native/csrc/admission_score.hpp": {
+          "sha256": "5f5545e2f96cd62d8621870354f66f49a2c41a38eda35ffe0dd3485b6602ebe2",
+          "bytes": 9870,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/native/csrc/admission_score.hpp",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/pr1/native/csrc/admission_score.hpp",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6reduce/q4f6-code/pr1/native/csrc/admission_score.hpp"
+        },
+        "pr1/native/csrc/admission_score_bindings.hpp": {
+          "sha256": "c65545f679cb44d0351b50f30d9658d3e5abf86e9db49df724f8480571254386",
+          "bytes": 2886,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/native/csrc/admission_score_bindings.hpp",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/pr1/native/csrc/admission_score_bindings.hpp",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6reduce/q4f6-code/pr1/native/csrc/admission_score_bindings.hpp"
+        },
+        "pr1/native/csrc/admission_search.hpp": {
+          "sha256": "b3c1f0229dcb6bdbca4138bb0d3a5d7ebd6f060a2f54a0dec8185d2ba8e18df7",
+          "bytes": 18958,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/native/csrc/admission_search.hpp",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/pr1/native/csrc/admission_search.hpp",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6reduce/q4f6-code/pr1/native/csrc/admission_search.hpp"
+        },
+        "pr1/native/csrc/admission_search_bindings.hpp": {
+          "sha256": "c23d1846a9b53ce7f71367d80616d99777d145523692ddd28402b5b4e2169c4a",
+          "bytes": 10951,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/native/csrc/admission_search_bindings.hpp",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/pr1/native/csrc/admission_search_bindings.hpp",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6reduce/q4f6-code/pr1/native/csrc/admission_search_bindings.hpp"
+        },
+        "pr1/probeep_runtime/__init__.py": {
+          "sha256": "aa55134440fff1da2823508e2ede238eb24c044617290de08980ecf0075e92e1",
+          "bytes": 1791,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/probeep_runtime/__init__.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/pr1/probeep_runtime/__init__.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6reduce/q4f6-code/pr1/probeep_runtime/__init__.py"
+        },
+        "pr1/probeep_runtime/expert_migration.py": {
+          "sha256": "698613d114bcebee5271320c97e50caf8000d266d8de0ebdd595cd544818dfca",
+          "bytes": 99652,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/probeep_runtime/expert_migration.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/pr1/probeep_runtime/expert_migration.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6reduce/q4f6-code/pr1/probeep_runtime/expert_migration.py"
+        },
+        "pr1/probeep_runtime/group_placement.py": {
+          "sha256": "37f5d702d39601957514d7473774cec9760ddcde478c252b28a95b7894f86629",
+          "bytes": 9949,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/probeep_runtime/group_placement.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/pr1/probeep_runtime/group_placement.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6reduce/q4f6-code/pr1/probeep_runtime/group_placement.py"
+        },
+        "pr1/probeep_runtime/hot_gate_endogenous.py": {
+          "sha256": "4832a4414906b53de08425c68c8c80392705a4a79875edccd6a29db58a18a54a",
+          "bytes": 10307,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/probeep_runtime/hot_gate_endogenous.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/pr1/probeep_runtime/hot_gate_endogenous.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6reduce/q4f6-code/pr1/probeep_runtime/hot_gate_endogenous.py"
+        },
+        "pr1/probeep_runtime/native_admission.py": {
+          "sha256": "37202400702a5da04f5dfca9ea60a3fa2af7fad7362728ac8146631c72258663",
+          "bytes": 7243,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/probeep_runtime/native_admission.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/pr1/probeep_runtime/native_admission.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6reduce/q4f6-code/pr1/probeep_runtime/native_admission.py"
+        },
+        "pr1/probeep_runtime/replica_cache.py": {
+          "sha256": "61c73bf64d61bd463ff9698d9ad79defa0beebe818f69668d2df802548bf52f5",
+          "bytes": 11489,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/probeep_runtime/replica_cache.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/pr1/probeep_runtime/replica_cache.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6reduce/q4f6-code/pr1/probeep_runtime/replica_cache.py"
+        },
+        "preflight_f6.py": {
+          "sha256": "05892d0dbb5840548e5dd96105fdf989e2c980af5546331b5568afa46adbd2d8",
+          "bytes": 5342,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/dual/p-overrides.tar!preflight_f6.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/preflight_f6.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6reduce/q4f6-code/preflight_f6.py"
+        },
+        "q4_pr1_cpu.cpython-310-x86_64-linux-gnu.so": {
+          "sha256": "b0e519f6890152fc6ba82794484174a5772ccb320eefe9c29209e529c8fc796d",
+          "bytes": 361520,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/run/q4_pr1_cpu.cpython-310-x86_64-linux-gnu.so",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/q4_pr1_cpu.cpython-310-x86_64-linux-gnu.so",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6reduce/q4f6-code/q4_pr1_cpu.cpython-310-x86_64-linux-gnu.so"
+        },
+        "q4calibrate.py": {
+          "sha256": "1c39e3676f56ac81b81d3c658c26202846fdc4ab08fb729c6131517e47626eb2",
+          "bytes": 5644,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/q4calibrate.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/q4calibrate.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6reduce/q4f6-code/q4calibrate.py"
+        },
+        "q4clock.py": {
+          "sha256": "9c2be449f1255b4f344f55e52d50a81ca9701a7c3d6d251825589526c8713e95",
+          "bytes": 9056,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/q4clock.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/q4clock.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6reduce/q4f6-code/q4clock.py"
+        },
+        "q4ffn.py": {
+          "sha256": "81c1cb8dde6c236c6962eb18c2b9b61fe36e3418fa688d28a4d8d4e369d5beab",
+          "bytes": 9201,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/q4ffn.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/q4ffn.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6reduce/q4f6-code/q4ffn.py"
+        },
+        "q4ipc.py": {
+          "sha256": "bc04209e95c4040bf29f2937f01b0d6fcc1978802075a918610d9659654310ea",
+          "bytes": 5534,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/q4ipc.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/q4ipc.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6reduce/q4f6-code/q4ipc.py"
+        },
+        "q4layout.py": {
+          "sha256": "c25fb227e732a1e7187e51d9d26a391cbc66f2df379d43ad4e557fb5555906cc",
+          "bytes": 9125,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/q4layout.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/q4layout.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6reduce/q4f6-code/q4layout.py"
+        },
+        "q4plan.py": {
+          "sha256": "e650bfbdf9802c3428c3973da10fa0b6b1bf28e564d9c6b0b59c3be436714e8e",
+          "bytes": 6739,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/q4plan.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/q4plan.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6reduce/q4f6-code/q4plan.py"
+        },
+        "q4probe.py": {
+          "sha256": "d615c7a8862812b84f0c8d7425a1c41a9244f9fcca310d93dee132f9979a6e58",
+          "bytes": 14080,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/q4probe.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/q4probe.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6reduce/q4f6-code/q4probe.py"
+        },
+        "serve.sh": {
+          "sha256": "c8d94bda9ebc7dda02660665fc3435a3167754a768f5c2e6e702c7ff0f8ff1e8",
+          "bytes": 5184,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/reduce/patch.tar!serve.sh",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/serve.sh",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6reduce/q4f6-code/serve.sh"
+        },
+        "sitecustomize.py": {
+          "sha256": "aac0a79c6ccb8fb169cac4d0c8b0401db3faa3b885a43bbf35b962164cfc4ae3",
+          "bytes": 282,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/sitecustomize.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/sitecustomize.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6reduce/q4f6-code/sitecustomize.py"
+        }
+      }
+    },
+    "window": {
+      "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6window/q4f6-code",
+      "host": "worker35079",
+      "version": "f6ade2cfd5319390b8d892863ebfb0ebfb37a5f5",
+      "container": "78053d7742569b20b5eefa74bab56fd917a8f4b64598c819c6a38b5a6f293a05",
+      "manifest": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/window/manifest.json",
+      "remote_receipt": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/live-20261229/79-early-packages.json",
+      "matched": 35,
+      "members": {
+        "admission.cpp": {
+          "sha256": "e425b5a42f0735e97d2cdf0d8c2e0bd7202848c5b8ece6133971a6761306876a",
+          "bytes": 213,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/admission.cpp",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/window/q4f6-code/admission.cpp",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6window/q4f6-code/admission.cpp"
+        },
+        "build_admission.py": {
+          "sha256": "e3670a94a6c43f32bdfb441877f0f16dc647b050e5351edd1350d2000908929e",
+          "bytes": 1151,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/build_admission.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/window/q4f6-code/build_admission.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6window/q4f6-code/build_admission.py"
+        },
+        "concurrent_g18.py": {
+          "sha256": "0401b5976514dd3ba3a4d374f7c0d370c1c57cfcc2f79ba14965e077d95bf2de",
+          "bytes": 7716,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/dual/p-overrides.tar!concurrent_g18.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/window/q4f6-code/concurrent_g18.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6window/q4f6-code/concurrent_g18.py"
+        },
+        "gain_patch.py": {
+          "sha256": "d66222cbfed657f8b189194f2ad157b86afb8c9d301463062776f67abcd9662e",
+          "bytes": 9996,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/reduce/patch.tar!gain_patch.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/window/q4f6-code/gain_patch.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6window/q4f6-code/gain_patch.py"
+        },
+        "gate.py": {
+          "sha256": "37653ec83f47339f9ec071e83e4235231dc9e27ca26112408c005b6d1eef893b",
+          "bytes": 7729,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/gate.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/window/q4f6-code/gate.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6window/q4f6-code/gate.py"
+        },
+        "image_control.py": {
+          "sha256": "a522f0742e2eecbf265ea1c1c74d574b45a873602c234858a98ae06024f969ef",
+          "bytes": 8228,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/image_control.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/window/q4f6-code/image_control.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6window/q4f6-code/image_control.py"
+        },
+        "image_dispatch.py": {
+          "sha256": "1a19c85f9dac870dba1e8626de5600a8808da5ec011a4e6434897617e3c6a721",
+          "bytes": 4501,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/image_dispatch.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/window/q4f6-code/image_dispatch.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6window/q4f6-code/image_dispatch.py"
+        },
+        "image_ep_moe.py": {
+          "sha256": "22cbd269c5e1a5260d5d139c63dae03af5ee92fff737cd48c1d039fa60e1cc8d",
+          "bytes": 2429,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/image_ep_moe.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/window/q4f6-code/image_ep_moe.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6window/q4f6-code/image_ep_moe.py"
+        },
+        "image_eplb.py": {
+          "sha256": "6c22142f44e93e9dd53c70f53e0a46eb9f28dbe56e1a2051496236828c280a71",
+          "bytes": 6683,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/image_eplb.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/window/q4f6-code/image_eplb.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6window/q4f6-code/image_eplb.py"
+        },
+        "image_model.py": {
+          "sha256": "592c64f73cfa8f5c38dca9a39b05e22181493b95b087c2beda20858cc931d77f",
+          "bytes": 3229,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/image_model.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/window/q4f6-code/image_model.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6window/q4f6-code/image_model.py"
+        },
+        "image_reduce.py": {
+          "sha256": "d95d64354692e24819b0d74a9875786646d77203e05cb52cd7b1022b7046eea4",
+          "bytes": 1402,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/reduce/patch.tar!image_reduce.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/window/q4f6-code/image_reduce.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6window/q4f6-code/image_reduce.py"
+        },
+        "pr1-sources.json": {
+          "sha256": "9190600f2bfcc5a3809ec7ab122bf5b69f01c0d043b99d3e8af9f328eac70963",
+          "bytes": 1451,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1-sources.json",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/window/q4f6-code/pr1-sources.json",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6window/q4f6-code/pr1-sources.json"
+        },
+        "pr1/LICENSE-SGLang": {
+          "sha256": "1495e1e757ef4d0925a2350563cf5754bb23c51701a8ec4fb3c5cdcbedae6747",
+          "bytes": 11346,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/LICENSE-SGLang",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/window/q4f6-code/pr1/LICENSE-SGLang",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6window/q4f6-code/pr1/LICENSE-SGLang"
+        },
+        "pr1/README.md": {
+          "sha256": "9e38fc61dbe0f9ac2879b7193f9c19e8cd0d8532238cb338b750de579f818fce",
+          "bytes": 7097,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/README.md",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/window/q4f6-code/pr1/README.md",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6window/q4f6-code/pr1/README.md"
+        },
+        "pr1/native/csrc/admission_score.hpp": {
+          "sha256": "5f5545e2f96cd62d8621870354f66f49a2c41a38eda35ffe0dd3485b6602ebe2",
+          "bytes": 9870,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/native/csrc/admission_score.hpp",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/window/q4f6-code/pr1/native/csrc/admission_score.hpp",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6window/q4f6-code/pr1/native/csrc/admission_score.hpp"
+        },
+        "pr1/native/csrc/admission_score_bindings.hpp": {
+          "sha256": "c65545f679cb44d0351b50f30d9658d3e5abf86e9db49df724f8480571254386",
+          "bytes": 2886,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/native/csrc/admission_score_bindings.hpp",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/window/q4f6-code/pr1/native/csrc/admission_score_bindings.hpp",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6window/q4f6-code/pr1/native/csrc/admission_score_bindings.hpp"
+        },
+        "pr1/native/csrc/admission_search.hpp": {
+          "sha256": "b3c1f0229dcb6bdbca4138bb0d3a5d7ebd6f060a2f54a0dec8185d2ba8e18df7",
+          "bytes": 18958,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/native/csrc/admission_search.hpp",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/window/q4f6-code/pr1/native/csrc/admission_search.hpp",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6window/q4f6-code/pr1/native/csrc/admission_search.hpp"
+        },
+        "pr1/native/csrc/admission_search_bindings.hpp": {
+          "sha256": "c23d1846a9b53ce7f71367d80616d99777d145523692ddd28402b5b4e2169c4a",
+          "bytes": 10951,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/native/csrc/admission_search_bindings.hpp",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/window/q4f6-code/pr1/native/csrc/admission_search_bindings.hpp",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6window/q4f6-code/pr1/native/csrc/admission_search_bindings.hpp"
+        },
+        "pr1/probeep_runtime/__init__.py": {
+          "sha256": "aa55134440fff1da2823508e2ede238eb24c044617290de08980ecf0075e92e1",
+          "bytes": 1791,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/probeep_runtime/__init__.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/window/q4f6-code/pr1/probeep_runtime/__init__.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6window/q4f6-code/pr1/probeep_runtime/__init__.py"
+        },
+        "pr1/probeep_runtime/expert_migration.py": {
+          "sha256": "698613d114bcebee5271320c97e50caf8000d266d8de0ebdd595cd544818dfca",
+          "bytes": 99652,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/probeep_runtime/expert_migration.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/window/q4f6-code/pr1/probeep_runtime/expert_migration.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6window/q4f6-code/pr1/probeep_runtime/expert_migration.py"
+        },
+        "pr1/probeep_runtime/group_placement.py": {
+          "sha256": "37f5d702d39601957514d7473774cec9760ddcde478c252b28a95b7894f86629",
+          "bytes": 9949,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/probeep_runtime/group_placement.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/window/q4f6-code/pr1/probeep_runtime/group_placement.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6window/q4f6-code/pr1/probeep_runtime/group_placement.py"
+        },
+        "pr1/probeep_runtime/hot_gate_endogenous.py": {
+          "sha256": "4832a4414906b53de08425c68c8c80392705a4a79875edccd6a29db58a18a54a",
+          "bytes": 10307,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/probeep_runtime/hot_gate_endogenous.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/window/q4f6-code/pr1/probeep_runtime/hot_gate_endogenous.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6window/q4f6-code/pr1/probeep_runtime/hot_gate_endogenous.py"
+        },
+        "pr1/probeep_runtime/native_admission.py": {
+          "sha256": "37202400702a5da04f5dfca9ea60a3fa2af7fad7362728ac8146631c72258663",
+          "bytes": 7243,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/probeep_runtime/native_admission.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/window/q4f6-code/pr1/probeep_runtime/native_admission.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6window/q4f6-code/pr1/probeep_runtime/native_admission.py"
+        },
+        "pr1/probeep_runtime/replica_cache.py": {
+          "sha256": "61c73bf64d61bd463ff9698d9ad79defa0beebe818f69668d2df802548bf52f5",
+          "bytes": 11489,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/pr1/probeep_runtime/replica_cache.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/window/q4f6-code/pr1/probeep_runtime/replica_cache.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6window/q4f6-code/pr1/probeep_runtime/replica_cache.py"
+        },
+        "preflight_f6.py": {
+          "sha256": "05892d0dbb5840548e5dd96105fdf989e2c980af5546331b5568afa46adbd2d8",
+          "bytes": 5342,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/dual/p-overrides.tar!preflight_f6.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/window/q4f6-code/preflight_f6.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6window/q4f6-code/preflight_f6.py"
+        },
+        "q4_pr1_cpu.cpython-310-x86_64-linux-gnu.so": {
+          "sha256": "b0e519f6890152fc6ba82794484174a5772ccb320eefe9c29209e529c8fc796d",
+          "bytes": 361520,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/run/q4_pr1_cpu.cpython-310-x86_64-linux-gnu.so",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/window/q4f6-code/q4_pr1_cpu.cpython-310-x86_64-linux-gnu.so",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6window/q4f6-code/q4_pr1_cpu.cpython-310-x86_64-linux-gnu.so"
+        },
+        "q4calibrate.py": {
+          "sha256": "1c39e3676f56ac81b81d3c658c26202846fdc4ab08fb729c6131517e47626eb2",
+          "bytes": 5644,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/q4calibrate.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/window/q4f6-code/q4calibrate.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6window/q4f6-code/q4calibrate.py"
+        },
+        "q4clock.py": {
+          "sha256": "9c2be449f1255b4f344f55e52d50a81ca9701a7c3d6d251825589526c8713e95",
+          "bytes": 9056,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/q4clock.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/window/q4f6-code/q4clock.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6window/q4f6-code/q4clock.py"
+        },
+        "q4ffn.py": {
+          "sha256": "81c1cb8dde6c236c6962eb18c2b9b61fe36e3418fa688d28a4d8d4e369d5beab",
+          "bytes": 9201,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/q4ffn.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/window/q4f6-code/q4ffn.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6window/q4f6-code/q4ffn.py"
+        },
+        "q4ipc.py": {
+          "sha256": "bc04209e95c4040bf29f2937f01b0d6fcc1978802075a918610d9659654310ea",
+          "bytes": 5534,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/q4ipc.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/window/q4f6-code/q4ipc.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6window/q4f6-code/q4ipc.py"
+        },
+        "q4layout.py": {
+          "sha256": "c25fb227e732a1e7187e51d9d26a391cbc66f2df379d43ad4e557fb5555906cc",
+          "bytes": 9125,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/q4layout.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/window/q4f6-code/q4layout.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6window/q4f6-code/q4layout.py"
+        },
+        "q4plan.py": {
+          "sha256": "1bbd28f923695834bafa9ec7205bbb5117b410dc13b205648e34b296d03ae527",
+          "bytes": 7076,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/window/deploy-sources/upload-*.py!q4plan.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/window/q4f6-code/q4plan.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6window/q4f6-code/q4plan.py"
+        },
+        "q4probe.py": {
+          "sha256": "d615c7a8862812b84f0c8d7425a1c41a9244f9fcca310d93dee132f9979a6e58",
+          "bytes": 14080,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/q4probe.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/window/q4f6-code/q4probe.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6window/q4f6-code/q4probe.py"
+        },
+        "serve.sh": {
+          "sha256": "cb0fed20c446b0bd455a2a65c3940de4cc8d7bd3706ced2e46592332a7346ae8",
+          "bytes": 5184,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/window/deploy-sources/upload-*.py!serve.sh",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/window/q4f6-code/serve.sh",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6window/q4f6-code/serve.sh"
+        },
+        "sitecustomize.py": {
+          "sha256": "aac0a79c6ccb8fb169cac4d0c8b0401db3faa3b885a43bbf35b962164cfc4ae3",
+          "bytes": 282,
+          "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/q4f6-code.tar.gz!q4f6-code/sitecustomize.py",
+          "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/window/q4f6-code/sitecustomize.py",
+          "remote": "/data/zhouyu/yf-moe/lab/qwen4-replay-20261218/f6window/q4f6-code/sitecustomize.py"
+        }
+      }
+    }
+  },
+  "host83": {
+    "remote": "/home/mccuseradmin/probeep-dsf-100082-2-lzyzl-2/residual-d.log",
+    "archive": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/83/raw/residual-d.log",
+    "historical_hash": "4139c3b5f052a26f5b4ccc47327e2ad0a759087d861afd5bb24a003aa95b7487",
+    "historical_bytes": 808563,
+    "appended": 6172,
+    "local": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/83/residual-d.log",
+    "current_hash": "376fed6b5e15ae020c96304f0ec765b425edd50a67f0bf97f7c96c15f93a14bc",
+    "current_bytes": 814735,
+    "events": {
+      "7691": "[2026-12-18 11:16:38] SIGTERM received. signum=None frame=None. Draining requests and shutting down...",
+      "7694": "[2026-12-18 11:16:42] Gracefully exiting... Remaining number of requests 0. Remaining requests remaining_rids=[].",
+      "7742": "[2026-12-18 11:16:46] kill_process_tree called: parent_pid=832262, include_parent=False, pid=832262"
+    },
+    "receipt": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/live-20261229/83-residual-tail.json"
+  }
+}

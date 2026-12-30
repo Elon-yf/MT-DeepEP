@@ -16,16 +16,16 @@
 
 ## 来源与范围
 
-- ProbeEP 本地物理镜像：`/home/elongao/Paper/big/reproduction-worktrees/probeep-r277ab-qwen-20261204`。
-- 79/83 的四季青源目录已盘点，历史源路径分别为 `/home/mccuseradmin/yf-probeep-qwen79-20261127` 与 `/home/mccuseradmin/yf-probeep-qwen83-20261201/source`。本快照只收纳已经同步到本机并可审阅的源码副本；远端运行输出仍保留在远端和本地实验证据目录，不复制进仓库。22镜像本轮仅做只读实时核验，未停止或重启任何容器。
-- 本快照排除了 `__pycache__`、`.pytest_cache`、`.git`、运行日志、请求/响应数据、模型文件、容器层和 `probeep_runtime/learned-checkpoints.json`（其中含预测器权重哈希清单）。
+- 本分支内可读的 ProbeEP 源码入口是 `sources/probeep-r277ab-qwen-20261204/`；上游基线入口是 `sources/MT-DeepEP-upstream/`。
+- 历史四季青运行输出和原始回放不随源码快照进入 Git；现在可审阅的 DIY 离线分析已经放在 `goal-inheritance/`，完整相对路径见 [`PORTABLE_DATA_INDEX.md`](PORTABLE_DATA_INDEX.md)。
+- 本快照排除了 `__pycache__`、`.pytest_cache`、`.git`、模型文件、容器层、凭据和预测器权重；约2.2GB原始回放仍在外部数据迁移流程中。
 
 ## 如何阅读
 
-1. 先读本文件和 `sources/probeep-r277ab-qwen-20261204/README.md`，了解实验入口和证据边界。
-2. 再从 `adapter/serve_bf16.py`、`adapter/predicted_batch.py`、`probeep_runtime/sglang_prefill.py`、`probeep_runtime/qwen_learned_bridge.py` 阅读服务到预测器的调用链。
-3. 对照 `scripts/audit_qwen_run.py`、`scripts/audit_qwen_layers.py` 和 `scripts/compare_qwen_c32.py` 查看审计口径。
-4. 用 `sources/MT-DeepEP-upstream/` 对照上游 DeepEP 的 dispatch/combine 与编译配置；它不是 ProbeEP 改动的替代品。
+1. 先读本文件、[`PORTABLE_DATA_INDEX.md`](PORTABLE_DATA_INDEX.md) 和 [`GOAL_INHERITANCE_README.md`](GOAL_INHERITANCE_README.md)。
+2. 再读 `goal-inheritance/MUSA-90035/verified-20261230/README.md`、`核心表.md`、`推导.md`，恢复 Goal 结论和证据边界。
+3. 需要看实现时，进入 `sources/probeep-r277ab-qwen-20261204/`，再从 `adapter/serve_bf16.py`、`adapter/predicted_batch.py`、`probeep_runtime/sglang_prefill.py`、`probeep_runtime/qwen_learned_bridge.py` 阅读调用链。
+4. 对照 `sources/MT-DeepEP-upstream/` 查看上游 DeepEP 的 dispatch/combine 与编译配置；它不是 ProbeEP 改动的替代品。
 
 ## 验证状态
 
@@ -35,9 +35,11 @@
 
 ## Goal 继承入口（2026-12-30）
 
-这次分支更新只增加 Goal 交接文档，不覆盖本目录已有的源码、镜像证据和历史清单：
+这次分支更新新增了可从 clone 根目录直接读取的 Goal 数据和交接文档：
 
-- [`GOAL_INHERITANCE_README.md`](GOAL_INHERITANCE_README.md)：`MUSA-90035 / ProbeEP Goal` 的当前结论、数据位置、迁移状态、阅读顺序和验收边界。
-- [`GOAL_HANDOFF_PROMPT.md`](GOAL_HANDOFF_PROMPT.md)：可直接复制给下一位 Agent 的接手提示词，要求先读证据、区分已确认与待核验内容，再继续工作。
+- [`GOAL_INHERITANCE_README.md`](GOAL_INHERITANCE_README.md)：当前结论、数据上传状态和迁移边界。
+- [`PORTABLE_DATA_INDEX.md`](PORTABLE_DATA_INDEX.md)：所有已上传 DIY 数据的 clone 相对路径。
+- [`GOAL_HANDOFF_PROMPT.md`](GOAL_HANDOFF_PROMPT.md)：可直接复制给下一位 Agent 的接手提示词。
+- `goal-inheritance/`：已上传的约71MiB（74.7MB）Goal、verified、assessment、full-audit和设计材料。
 
-GitHub 分支只保存源码、脚本、文档和轻量证据索引；完整 Qwen4 回放、日志、模型层和容器层不放入普通 Git 分支。它们的本地权威位置、归档校验值和四季青22目标目录均以 `GOAL_INHERITANCE_README.md` 为准。
+GitHub 分支没有包含约2.2GB Qwen4原始回放、模型层、容器层、凭据或预测器权重；这些内容不能从 clone 内路径读取，四季青22迁移也尚未完成验收。

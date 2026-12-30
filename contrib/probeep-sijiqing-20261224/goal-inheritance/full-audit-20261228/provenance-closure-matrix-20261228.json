@@ -1,0 +1,427 @@
+{
+  "schema": "probeep-provenance-closure-matrix/v1",
+  "created_at": "2026-12-28T17:10:13.058456+08:00",
+  "method": "manual evidence classification from evidence-index v2 and synchronized originals; no remote mutation, no experiment rerun",
+  "status_legend": {
+    "closed": "字段由原始/本地证据直接支持",
+    "partial": "有部分证据但关键闭合条件缺失",
+    "missing": "该字段未被引用原件证明",
+    "not_applicable": "该对象不是服务运行记录或该字段不适用"
+  },
+  "rows": [
+    {
+      "label": "qwen3_results",
+      "absolute_path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/validated-results-20261209/results.json",
+      "path_exists": true,
+      "host": "83 historical campaign",
+      "container_or_image": "not recorded",
+      "code_version": "historical SGLang runtime not embedded in results JSON; see launch/info",
+      "authenticity": "local JSON + evidence manifest/hash; historical identity linked",
+      "directly_usable_for": "Qwen3 OFF/ON historical metrics and equality gate",
+      "not_sufficient_for": "current Qwen4/ProbeEP gain or image/code closure",
+      "field_status": {
+        "host": "closed",
+        "container_or_image": "missing",
+        "code_version": "partial",
+        "authenticity": "closed"
+      },
+      "closure_note": "Field status is evidence closure only; it does not assert performance validity."
+    },
+    {
+      "label": "qwen3_index",
+      "absolute_path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/validated-results-20261209/experiment-index.csv",
+      "path_exists": true,
+      "host": "83 historical campaign",
+      "container_or_image": "not recorded",
+      "code_version": "historical campaign classification only",
+      "authenticity": "local CSV in validated results set",
+      "directly_usable_for": "sample/contract classification",
+      "not_sufficient_for": "runtime event or performance proof by itself",
+      "field_status": {
+        "host": "closed",
+        "container_or_image": "missing",
+        "code_version": "partial",
+        "authenticity": "closed"
+      },
+      "closure_note": "Field status is evidence closure only; it does not assert performance validity."
+    },
+    {
+      "label": "qwen3_service",
+      "absolute_path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/attempt-16/qwen-live29-83-predicted-competition-16/service-result.json",
+      "path_exists": true,
+      "host": "83 / worker35083",
+      "container_or_image": "not recorded",
+      "code_version": "runtime 0.0.0.dev12902+ge24de6d29.d20260717; Python path recorded",
+      "authenticity": "service-result JSON success=true; local hash",
+      "directly_usable_for": "historical service TTFT/TPOT/E2E and completion count",
+      "not_sufficient_for": "output-equivalent formal gain; current Qwen4",
+      "field_status": {
+        "host": "closed",
+        "container_or_image": "missing",
+        "code_version": "partial",
+        "authenticity": "closed"
+      },
+      "closure_note": "Field status is evidence closure only; it does not assert performance validity."
+    },
+    {
+      "label": "qwen3_launch",
+      "absolute_path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/attempt-16/qwen-live29-83-predicted-competition-16/server-launch.json",
+      "path_exists": true,
+      "host": "83 / worker35083",
+      "container_or_image": "not recorded",
+      "code_version": "runtime and argv/env recorded in launch/info",
+      "authenticity": "launch contract local hash",
+      "directly_usable_for": "historical model/parallel/backend/arm contract",
+      "not_sufficient_for": "container digest or all ProbeEP subfeature ACKs",
+      "field_status": {
+        "host": "closed",
+        "container_or_image": "missing",
+        "code_version": "partial",
+        "authenticity": "closed"
+      },
+      "closure_note": "Field status is evidence closure only; it does not assert performance validity."
+    },
+    {
+      "label": "qwen3_info",
+      "absolute_path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/attempt-16/qwen-live29-83-predicted-competition-16/server-info.json",
+      "path_exists": true,
+      "host": "83 / worker35083",
+      "container_or_image": "not recorded",
+      "code_version": "Qwen3MoeForCausalLM; runtime recorded",
+      "authenticity": "server/model info local hash",
+      "directly_usable_for": "historical server/model state",
+      "not_sufficient_for": "current serving identity or gain",
+      "field_status": {
+        "host": "closed",
+        "container_or_image": "missing",
+        "code_version": "partial",
+        "authenticity": "closed"
+      },
+      "closure_note": "Field status is evidence closure only; it does not assert performance validity."
+    },
+    {
+      "label": "qwen3_runtime",
+      "absolute_path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/attempt-16/bench-status-deb1e43e8220bf23.json",
+      "path_exists": true,
+      "host": "83 / worker35083",
+      "container_or_image": "not recorded",
+      "code_version": "command_sha and runtime event payload",
+      "authenticity": "bench-status local hash; host/target linkage",
+      "directly_usable_for": "partial ticket/decision/FFN-row event evidence",
+      "not_sufficient_for": "full all-layer cross-rank closure or gain",
+      "field_status": {
+        "host": "closed",
+        "container_or_image": "missing",
+        "code_version": "partial",
+        "authenticity": "closed"
+      },
+      "closure_note": "Field status is evidence closure only; it does not assert performance validity."
+    },
+    {
+      "label": "qwen4_summary",
+      "absolute_path": "/home/elongao/.codex/reviews/mt-deepep-sijiqing-sync-20261224/replay-local/q4-summary.json",
+      "path_exists": true,
+      "host": "read-only NFS mirror from worker35079",
+      "container_or_image": "not recorded",
+      "code_version": "commit/container/digest missing",
+      "authenticity": "local summary plus source archives/hash",
+      "directly_usable_for": "Qwen4 historical field distributions and replay counts",
+      "not_sufficient_for": "same-contract A/B or current ProbeEP enablement",
+      "field_status": {
+        "host": "partial",
+        "container_or_image": "missing",
+        "code_version": "missing",
+        "authenticity": "closed"
+      },
+      "closure_note": "Field status is evidence closure only; it does not assert performance validity."
+    },
+    {
+      "label": "qwen4_archive_s21",
+      "absolute_path": "/home/elongao/.codex/reviews/mt-deepep-sijiqing-sync-20261224/replay-local/s21n0v2-q4f6n-data.tar.gz",
+      "path_exists": true,
+      "host": "worker35079 via read-only NFS",
+      "container_or_image": "not recorded",
+      "code_version": "not recorded",
+      "authenticity": "raw tar.gz with SHA256 verified",
+      "directly_usable_for": "replayable raw Qwen4 archive",
+      "not_sufficient_for": "formal serving contract or gain",
+      "field_status": {
+        "host": "partial",
+        "container_or_image": "missing",
+        "code_version": "missing",
+        "authenticity": "closed"
+      },
+      "closure_note": "Field status is evidence closure only; it does not assert performance validity."
+    },
+    {
+      "label": "qwen4_archive_s22",
+      "absolute_path": "/home/elongao/.codex/reviews/mt-deepep-sijiqing-sync-20261224/replay-local/s22rnv16-q4f6r-data.tar.gz",
+      "path_exists": true,
+      "host": "worker35079 via read-only NFS",
+      "container_or_image": "not recorded",
+      "code_version": "not recorded",
+      "authenticity": "raw tar.gz with SHA256 verified",
+      "directly_usable_for": "replayable raw Qwen4 archive",
+      "not_sufficient_for": "formal serving contract or gain",
+      "field_status": {
+        "host": "partial",
+        "container_or_image": "missing",
+        "code_version": "missing",
+        "authenticity": "closed"
+      },
+      "closure_note": "Field status is evidence closure only; it does not assert performance validity."
+    },
+    {
+      "label": "qwen4_evidence_report",
+      "absolute_path": "/home/elongao/.codex/reviews/mt-deepep-sijiqing-sync-20261224/qwen4-replay-evidence-20261224.md",
+      "path_exists": true,
+      "host": "local synchronized copy; source worker not a serving identity",
+      "container_or_image": "not recorded",
+      "code_version": "not recorded",
+      "authenticity": "local report and archive references",
+      "directly_usable_for": "provenance limitations and replay summary",
+      "not_sufficient_for": "current service identity or gain",
+      "field_status": {
+        "host": "partial",
+        "container_or_image": "missing",
+        "code_version": "missing",
+        "authenticity": "closed"
+      },
+      "closure_note": "Field status is evidence closure only; it does not assert performance validity."
+    },
+    {
+      "label": "qwen4_log_audit",
+      "absolute_path": "/home/elongao/.codex/reviews/mt-deepep-sijiqing-sync-20261224/qwen4-replay-log-audit-20261224.md",
+      "path_exists": true,
+      "host": "local synchronized copy; logs reference 79/83 historical runs",
+      "container_or_image": "not recorded",
+      "code_version": "not recorded",
+      "authenticity": "local log-audit report",
+      "directly_usable_for": "startup failure/configuration diagnosis",
+      "not_sufficient_for": "ProbeEP performance or closed runtime contract",
+      "field_status": {
+        "host": "partial",
+        "container_or_image": "missing",
+        "code_version": "missing",
+        "authenticity": "closed"
+      },
+      "closure_note": "Field status is evidence closure only; it does not assert performance validity."
+    },
+    {
+      "label": "deepseek_results",
+      "absolute_path": "/home/elongao/Paper/big/reproduction-worktrees/promoe/reproduction/evidence/promoe-predictor-learned-online01-deepseek-full-20261123/unpacked/promoe-predictor-learned-online01-deepseek/output/results",
+      "path_exists": true,
+      "host": "host not closed by this JSON set",
+      "container_or_image": "container not closed",
+      "code_version": "source_api_commit/model_revision are metadata, not serving code identity",
+      "authenticity": "local directory; file inventory and metrics readable",
+      "directly_usable_for": "per-layer prediction hit/accuracy diagnostics",
+      "not_sufficient_for": "formal same-load performance comparison or current ProbeEP implementation",
+      "field_status": {
+        "host": "missing",
+        "container_or_image": "missing",
+        "code_version": "missing",
+        "authenticity": "partial"
+      },
+      "closure_note": "Field status is evidence closure only; it does not assert performance validity."
+    },
+    {
+      "label": "source_probeep",
+      "absolute_path": "/home/elongao/param_test/MT-DeepEP-fork-sync-20261224-a/contrib/probeep-sijiqing-20261224/sources/probeep-r277ab-qwen-20261204",
+      "path_exists": true,
+      "host": "local workspace snapshot",
+      "container_or_image": "not applicable",
+      "code_version": "locked snapshot r277ab-qwen-20261204; fork commit 8e5df58a...; upstream ca030a...",
+      "authenticity": "local source tree; indexed anchors and file inventory",
+      "directly_usable_for": "source function/configuration claims",
+      "not_sufficient_for": "proof a historical service loaded this exact commit",
+      "field_status": {
+        "host": "not_applicable",
+        "container_or_image": "not_applicable",
+        "code_version": "closed",
+        "authenticity": "closed"
+      },
+      "closure_note": "Field status is evidence closure only; it does not assert performance validity."
+    },
+    {
+      "label": "image_transfer",
+      "absolute_path": "/home/elongao/param_test/MT-DeepEP-fork-sync-20261224-a/contrib/probeep-sijiqing-20261224/evidence/image-transfer-live-20261224.md",
+      "path_exists": true,
+      "host": "22 / worker31022 historical read-only check",
+      "container_or_image": "Docker image exists",
+      "code_version": "image identity only; no source commit relation established",
+      "authenticity": "local handoff evidence + terminal receipt",
+      "directly_usable_for": "image identity at that historical check",
+      "not_sufficient_for": "current running container or ProbeEP/Qwen4 closure",
+      "field_status": {
+        "host": "closed",
+        "container_or_image": "partial",
+        "code_version": "missing",
+        "authenticity": "closed"
+      },
+      "closure_note": "Field status is evidence closure only; it does not assert performance validity."
+    },
+    {
+      "label": "current_session",
+      "absolute_path": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/current-session-readonly-status-20261228.json",
+      "path_exists": true,
+      "host": "local control session",
+      "container_or_image": "not applicable",
+      "code_version": "not applicable",
+      "authenticity": "fresh read-only status capture at 17:03:54",
+      "directly_usable_for": "current control-session boundary",
+      "not_sufficient_for": "remote service/image/process proof",
+      "field_status": {
+        "host": "partial",
+        "container_or_image": "not_applicable",
+        "code_version": "not_applicable",
+        "authenticity": "closed"
+      },
+      "closure_note": "Field status is evidence closure only; it does not assert performance validity."
+    },
+    {
+      "label": "probeep_skill",
+      "absolute_path": "/home/elongao/.codex/skills/probeep-qwen-ep2/SKILL.md",
+      "path_exists": true,
+      "host": "local Codex skill",
+      "container_or_image": "not applicable",
+      "code_version": "skill document version not runtime code",
+      "authenticity": "local normative document",
+      "directly_usable_for": "audit/experiment protocol context",
+      "not_sufficient_for": "runtime proof",
+      "field_status": {
+        "host": "not_applicable",
+        "container_or_image": "not_applicable",
+        "code_version": "partial",
+        "authenticity": "closed"
+      },
+      "closure_note": "Field status is evidence closure only; it does not assert performance validity."
+    },
+    {
+      "label": "ep2_readme",
+      "absolute_path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/README.md",
+      "path_exists": true,
+      "host": "local synchronized 22 EP2 campaign index",
+      "container_or_image": "not applicable",
+      "code_version": "historical campaign documentation",
+      "authenticity": "local full README + indexed path",
+      "directly_usable_for": "artifact navigation and historical context",
+      "not_sufficient_for": "single-contract performance conclusion",
+      "field_status": {
+        "host": "not_applicable",
+        "container_or_image": "not_applicable",
+        "code_version": "partial",
+        "authenticity": "closed"
+      },
+      "closure_note": "Field status is evidence closure only; it does not assert performance validity."
+    },
+    {
+      "label": "sync_task_state",
+      "absolute_path": "/home/elongao/.codex/task-state/mt-deepep-sijiqing-sync-20261224.json",
+      "path_exists": true,
+      "host": "local task state",
+      "container_or_image": "not applicable",
+      "code_version": "fork branch/commit recorded",
+      "authenticity": "local JSON state",
+      "directly_usable_for": "source/image handoff identity",
+      "not_sufficient_for": "current runtime state",
+      "field_status": {
+        "host": "not_applicable",
+        "container_or_image": "not_applicable",
+        "code_version": "partial",
+        "authenticity": "closed"
+      },
+      "closure_note": "Field status is evidence closure only; it does not assert performance validity."
+    },
+    {
+      "label": "qwen4_readonly_task_state",
+      "absolute_path": "/home/elongao/.codex/task-state/sijiqing-qwen4-ds-readonly-20261224.txt",
+      "path_exists": true,
+      "host": "local capture of historical 79/83/22 sessions",
+      "container_or_image": "historical identities only",
+      "code_version": "script candidates and captured source state",
+      "authenticity": "local task-state text",
+      "directly_usable_for": "historical host/image/script inventory",
+      "not_sufficient_for": "fresh runtime proof",
+      "field_status": {
+        "host": "not_applicable",
+        "container_or_image": "not_applicable",
+        "code_version": "partial",
+        "authenticity": "closed"
+      },
+      "closure_note": "Field status is evidence closure only; it does not assert performance validity."
+    },
+    {
+      "label": "qwen4_experiment_root",
+      "absolute_path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214",
+      "path_exists": true,
+      "host": "local 22 EP2 campaign directory",
+      "container_or_image": "historical 22 campaign root",
+      "code_version": "varies by artifact; campaign record only",
+      "authenticity": "large local artifact inventory with command/rc/log files",
+      "directly_usable_for": "artifact lookup and raw campaign evidence",
+      "not_sufficient_for": "one homogeneous formal A/B result",
+      "field_status": {
+        "host": "partial",
+        "container_or_image": "missing",
+        "code_version": "partial",
+        "authenticity": "closed"
+      },
+      "closure_note": "Field status is evidence closure only; it does not assert performance validity."
+    },
+    {
+      "label": "qwen4_replay_root",
+      "absolute_path": "/home/elongao/.codex/reviews/mt-deepep-sijiqing-sync-20261224/replay-local",
+      "path_exists": true,
+      "host": "local mirror from worker35079/NFS",
+      "container_or_image": "worker35079 source mirror",
+      "code_version": "not recorded",
+      "authenticity": "archive hashes and extracted rank files",
+      "directly_usable_for": "Qwen4 replay analysis",
+      "not_sufficient_for": "formal live serving contract",
+      "field_status": {
+        "host": "partial",
+        "container_or_image": "missing",
+        "code_version": "missing",
+        "authenticity": "closed"
+      },
+      "closure_note": "Field status is evidence closure only; it does not assert performance validity."
+    },
+    {
+      "label": "root_catalog",
+      "absolute_path": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/root-catalog-20261228.json",
+      "path_exists": true,
+      "host": "local read-only inventory",
+      "container_or_image": "inherits listed roots",
+      "code_version": "inherits listed roots",
+      "authenticity": "generated inventory; counts/types",
+      "directly_usable_for": "scope/scale of local evidence",
+      "not_sufficient_for": "content or performance proof",
+      "field_status": {
+        "host": "not_applicable",
+        "container_or_image": "not_applicable",
+        "code_version": "partial",
+        "authenticity": "closed"
+      },
+      "closure_note": "Field status is evidence closure only; it does not assert performance validity."
+    },
+    {
+      "label": "provenance_scan",
+      "absolute_path": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/provenance-scan-20261228.json",
+      "path_exists": true,
+      "host": "local read-only scan of synchronized originals",
+      "container_or_image": "inherits each item; no remote access",
+      "code_version": "field presence scan only",
+      "authenticity": "generated scan with explicit non-proof policy",
+      "directly_usable_for": "shows where identity fields exist/missing",
+      "not_sufficient_for": "identity closure or performance proof",
+      "field_status": {
+        "host": "not_applicable",
+        "container_or_image": "not_applicable",
+        "code_version": "partial",
+        "authenticity": "closed"
+      },
+      "closure_note": "Field status is evidence closure only; it does not assert performance validity."
+    }
+  ]
+}

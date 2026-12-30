@@ -1,0 +1,2049 @@
+{
+ "receipts": [
+  {
+   "group": "79/study-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rvmt5h.log",
+   "sha256": "ff8a970aa15b15d04124b1f7ca776f1e574199403515802e0b87e77964663fd2"
+  },
+  {
+   "group": "79/study-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rvmt5a.log",
+   "sha256": "56d01687ab37700746208c177d7b58bbe8f613e56ee418c723e906f4e9aa5f43"
+  },
+  {
+   "group": "79/study-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rvmt4j.log",
+   "sha256": "c1fe88a89797a8e275d405b310ba2375dac031a907467cd78f2902d4a9e04125"
+  },
+  {
+   "group": "79/study-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rvmt4k.log",
+   "sha256": "146ebdbb5dcb4b37b052fdf0b5f6da83df5fd3657b164b15f1c696bb4a80bf62"
+  },
+  {
+   "group": "79/mechanism-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rv-2de4f2259049d3d0.py",
+   "sha256": "2de4f2259049d3d04e25e3e9d6d620bf0fb8c77ee1e034acdfcebcdeb578ef0b"
+  },
+  {
+   "group": "79/mechanism-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rv-1a37a02b96f7bfae.py",
+   "sha256": "1a37a02b96f7bfaeedf4ac1e17bc63769863e769d72788a8980e697af08019c3"
+  },
+  {
+   "group": "79/mechanism-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rv-4b3a8007df527ccb.py",
+   "sha256": "4b3a8007df527ccbea74c04a8986df0d1dfcf3c5fea23b16fc2c7b226b1858ab"
+  },
+  {
+   "group": "79/mechanism-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rv-c02a99712450bad3.py",
+   "sha256": "c02a99712450bad332959e71172e03db400c83e0c04e533cb9ae18a3ce14b8e9"
+  },
+  {
+   "group": "79/mechanism-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rv-8f8ce3be136de43b.py",
+   "sha256": "8f8ce3be136de43b967e6367dcaaa1dda9ae3e542456ebd389d56fc33dccc28b"
+  },
+  {
+   "group": "79/mechanism-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rv-cpu-863cad642f1b6eaf.py",
+   "sha256": "863cad642f1b6eafb66853e3980aa81c5e3479f192a56c46ebce59b90c686664"
+  },
+  {
+   "group": "79/mechanism-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rv-rows-7a51952f86e99527.py",
+   "sha256": "7a51952f86e99527724bae296199ab201f00c801b5d538f0278138bc15ed8621"
+  },
+  {
+   "group": "79/mechanism-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/middleware.rs",
+   "sha256": "6fdfc5466b4079930dbafa2e83464803f82844a864fd40b3656958d6719d624c"
+  },
+  {
+   "group": "79/mimo2-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/earlysteadycapdrift6.log",
+   "sha256": "d285c8a3a7a8b6cb328af752e39ce3c9044b6c573f993e54b30e78f20d0c0bb6"
+  },
+  {
+   "group": "79/mimo3-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/earlysteadycapdriftbase.log",
+   "sha256": "922eaf4ec197bb27cdd5380f26c5dfec552ca88d37c092a2940b8924a3b49505"
+  },
+  {
+   "group": "79/mimo1-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/earlysteadycapcompetition6.log",
+   "sha256": "89286b43ce4e0f07d1e29cdc67c83a87c916fee11a8ccd9b70cfdac322bc51e1"
+  },
+  {
+   "group": "79/events-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rv-cbf0c2583a69927e.py",
+   "sha256": "cbf0c2583a69927e2a772bf1bb9562bbc2accb1ef9292da19e6074f3f7fceaeb"
+  },
+  {
+   "group": "79/events-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rv-378223cb1ff1d348.py",
+   "sha256": "378223cb1ff1d348f923dc12de820cb97eb5ce841789120fa7f13a55ef0a453a"
+  },
+  {
+   "group": "79/events-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rv-366860911c72ec72.py",
+   "sha256": "366860911c72ec725f850579ee681d4721ea85bb6f3af79385a64c14e7738b75"
+  },
+  {
+   "group": "79/events-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rv-256a6d4a091c5452.py",
+   "sha256": "256a6d4a091c545239c07ea23f9cce47379bafab49c47044241975e9a5ff7ba0"
+  },
+  {
+   "group": "79/last-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rvra17.log",
+   "sha256": "7cf449a5ffe7ad8791848a640dee4e724f67fd49c1cdcfcdd9bfaa705c287fe5"
+  },
+  {
+   "group": "79/last-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rvrd17.log",
+   "sha256": "3178d6b6554a9ec90bd8a8549972a101a9675092ff49cec215a6c2bc9900e688"
+  },
+  {
+   "group": "79/last-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rvrc17.log",
+   "sha256": "671fd41fc57870fbd934ffe73771c7d830ec61bcd93670e1466e4f3a0e958b3f"
+  },
+  {
+   "group": "79/last-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rvrb17.log",
+   "sha256": "1da7599aeae3af19aac330ad906b37e85b1474247a81de8015eba1741ebd727c"
+  },
+  {
+   "group": "79/last-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/benchbase.log",
+   "sha256": "2b6b3d0554108071c79e6728874f87aa7782d75629aa1e5a60fc80746d6dd338"
+  },
+  {
+   "group": "79/last-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/benchrouter.log",
+   "sha256": "0fe6999d108cb4543dc066422429fbd28cf6aa679f54f0d2eab64c8ddfba8e9b"
+  },
+  {
+   "group": "79/last-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/router-before-rb17.log",
+   "sha256": "fd7b34a578e0ae42a58e2fe7ac78224de17e1f38a93715f100ec3f4c59bdf015"
+  },
+  {
+   "group": "79/last-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/router-before-re17.log",
+   "sha256": "44fa19a935a5b6430d609fc530e9647dd2c70b81f881112e707e4ddd2d5860ae"
+  },
+  {
+   "group": "79/clock-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/clock-1240-0.jsonl",
+   "sha256": "693d9c603892b6fd0700ed9fcc523ef860abf64eab23bb67bae02c859cef357e"
+  },
+  {
+   "group": "79/clock-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/clock-1241-1.jsonl",
+   "sha256": "d557cf5bea69fd7975b36f03521c4af9ce0ed0e7281590c7b7813853134c7e5c"
+  },
+  {
+   "group": "79/clock-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/clock-1242-2.jsonl",
+   "sha256": "569c9c0b61061df148237290e048d4da04fdf259942aafc7c821f4b1e7ca2b50"
+  },
+  {
+   "group": "79/clock-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/clock-1243-3.jsonl",
+   "sha256": "e84f92a5ce4ca0a4f8f520efa456cb5ee15987d524c7f4aacac4079712d9a2d0"
+  },
+  {
+   "group": "79/clock-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/clock-1244-4.jsonl",
+   "sha256": "76b37d17edbc1bd848b13f57097128ed836e480866fb97af8c01f89b70d41cb8"
+  },
+  {
+   "group": "79/clock-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/clock-1245-5.jsonl",
+   "sha256": "db6dc1fdb79f894ef5a179382944da1c854ee3651a13cfe7823990097d882ffd"
+  },
+  {
+   "group": "79/clock-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/clock-1246-6.jsonl",
+   "sha256": "1ff631ed5153048ae213c20ecccf7c0de56c0eab7663d056e5bc5c4d3d09603d"
+  },
+  {
+   "group": "79/clock-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/clock-1247-7.jsonl",
+   "sha256": "c76535982161a905076cd3e6d612db069941eb1f254bb9b980c7e75435f5e4d4"
+  },
+  {
+   "group": "79/clock-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/clock-1220-0.jsonl",
+   "sha256": "69b27408fd3c3afbe8a98f481d79ee0d41232dda44f8245b1b8de5683a746784"
+  },
+  {
+   "group": "79/clock-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/clock-1221-1.jsonl",
+   "sha256": "1d58a5c4b733052d5f9969491386b6a41434a78dc2798d3a784d7d5a265ec4d7"
+  },
+  {
+   "group": "79/clock-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/clock-1222-2.jsonl",
+   "sha256": "dbbdc5974d32d99b56a1c7926669e31a61bad0b509caf81b756b1d3d57f38ebc"
+  },
+  {
+   "group": "79/clock-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/clock-1223-3.jsonl",
+   "sha256": "067a1877c2ee3bd3a3ce4ac1413b3ba3643594f98e4be57a750c5cdd25c164dc"
+  },
+  {
+   "group": "79/clock-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/clock-1224-4.jsonl",
+   "sha256": "3aa8a91fcc0bf06947229d33dce0e83d5efa55785e2de514f54d8a45d87ae0ac"
+  },
+  {
+   "group": "79/clock-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/clock-1225-5.jsonl",
+   "sha256": "0ad583ec35d317d6602df36569768dff3117c0763c4d992365c08a55c1b8de33"
+  },
+  {
+   "group": "79/clock-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/clock-1226-6.jsonl",
+   "sha256": "06de5b8ced4ab7f02a90a0362813e06a7cd1cd6facdd0b0344eca254debcc4e1"
+  },
+  {
+   "group": "79/clock-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/clock-1227-7.jsonl",
+   "sha256": "657eac95818e5257144e0ca714865b1f9ceaa746d1ec90256b334bd50f09ff7d"
+  },
+  {
+   "group": "79/launch-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/prefill.sh",
+   "sha256": "8fbc7b9e9499b6043c4debad0c851932be19825ee5092931aab58e3ffbb6277b"
+  },
+  {
+   "group": "79/launch-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/router.sh",
+   "sha256": "4595ab1ae7a3fa173d2e9936dc1d9f192cf687973a419552f56152ac16ecfbcb"
+  },
+  {
+   "group": "79/launch-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/dsf_client.py",
+   "sha256": "639815e71aef976c628fe060a130727fe61865da7f9742eaf1c96be0322d1abe"
+  },
+  {
+   "group": "79/launch-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/dsf_orders.py",
+   "sha256": "2b3eace1d3d6defb528198069b66de2c8dfb780554000d1f73008e0b5d20f6a0"
+  },
+  {
+   "group": "79/launch-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/dsf_probe.py",
+   "sha256": "74930dcdec52d8e78f7eab60815f184e80ac7d4cb37602fd387fa01a88cbe397"
+  },
+  {
+   "group": "79/launch-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/code-9b79e287cf27a6c7.py",
+   "sha256": "9b79e287cf27a6c7d1a9954a5f46e90d8ab6067f68551730508d356f8e29597f"
+  },
+  {
+   "group": "79/launch-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/code-48b7f7a425ca61a3.py",
+   "sha256": "48b7f7a425ca61a38aedb504d7359361ab5c9260ac9156ed7eb038bb3b6a04df"
+  },
+  {
+   "group": "79/launch-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/dialog-9c708ff54167c6d3.py",
+   "sha256": "9c708ff54167c6d31ff670eb68c7a92004c4ce680d83e34c702431c8b4fafe0c"
+  },
+  {
+   "group": "79/launch-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/smoke-cd8d02909e00b7f8.py",
+   "sha256": "cd8d02909e00b7f82e2449e325ca8356066b07ead8c15e408af314af0434bfe4"
+  },
+  {
+   "group": "79/launch-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rv-prefill-ec8204a3037dc5b7.sh",
+   "sha256": "ec8204a3037dc5b72c6e2ee3828ca0220a5bd9a797f1028e34f10531ef1ccd70"
+  },
+  {
+   "group": "79/launch-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/rv-prefill-8ed90ab84082088d.sh",
+   "sha256": "8ed90ab84082088dbb4f31bf4da8ba36251529a7cb13eb630fa0de8ecd00a2ec"
+  },
+  {
+   "group": "79/launch-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/79/raw/README.md",
+   "sha256": "923b6cf3eabe5323ff8a71f2d3610869d9c5adeb23642b9cc708156c87067e5a"
+  },
+  {
+   "group": "83/decold-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/83/raw/decode.log",
+   "sha256": "ecb1717bed9c8ab2d634d40db195f859230b75397ac29472532873d6181517ea"
+  },
+  {
+   "group": "83/decodelogs-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/83/raw/residual-d.log",
+   "sha256": "4139c3b5f052a26f5b4ccc47327e2ad0a759087d861afd5bb24a003aa95b7487"
+  },
+  {
+   "group": "83/decodelogs-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/83/raw/benchbaset.log",
+   "sha256": "2caf9e02d0d38057d25293212969535d45852145bd35ec910fbda64ced8ac60f"
+  },
+  {
+   "group": "83/decodelogs-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/83/raw/benchbase.log",
+   "sha256": "8f3ead01cdbd49f3ca116380017381a20a40e09795d46879b5d0dbb12c5f5ece"
+  },
+  {
+   "group": "83/decodelogs-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/83/raw/benchmegat.log",
+   "sha256": "f1b6c1ac8763fadf8fba0a74444a16867a61d7d765a468d492867a4fe08230f9"
+  },
+  {
+   "group": "83/decodelogs-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/83/raw/benchmega.log",
+   "sha256": "dd6b91407da0d07732f8dfde183c356c1deed59de1d4c1b811e129a92d98356b"
+  },
+  {
+   "group": "83/decodelogs-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/83/raw/decode-cc.log",
+   "sha256": "ddb790754101a3619c1cad63b40bcb4e7d38113dd8f573fa2b9f52e54cbe24ad"
+  },
+  {
+   "group": "83/decodesh-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/83/raw/dsf100082-decode.sh",
+   "sha256": "d5a3cbdecf2a953938070a940b7050c312c78fd90d087e4a40f986706ac82203"
+  },
+  {
+   "group": "83/decodesh-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/83/raw/benchbaset.sh",
+   "sha256": "bbf7a2c8f76fcb4331ca682a8158d19dd030cb27d94cd87da43c79e37e9a6433"
+  },
+  {
+   "group": "83/decodesh-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/83/raw/benchmega.sh",
+   "sha256": "d2bc642c497d91bf45523df98d3e4116551d0799e08c556183a8561560b75e4e"
+  },
+  {
+   "group": "83/decodesh-verified.json",
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/remote-docker-search-20261218/83/raw/benchmegat.sh",
+   "sha256": "77ec2b7f2b705c6933e31ad49476857246f77e7fc180455ab68d8f2b57be94f9"
+  }
+ ],
+ "gateway": [
+  {
+   "post": 875,
+   "same_second": 874,
+   "matched_blocks": 12,
+   "gateway_ms": {
+    "1": 489.8224375,
+    "8": 3122.0082916666665,
+    "32": 9563.22003515625
+   },
+   "measured": 512,
+   "mean_ms": 6013.590931640625
+  },
+  {
+   "post": 875,
+   "same_second": 875,
+   "matched_blocks": 12,
+   "gateway_ms": {
+    "1": 489.71534375,
+    "8": 3125.086729166667,
+    "32": 9725.09676171875
+   },
+   "measured": 512,
+   "mean_ms": 6095.670322265625
+  }
+ ],
+ "rv17_script_reconstruction": {
+  "decisions": 269,
+  "fills": 94,
+  "executed": 34,
+  "resident_hit": 15,
+  "confirmed_hit": 11,
+  "pred_hit": 8,
+  "routes": 45129
+ },
+ "early_qwen": {
+  "files": {
+   "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/g17/mirror/g17a-prefill/argv.json": "d99b57fc69293064051a67e06281cda91b807c73cc48f8f48bc2b8e1f7cb66d6",
+   "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/g17/mirror/g17a-prefill/run.log": "d0d9c0a6b2aeb84886376f26980b4940db354c253290a76b9c929941c6fbb696",
+   "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/g17/mirror/g17d-prefill/argv.json": "5b64c665af390685572339cf7bfbc0b6d88907078eeb17a70238dad42fd9dbea",
+   "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/g17/mirror/g17d-prefill/run.log": "4884320c6169f1e2d7e5c2ab9464c36ca75626f94189e4b84cf5877adec272c7",
+   "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/g18/mirror/g18a-prefill/argv.json": "d541cfe3cd5b20e57def9af56d499a23316d90ca4ae4b5c542dcd7237e4a1ef8",
+   "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/g18/mirror/g18a-prefill/run.log": "06b66c5bf56245d9962fb52161f7e5a204d810a25430dda3feffc19bb9d251d2",
+   "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/g18/mirror/g18d-prefill/argv.json": "c813f9208b872f1e1c05ad79f4a28145227dab643ecc181ee98fecf96a88c056",
+   "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/g18/mirror/g18d-prefill/run.log": "b15dcb42cc8180dfb20046e13e9fa27748fc76713834eb7046ca192b1aa108d3"
+  },
+  "g17_last": {
+   "plan_us": 896277,
+   "decisions": 269,
+   "confirmed": 28,
+   "fills": 40,
+   "bytes": 251658240,
+   "ready": 40,
+   "checked": 268,
+   "pred": 12,
+   "executed": 142,
+   "pred_hit": 7,
+   "saved_tiles": 2321,
+   "routes": 805279,
+   "resident": 228,
+   "resident_hit": 123,
+   "confirmed_hit": 12,
+   "waste": 6
+  },
+  "g18_steps": 703,
+  "g18_used": {
+   "demand_prior": 1931,
+   "forecast_same": 4,
+   "forecast_prior": 218
+  },
+  "g18_origin": {
+   "demand": 118,
+   "forecast": 9
+  },
+  "resumed": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/g18/mirror/g18d-data/resumed-client.jsonl"
+ },
+ "mimo": {
+  "earlysteadycapdrift6": {
+   "reports": 23,
+   "counters": [
+    412,
+    39,
+    26
+   ],
+   "commits": 83,
+   "copies_field_sum": 816,
+   "marker": true,
+   "native_off": true
+  },
+  "earlysteadycapdriftbase": {
+   "reports": 0,
+   "counters": null,
+   "commits": 0,
+   "copies_field_sum": null,
+   "marker": false,
+   "native_off": true
+  },
+  "earlysteadycapcompetition6": {
+   "reports": 8,
+   "counters": [
+    190,
+    29,
+    0
+   ],
+   "commits": 68,
+   "copies_field_sum": 584,
+   "marker": true,
+   "native_off": true
+  }
+ },
+ "installed17": 9,
+ "archived18": 36,
+ "verified_package_entries": 1504,
+ "bindings": [
+  {
+   "job": "dual",
+   "arm": "q4f6a-data",
+   "package": "dual",
+   "client": "91ef81ebb3b90b3ae53ef19d80f3b14f3843190889d7c8887b9407bb7a93b666",
+   "samples": 0,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/dual/mirror/q4f6a-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/dual/q4f6-code",
+   "script": {
+    "gain_patch.py": "5266e9f645ff1931ebbfe83ecdda53641a8762cccb50804bf18637c70e8d7055",
+    "q4plan.py": "e650bfbdf9802c3428c3973da10fa0b6b1bf28e564d9c6b0b59c3be436714e8e",
+    "q4probe.py": "d615c7a8862812b84f0c8d7425a1c41a9244f9fcca310d93dee132f9979a6e58",
+    "serve.sh": "a6919377eeadabf42d03f131e5a178fc5d820fa1a827eda0740d849bf6cdb37e"
+   },
+   "switch": "0",
+   "policy": null
+  },
+  {
+   "job": "marginal",
+   "arm": "q4f6m-data",
+   "package": "marginal",
+   "client": "7f383f4d7e50e359ba6f437cb5b3c75a00fab8a0050a5be54bbfc7b83f3c6590",
+   "samples": 112,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/marginal/mirror/q4f6m-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/marginal/package",
+   "script": {
+    "gain_patch.py": "7b46a04636960b9406116c6bea7839f31434d451f78af70a87562418263b67c2",
+    "q4probe.py": "ea45af2c302b8f9f94fcdf7e781eca8351fa0486fe3fcd9cc774631c6a15c69f",
+    "serve.sh": "d94cdfdeb3bd5aa50b1a2b7fa6d4e99226335e11255ea82f0cefced43e2dea15"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 9,
+    "issued_origins": {
+     "confirmed": 5,
+     "pred": 4
+    },
+    "consumed": 50,
+    "consumed_origins": {
+     "confirmed": 36,
+     "pred": 14
+    },
+    "plan": 59,
+    "rows": 192141
+   }
+  },
+  {
+   "job": "noeplb",
+   "arm": "q4f6n-data",
+   "package": "noeplb",
+   "client": "8b682e2f5e2dc8262d50d131ff068a3110e65a7f4fefbb7b2c72043feaf40ed0",
+   "samples": 512,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/noeplb/mirror/q4f6n-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/noeplb/package",
+   "script": {
+    "serve.sh": "8b2458d822a9992ce0470dd856ca5092abdbbdb0b6178b2434dad21ec4b4894c",
+    "gain_patch.py": "8fa66feddfc9224a1545c12d90d95f272b875437553117c4b79aef171214521e"
+   },
+   "switch": "0",
+   "policy": null
+  },
+  {
+   "job": "reduce",
+   "arm": "q4f6a-data",
+   "package": "reduce",
+   "client": "5c97d324ac1a7df4512f9cda21ae20ff178775784250f33489758d4089a0ab0c",
+   "samples": 512,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/reduce/mirror/q4f6a-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/reduce/q4f6-code",
+   "script": {
+    "gain_patch.py": "d66222cbfed657f8b189194f2ad157b86afb8c9d301463062776f67abcd9662e",
+    "q4plan.py": "e650bfbdf9802c3428c3973da10fa0b6b1bf28e564d9c6b0b59c3be436714e8e",
+    "q4probe.py": "d615c7a8862812b84f0c8d7425a1c41a9244f9fcca310d93dee132f9979a6e58",
+    "serve.sh": "c8d94bda9ebc7dda02660665fc3435a3167754a768f5c2e6e702c7ff0f8ff1e8"
+   },
+   "switch": "0",
+   "policy": null
+  },
+  {
+   "job": "reduce",
+   "arm": "q4f6d-data",
+   "package": "reduce",
+   "client": "7212c303f1460cb09052a4f1f83b165ac5e0390ad2313d6d6c309103b3bbc5e0",
+   "samples": 512,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/reduce/mirror/q4f6d-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/reduce/q4f6-code",
+   "script": {
+    "gain_patch.py": "d66222cbfed657f8b189194f2ad157b86afb8c9d301463062776f67abcd9662e",
+    "q4plan.py": "e650bfbdf9802c3428c3973da10fa0b6b1bf28e564d9c6b0b59c3be436714e8e",
+    "q4probe.py": "d615c7a8862812b84f0c8d7425a1c41a9244f9fcca310d93dee132f9979a6e58",
+    "serve.sh": "c8d94bda9ebc7dda02660665fc3435a3167754a768f5c2e6e702c7ff0f8ff1e8"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 0,
+    "issued_origins": {},
+    "consumed": 0,
+    "consumed_origins": {},
+    "rows": 0,
+    "layer_records": 11040,
+    "forecast_calls": 10491,
+    "forecast_offers": 0,
+    "already_ready_offers": 0,
+    "forecast_issued": 0,
+    "kind": {},
+    "used_ticket_counts": {},
+    "prior_step_consumes": 0
+   }
+  },
+  {
+   "job": "residual",
+   "arm": "q4f6r-data",
+   "package": "residual",
+   "client": "bb56c8d0b7f1a4c009f48836e04baa6e3dcb118608f6ad533fdd295cbe8017a2",
+   "samples": 512,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/residual/mirror/q4f6r-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/residual/package",
+   "script": {
+    "q4probe.py": "61ed77e2ec05166175a78052a29b685927acc8a4b3463ed4750c8b24bc863bdf",
+    "serve.sh": "5af6298b3725a7d983c1cfcd54173a736030aace3e152ed591c1391d122bded1",
+    "gain_patch.py": "7004a664b5cee45bc0b5cf9387510936d7359b086b7f496368f97b13060390eb"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 27,
+    "issued_origins": {
+     "confirmed": 21,
+     "pred": 6
+    },
+    "consumed": 199,
+    "consumed_origins": {
+     "confirmed": 182,
+     "pred": 17
+    },
+    "plan": 269,
+    "rows": 829949
+   }
+  },
+  {
+   "job": "run",
+   "arm": "q4f6a-data",
+   "package": "run",
+   "client": "900a8a2060ab6d6a4a1739f3994d4492d262ca5f784869fff81b8ee520a1786e",
+   "samples": 0,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/run/mirror/q4f6a-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/run/q4f6-code",
+   "script": {
+    "gain_patch.py": "5266e9f645ff1931ebbfe83ecdda53641a8762cccb50804bf18637c70e8d7055",
+    "q4plan.py": "e650bfbdf9802c3428c3973da10fa0b6b1bf28e564d9c6b0b59c3be436714e8e",
+    "q4probe.py": "d615c7a8862812b84f0c8d7425a1c41a9244f9fcca310d93dee132f9979a6e58",
+    "serve.sh": "6376ac7897c7650f42ecf2c9d44fc073d82821ba56a345ee9fa8d73d45e6c194"
+   },
+   "switch": "0",
+   "policy": null
+  },
+  {
+   "job": "skew/s21a0v2",
+   "arm": "q4f6a-data",
+   "package": "skew/s21a0v2",
+   "client": "c3988939fdd767fb95f9b09269851a762dced35566aca15d17769804bcecb3f1",
+   "samples": 512,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s21a0v2/mirror/q4f6a-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s21a0v2/package",
+   "script": {
+    "q4probe.py": "61ed77e2ec05166175a78052a29b685927acc8a4b3463ed4750c8b24bc863bdf",
+    "serve.sh": "248b15427da962b03f88d2d84ac90458a0d2a9dd3b8bdcc863113c75d0105813",
+    "gain_patch.py": "24b88062ce356a02951b31c1f0e467dd83c8146caf515852b4f6e2b7b8e1c300"
+   },
+   "switch": "0",
+   "policy": null
+  },
+  {
+   "job": "skew/s21a100v2",
+   "arm": "q4f6a-data",
+   "package": "skew/s21a100v2",
+   "client": "bb97f6e87978af7c011ecab034b2cd042465ad7db9d89f3c4320703b44de177a",
+   "samples": 512,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s21a100v2/mirror/q4f6a-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s21a100v2/package",
+   "script": {
+    "q4probe.py": "61ed77e2ec05166175a78052a29b685927acc8a4b3463ed4750c8b24bc863bdf",
+    "serve.sh": "9b54ea04b73f4c67bb3c3660459d537eda9e0e36738b5b7b7a2f861a32a8972e",
+    "gain_patch.py": "24b88062ce356a02951b31c1f0e467dd83c8146caf515852b4f6e2b7b8e1c300"
+   },
+   "switch": "0",
+   "policy": null
+  },
+  {
+   "job": "skew/s21a100v3",
+   "arm": "q4f6a-data",
+   "package": "skew/s21a100v3",
+   "client": "71a36fe50ded134d99b3a754b8b87d0e5c7c62ad7f1a5d5909464fa18c461909",
+   "samples": 512,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s21a100v3/mirror/q4f6a-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s21a100v3/package",
+   "script": {
+    "q4probe.py": "61ed77e2ec05166175a78052a29b685927acc8a4b3463ed4750c8b24bc863bdf",
+    "serve.sh": "4b56628d0250329668069a20f68b0ce8c5dff5534c97aee9d6cbbdd583d1244c",
+    "gain_patch.py": "24b88062ce356a02951b31c1f0e467dd83c8146caf515852b4f6e2b7b8e1c300"
+   },
+   "switch": "0",
+   "policy": null
+  },
+  {
+   "job": "skew/s21a100v4",
+   "arm": "q4f6a-data",
+   "package": "skew/s21a100v4",
+   "client": "ab46ea9140b994b2f7aef111c210cf6d638bdf68ce7f0f6c10f4467046c45b89",
+   "samples": 512,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s21a100v4/mirror/q4f6a-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s21a100v4/package",
+   "script": {
+    "q4probe.py": "61ed77e2ec05166175a78052a29b685927acc8a4b3463ed4750c8b24bc863bdf",
+    "serve.sh": "0cd5d380c6754b63b3f82b5294ebb044b8c35a4f54040172ac7d142666e7d77a",
+    "gain_patch.py": "24b88062ce356a02951b31c1f0e467dd83c8146caf515852b4f6e2b7b8e1c300"
+   },
+   "switch": "0",
+   "policy": null
+  },
+  {
+   "job": "skew/s21a100v5",
+   "arm": "q4f6a-data",
+   "package": "skew/s21a100v5",
+   "client": "000e02b67af10777b33726cc1da91a35631f2be8fecfcc21968e1cafb0931181",
+   "samples": 8,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s21a100v5/mirror/q4f6a-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s21a100v5/package",
+   "script": {
+    "q4probe.py": "61ed77e2ec05166175a78052a29b685927acc8a4b3463ed4750c8b24bc863bdf",
+    "serve.sh": "769cbc9dfba5334106a86fc67634794689882c1537b7d6110e216a05cf625593",
+    "gain_patch.py": "24b88062ce356a02951b31c1f0e467dd83c8146caf515852b4f6e2b7b8e1c300"
+   },
+   "switch": "0",
+   "policy": null
+  },
+  {
+   "job": "skew/s21anv2",
+   "arm": "q4f6a-data",
+   "package": "skew/s21anv2",
+   "client": "15425781882cf147621e10b15746a92f81998b5bb81213e8ec71ffbcdcf51266",
+   "samples": 512,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s21anv2/mirror/q4f6a-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s21anv2/package",
+   "script": {
+    "q4probe.py": "61ed77e2ec05166175a78052a29b685927acc8a4b3463ed4750c8b24bc863bdf",
+    "serve.sh": "1f04f43d5879e7311ce1b98a44da246b60f9f17067a57d40ea0a6eaaafa34d02",
+    "gain_patch.py": "d66222cbfed657f8b189194f2ad157b86afb8c9d301463062776f67abcd9662e"
+   },
+   "switch": "0",
+   "policy": null
+  },
+  {
+   "job": "skew/s21bnv1",
+   "arm": "q4f6r-data",
+   "package": "skew/s21bnv1",
+   "client": "8584e4cfb9bcc0bf21230bcebc316b48ec4fec29d2587d05b53c0c274d5a16c6",
+   "samples": 512,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s21bnv1/mirror/q4f6r-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s21bnv1/package",
+   "script": {
+    "q4probe.py": "957d14a71587379c3591fd4cc234f99ae696a52564996b28b536d455e3c1abd8",
+    "serve.sh": "9272d2e154e58927c55a1918a46c422e6ec9e0ecbfcf3ac82933b7871410c27c",
+    "gain_patch.py": "7004a664b5cee45bc0b5cf9387510936d7359b086b7f496368f97b13060390eb"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 19,
+    "issued_origins": {
+     "confirmed": 16,
+     "pred": 3
+    },
+    "consumed": 204,
+    "consumed_origins": {
+     "confirmed": 185,
+     "pred": 19
+    },
+    "plan": 268,
+    "rows": 870724
+   }
+  },
+  {
+   "job": "skew/s21n0v2",
+   "arm": "q4f6n-data",
+   "package": "skew/s21n0v2",
+   "client": "aa6c2ae8d15c7c83ec76f20af950e8464faab00515b2ecb13877b0e517483462",
+   "samples": 512,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s21n0v2/mirror/q4f6n-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s21n0v2/package",
+   "script": {
+    "serve.sh": "bbd2e6a491a90317036f2eaa15dff88edabb534514749689e26a4eca23fa07d9",
+    "gain_patch.py": "193577b4b782f4e2553c75519917b7a329176c8e04c35d4e3cb8079363ed3fff"
+   },
+   "switch": "0",
+   "policy": null
+  },
+  {
+   "job": "skew/s21n100v1",
+   "arm": "q4f6n-data",
+   "package": "skew/s21n100v1",
+   "client": "0e8a88130733f35e4946d7b6dab4266a47a520a22b1eb4c02deaeccc1b121a89",
+   "samples": 0,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s21n100v1/mirror/q4f6n-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s21n100v1/package",
+   "script": {
+    "serve.sh": "7da1695a4ec5ff27b218d3106014cfaacaf12097acf2412d8f036e2357a52e96",
+    "gain_patch.py": "2e6225d8f12fc87a1cd6143e5a212ffc7103c0fa1a0edd96e27d425e38e6b20a"
+   },
+   "switch": "0",
+   "policy": null
+  },
+  {
+   "job": "skew/s21n100v2",
+   "arm": "q4f6n-data",
+   "package": "skew/s21n100v2",
+   "client": "8192464e731b67a7d3cf93e2481e01782035baefac283035e36dc0e08dcf3624",
+   "samples": 512,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s21n100v2/mirror/q4f6n-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s21n100v2/package",
+   "script": {
+    "serve.sh": "e167e4d39c5d4438febf1eb4fc66f4dd105b1fb61ae9f32117ac87e1d0378cc0",
+    "gain_patch.py": "193577b4b782f4e2553c75519917b7a329176c8e04c35d4e3cb8079363ed3fff"
+   },
+   "switch": "0",
+   "policy": null
+  },
+  {
+   "job": "skew/s21n100v3",
+   "arm": "q4f6n-data",
+   "package": "skew/s21n100v3",
+   "client": "fd3e6d39e14c5738c327102efab0ad49f17832956fbfbe93dcae7ca6fb55cedd",
+   "samples": 512,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s21n100v3/mirror/q4f6n-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s21n100v3/package",
+   "script": {
+    "serve.sh": "22e54fe541a2a32fc34fba8ddd2078a73e3cc5dcdfcbdd0c2f34ee25ef243857",
+    "gain_patch.py": "193577b4b782f4e2553c75519917b7a329176c8e04c35d4e3cb8079363ed3fff"
+   },
+   "switch": "0",
+   "policy": null
+  },
+  {
+   "job": "skew/s21r100v2",
+   "arm": "q4f6r-data",
+   "package": "skew/s21r100v2",
+   "client": "3fa27221ede971463b1585dc37019e59c47da12aa750f5955f4a7bc0f8fdd761",
+   "samples": 512,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s21r100v2/mirror/q4f6r-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s21r100v2/package",
+   "script": {
+    "q4probe.py": "61ed77e2ec05166175a78052a29b685927acc8a4b3463ed4750c8b24bc863bdf",
+    "serve.sh": "b63d687611ce982848fdd2d764e529975cca2b1720c4d373bb1f895ebe0ece0d",
+    "gain_patch.py": "2d4388f1e276138b9c776ae12ad9341d04a5a3e507588a6078b9b1542a8372dd"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 0,
+    "issued_origins": {},
+    "consumed": 0,
+    "consumed_origins": {},
+    "plan": 0,
+    "rows": 0
+   }
+  },
+  {
+   "job": "skew/s21r100v3",
+   "arm": "q4f6r-data",
+   "package": "skew/s21r100v3",
+   "client": "37981c111589684392ae3591c91d8e7bc0c386a00e59a4e3934868b2947fcc6e",
+   "samples": 512,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s21r100v3/mirror/q4f6r-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s21r100v3/package",
+   "script": {
+    "q4probe.py": "61ed77e2ec05166175a78052a29b685927acc8a4b3463ed4750c8b24bc863bdf",
+    "serve.sh": "bd20a4bd0585f0dd2bf8eec3e33ca1cd75297699f377e713b7fb09d856baabc2",
+    "gain_patch.py": "2d4388f1e276138b9c776ae12ad9341d04a5a3e507588a6078b9b1542a8372dd"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 0,
+    "issued_origins": {},
+    "consumed": 0,
+    "consumed_origins": {},
+    "plan": 0,
+    "rows": 0
+   }
+  },
+  {
+   "job": "skew/s21r100v4",
+   "arm": "q4f6r-data",
+   "package": "skew/s21r100v4",
+   "client": "22defa30c48b3dd34683d7d17cbeb2a2437db400d389e7f6cc42d00aea2f34ef",
+   "samples": 512,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s21r100v4/mirror/q4f6r-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s21r100v4/package",
+   "script": {
+    "q4probe.py": "61ed77e2ec05166175a78052a29b685927acc8a4b3463ed4750c8b24bc863bdf",
+    "serve.sh": "211a220c171e41dbae7b6b629fcfa768068b0a5346e2208039433164fd602796",
+    "gain_patch.py": "2d4388f1e276138b9c776ae12ad9341d04a5a3e507588a6078b9b1542a8372dd"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 0,
+    "issued_origins": {},
+    "consumed": 0,
+    "consumed_origins": {},
+    "plan": 0,
+    "rows": 0
+   }
+  },
+  {
+   "job": "skew/s21r100v5",
+   "arm": "q4f6r-data",
+   "package": "skew/s21r100v5",
+   "client": "453f0644536439c9adf4648758a3fe9b7cc1bb6892585e73f233de1558a85349",
+   "samples": 8,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s21r100v5/mirror/q4f6r-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s21r100v5/package",
+   "script": {
+    "q4probe.py": "6e393665886df6f1d48254ae350029b2ecf430bdb2805e244a96ee71a9d23544",
+    "serve.sh": "88797b28bcea2587c61f1323c2f42faad0c0daf7a4e24d5285504debee1de46a",
+    "gain_patch.py": "2d4388f1e276138b9c776ae12ad9341d04a5a3e507588a6078b9b1542a8372dd"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 0,
+    "issued_origins": {},
+    "consumed": 0,
+    "consumed_origins": {},
+    "plan": 0,
+    "rows": 0
+   }
+  },
+  {
+   "job": "skew/s21t100v2",
+   "arm": "q4f6r-data",
+   "package": "skew/s21t100v2",
+   "client": "55cf89fa3492c43bb2878f29a1407f436ba8a03c84595bf9082b2c773c6bf8b5",
+   "samples": 512,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s21t100v2/mirror/q4f6r-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s21t100v2/package",
+   "script": {
+    "q4probe.py": "c5d2b33a63dcbdf867dbbfd9a1bad1afca0d8bc2fdddf5f2c4135a8d6171752e",
+    "serve.sh": "32167727e71dea742e7b40575bc534a023bba5cf76fb62feccd1e0631c0e55fc",
+    "gain_patch.py": "2d4388f1e276138b9c776ae12ad9341d04a5a3e507588a6078b9b1542a8372dd"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 0,
+    "issued_origins": {},
+    "consumed": 0,
+    "consumed_origins": {},
+    "plan": 0,
+    "rows": 0
+   }
+  },
+  {
+   "job": "skew/s21tnv1",
+   "arm": "q4f6r-data",
+   "package": "skew/s21tnv1",
+   "client": "e3adc3830672305ba6a2093cab4006c2fb013f3babdf58fdfc795accece1bcfc",
+   "samples": 512,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s21tnv1/mirror/q4f6r-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s21tnv1/package",
+   "script": {
+    "q4probe.py": "c5d2b33a63dcbdf867dbbfd9a1bad1afca0d8bc2fdddf5f2c4135a8d6171752e",
+    "serve.sh": "5afbef143b7ef7df6b213733d4b92336257492af96f3c024bb08dba7e8730277",
+    "gain_patch.py": "7004a664b5cee45bc0b5cf9387510936d7359b086b7f496368f97b13060390eb"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 7,
+    "issued_origins": {
+     "confirmed": 6,
+     "pred": 1
+    },
+    "consumed": 117,
+    "consumed_origins": {
+     "confirmed": 84,
+     "pred": 33
+    },
+    "plan": 145,
+    "rows": 584638
+   }
+  },
+  {
+   "job": "skew/s22a100v12",
+   "arm": "q4f6a-data",
+   "package": "skew/s22a100v12",
+   "client": "1d6fe8c6bc7e73dbb08f3b685e9ed2b6c78d20647fad668261123d6edcbda4cd",
+   "samples": 512,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22a100v12/mirror/q4f6a-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22a100v12/package",
+   "script": {
+    "q4probe.py": "4ccf92b70e4416cd55150393dd0781989910d905b92978a1836ef7187f5cff1a",
+    "serve.sh": "ae69ecf91a203a4f3e0c4cfd6ad52159ebf99c8131f785ba6532c368c6f39379",
+    "gain_patch.py": "113a08a740d752fe04f34d31ad98cac940f54a42c4bd1eea3b549eda20786a86"
+   },
+   "switch": "0",
+   "policy": null
+  },
+  {
+   "job": "skew/s22anv1",
+   "arm": "q4f6a-data",
+   "package": "skew/s22anv1",
+   "client": "89914e0a441b0e8a28cf8de0f9a57a9b1eb637cf01c7033dcca4b1c97c8cc785",
+   "samples": 512,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22anv1/mirror/q4f6a-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22anv1/package",
+   "script": {
+    "q4probe.py": "61ed77e2ec05166175a78052a29b685927acc8a4b3463ed4750c8b24bc863bdf",
+    "serve.sh": "d595cfbbcdd4ddda44274d1980706c6699d128accc64d235b2995c39bf9e5fa2",
+    "gain_patch.py": "d66222cbfed657f8b189194f2ad157b86afb8c9d301463062776f67abcd9662e"
+   },
+   "switch": "0",
+   "policy": null
+  },
+  {
+   "job": "skew/s22anv11",
+   "arm": "q4f6a-data",
+   "package": "skew/s22anv11",
+   "client": "5634745fca809f38f8480f47850989b11ff35b3c2484324a9df2794d430576c8",
+   "samples": 112,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22anv11/mirror/q4f6a-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22anv11/package",
+   "script": {
+    "gain_patch.py": "09b5dce611097fec819ea03a30c754fc41e136d2068472c17c8b7587d2df51a3",
+    "q4probe.py": "61ed77e2ec05166175a78052a29b685927acc8a4b3463ed4750c8b24bc863bdf",
+    "serve.sh": "3c361f0a2dcddf0f8064115cab3c6d9c8cc6e769fdc9352bfc17342f37502b86"
+   },
+   "switch": "0",
+   "policy": null
+  },
+  {
+   "job": "skew/s22anv12",
+   "arm": "q4f6a-data",
+   "package": "skew/s22anv12",
+   "client": "efee947e6fceb5302940595709f11f70dd1042b81ec2046a3c05473b4b03ed3a",
+   "samples": 512,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22anv12/mirror/q4f6a-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22anv12/package",
+   "script": {
+    "q4probe.py": "4ccf92b70e4416cd55150393dd0781989910d905b92978a1836ef7187f5cff1a",
+    "serve.sh": "23f5c6b89811f967aeaf220300103fbfebfafec146b195474025b9a1b0a2f375",
+    "gain_patch.py": "1670948dcbabb1a5c98ed3f962314d8b482dfed68c6225dbf1b4ce6bb38684a4"
+   },
+   "switch": "0",
+   "policy": null
+  },
+  {
+   "job": "skew/s22anv2",
+   "arm": "q4f6a-data",
+   "package": "skew/s22anv2",
+   "client": "96b32ca294d6747049e67fddeeaeb220dab7894e181ce112c84db03c3db04a3f",
+   "samples": 512,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22anv2/mirror/q4f6a-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22anv2/package",
+   "script": {
+    "q4probe.py": "61ed77e2ec05166175a78052a29b685927acc8a4b3463ed4750c8b24bc863bdf",
+    "serve.sh": "db5067ce715d262ca42f0cb7e8b105e18b6693f8719973a6ed5790a2648922a7",
+    "gain_patch.py": "d66222cbfed657f8b189194f2ad157b86afb8c9d301463062776f67abcd9662e"
+   },
+   "switch": "0",
+   "policy": null
+  },
+  {
+   "job": "skew/s22anv24",
+   "arm": "q4f6a-data",
+   "package": "skew/s22anv24",
+   "client": "abdde912b8ad56b43d67470af8034caf69a6b4bdf185ff9f590cbbaabc586bdc",
+   "samples": 512,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22anv24/mirror/q4f6a-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22anv24/package",
+   "script": {
+    "q4probe.py": "4ccf92b70e4416cd55150393dd0781989910d905b92978a1836ef7187f5cff1a",
+    "serve.sh": "1db2eff4feccab496a7e3cc81ab16b00912c9947fcc6b537fe57d77a19c7b07f",
+    "gain_patch.py": "1670948dcbabb1a5c98ed3f962314d8b482dfed68c6225dbf1b4ce6bb38684a4"
+   },
+   "switch": "0",
+   "policy": null
+  },
+  {
+   "job": "skew/s22anv3",
+   "arm": "q4f6a-data",
+   "package": "skew/s22anv3",
+   "client": "61e22f84ab13191984ac1afc923151daf6e361f4348b041882195a6fd69ada29",
+   "samples": 8,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22anv3/mirror/q4f6a-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22anv3/package",
+   "script": {
+    "q4probe.py": "61ed77e2ec05166175a78052a29b685927acc8a4b3463ed4750c8b24bc863bdf",
+    "serve.sh": "b06f3ec43d9062989e4377f4d4625c02e35872caa73eae869aef14a4db353fc8",
+    "gain_patch.py": "d66222cbfed657f8b189194f2ad157b86afb8c9d301463062776f67abcd9662e"
+   },
+   "switch": "0",
+   "policy": null
+  },
+  {
+   "job": "skew/s22anv4",
+   "arm": "q4f6a-data",
+   "package": "skew/s22anv4",
+   "client": "f9fc7edf9d69852953e333592bb30abc93a448cd6017ddbb13279374cfb01778",
+   "samples": 112,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22anv4/mirror/q4f6a-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22anv4/package",
+   "script": {
+    "q4probe.py": "61ed77e2ec05166175a78052a29b685927acc8a4b3463ed4750c8b24bc863bdf",
+    "serve.sh": "0e56f9a4acac7fd82bff55d99232e9b360b74e85ce4b47b211b8c18f4da92691",
+    "gain_patch.py": "d66222cbfed657f8b189194f2ad157b86afb8c9d301463062776f67abcd9662e"
+   },
+   "switch": "0",
+   "policy": null
+  },
+  {
+   "job": "skew/s22anv5",
+   "arm": "q4f6a-data",
+   "package": "skew/s22anv5",
+   "client": "646c717379f061522c7a3172414c0122a474291e0ce5ac5122949c175ed00b80",
+   "samples": 112,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22anv5/mirror/q4f6a-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22anv5/package",
+   "script": {
+    "q4probe.py": "61ed77e2ec05166175a78052a29b685927acc8a4b3463ed4750c8b24bc863bdf",
+    "serve.sh": "e6bca416a9eb2927b3bb2b3c3d44272703bec41e424a9417397e5e5b37b1dd99",
+    "gain_patch.py": "d66222cbfed657f8b189194f2ad157b86afb8c9d301463062776f67abcd9662e"
+   },
+   "switch": "0",
+   "policy": null
+  },
+  {
+   "job": "skew/s22anv8",
+   "arm": "q4f6a-data",
+   "package": "skew/s22anv8",
+   "client": "ef84bada6cc0a0cb2c2bc740fac530424d5dc6d57084eea1bffdca2877cc31ee",
+   "samples": 112,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22anv8/mirror/q4f6a-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22anv8/package",
+   "script": {
+    "gain_patch.py": "4894d5ed92782b492a719329eadd09b981ae2a2ca31715b4c1fa608e88528d29",
+    "q4probe.py": "61ed77e2ec05166175a78052a29b685927acc8a4b3463ed4750c8b24bc863bdf",
+    "serve.sh": "3ecf81bc5359f6b4c56a226510c9ccc5b87b72d71b63e24ada5c5b2c4e0c57f1"
+   },
+   "switch": "0",
+   "policy": null
+  },
+  {
+   "job": "skew/s22anv9",
+   "arm": "q4f6a-data",
+   "package": "skew/s22anv9",
+   "client": "e513e2e62380783f13dbb1ac25d362b87bce9413274b72c23aeb39e67e504be7",
+   "samples": 112,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22anv9/mirror/q4f6a-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22anv9/package",
+   "script": {
+    "gain_patch.py": "4894d5ed92782b492a719329eadd09b981ae2a2ca31715b4c1fa608e88528d29",
+    "q4probe.py": "61ed77e2ec05166175a78052a29b685927acc8a4b3463ed4750c8b24bc863bdf",
+    "serve.sh": "26af4ef4535f0c4bf77e32b04a00023aea9f0cdfdadc121c906197dc06eb7949"
+   },
+   "switch": "0",
+   "policy": null
+  },
+  {
+   "job": "skew/s22r100v12",
+   "arm": "q4f6r-data",
+   "package": "skew/s22r100v12",
+   "client": "f51c8387c07eeae25c9b39f309e443738998f5a90149340590f5701d678e84cf",
+   "samples": 512,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22r100v12/mirror/q4f6r-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22r100v12/package",
+   "script": {
+    "q4probe.py": "4ccf92b70e4416cd55150393dd0781989910d905b92978a1836ef7187f5cff1a",
+    "serve.sh": "56dd20b20d746ad22d02fb16ce69f40e79e32eaf78fef1a3dc28bbdc72d67c8d",
+    "gain_patch.py": "c2ce3d8ddbd0fac5505b7c987b40f09c7dc54f11b2a952b4e9ffc2882599bcda"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 0,
+    "issued_origins": {},
+    "consumed": 0,
+    "consumed_origins": {},
+    "plan": 0,
+    "rows": 0
+   }
+  },
+  {
+   "job": "skew/s22rnv1",
+   "arm": "q4f6r-data",
+   "package": "skew/s22rnv1",
+   "client": "f9f4e36bd7544f90a8a919a013bbc8bd3585b0e05acb8d7e1d4fa35f17cdd0f0",
+   "samples": 512,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv1/mirror/q4f6r-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv1/package",
+   "script": {
+    "q4probe.py": "61ed77e2ec05166175a78052a29b685927acc8a4b3463ed4750c8b24bc863bdf",
+    "serve.sh": "7def655c30c5cf9255297f6be445d704d474057a3548c8e9c6de9508e3e05059",
+    "gain_patch.py": "7004a664b5cee45bc0b5cf9387510936d7359b086b7f496368f97b13060390eb"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 14,
+    "issued_origins": {
+     "confirmed": 7,
+     "pred": 7
+    },
+    "consumed": 240,
+    "consumed_origins": {
+     "confirmed": 11,
+     "pred": 229
+    },
+    "plan": 269,
+    "rows": 1346434
+   }
+  },
+  {
+   "job": "skew/s22rnv12",
+   "arm": "q4f6r-data",
+   "package": "skew/s22rnv12",
+   "client": "03ef5a4bd0ac35c3fcf277b251d1bfb9ff08e522cc5afef7882a681ea601c994",
+   "samples": 512,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv12/mirror/q4f6r-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv12/package",
+   "script": {
+    "q4probe.py": "4ccf92b70e4416cd55150393dd0781989910d905b92978a1836ef7187f5cff1a",
+    "serve.sh": "9e6b395d9ae6343aaa3e77cd544eaf0995b1a553de298bd9b43fcae4d8435b05",
+    "gain_patch.py": "da2cc68a1676e99cf28a9966d9bb99d4bcd127e46b00a74f0987ee7ef7d2615e"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 17,
+    "issued_origins": {
+     "confirmed": 10,
+     "pred": 7
+    },
+    "consumed": 228,
+    "consumed_origins": {
+     "confirmed": 213,
+     "pred": 15
+    },
+    "plan": 269,
+    "rows": 1420310
+   }
+  },
+  {
+   "job": "skew/s22rnv13",
+   "arm": "q4f6r-data",
+   "package": "skew/s22rnv13",
+   "client": "9468c83e00715776ccc3dcb8c9fd3d072f6bd2f50b96e09530e50048bba09e53",
+   "samples": 12,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv13/mirror/q4f6r-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv13/package",
+   "script": {
+    "q4probe.py": "4ccf92b70e4416cd55150393dd0781989910d905b92978a1836ef7187f5cff1a",
+    "serve.sh": "5adf756dcda0084972fc71cb93300289e1945d55dd336385c80e451d409682f6",
+    "gain_patch.py": "da2cc68a1676e99cf28a9966d9bb99d4bcd127e46b00a74f0987ee7ef7d2615e"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 4,
+    "issued_origins": {
+     "confirmed": 3,
+     "pred": 1
+    },
+    "consumed": 7,
+    "consumed_origins": {
+     "confirmed": 5,
+     "pred": 2
+    },
+    "plan": 10,
+    "rows": 24270
+   }
+  },
+  {
+   "job": "skew/s22rnv14",
+   "arm": "q4f6r-data",
+   "package": "skew/s22rnv14",
+   "client": "8e9e4c4ca171ced72439a9254d31cc2319f8a2b6e6453b7463c78643abab3057",
+   "samples": 112,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv14/mirror/q4f6r-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv14/package",
+   "script": {
+    "q4probe.py": "4ccf92b70e4416cd55150393dd0781989910d905b92978a1836ef7187f5cff1a",
+    "serve.sh": "a82e864a7ba2845df803c0e170bc62af0ed2a9ea20028666fd601c80d1a0f721",
+    "gain_patch.py": "da2cc68a1676e99cf28a9966d9bb99d4bcd127e46b00a74f0987ee7ef7d2615e"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 8,
+    "issued_origins": {
+     "confirmed": 6,
+     "pred": 2
+    },
+    "consumed": 52,
+    "consumed_origins": {
+     "confirmed": 48,
+     "pred": 4
+    },
+    "plan": 59,
+    "rows": 311609
+   }
+  },
+  {
+   "job": "skew/s22rnv15",
+   "arm": "q4f6r-data",
+   "package": "skew/s22rnv15",
+   "client": "cfa60a57b911b66b59f952b344d0e047c65fb7c7b62da733a617d4d73fe994f9",
+   "samples": 112,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv15/mirror/q4f6r-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv15/package",
+   "script": {
+    "q4probe.py": "4ccf92b70e4416cd55150393dd0781989910d905b92978a1836ef7187f5cff1a",
+    "serve.sh": "cc4dcf6b6b9c38575e73d5f7f5639cc13db49e41cdbbf38622d007fd5679807b",
+    "gain_patch.py": "da2cc68a1676e99cf28a9966d9bb99d4bcd127e46b00a74f0987ee7ef7d2615e"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 7,
+    "issued_origins": {
+     "confirmed": 6,
+     "pred": 1
+    },
+    "consumed": 53,
+    "consumed_origins": {
+     "confirmed": 50,
+     "pred": 3
+    },
+    "plan": 59,
+    "rows": 320067
+   }
+  },
+  {
+   "job": "skew/s22rnv16",
+   "arm": "q4f6r-data",
+   "package": "skew/s22rnv16",
+   "client": "ca93c53034b412fd063ee0d4f24934aba95905ad7ff964c55ca7172864e80e85",
+   "samples": 112,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv16/mirror/q4f6r-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv16/package",
+   "script": {
+    "q4probe.py": "4ccf92b70e4416cd55150393dd0781989910d905b92978a1836ef7187f5cff1a",
+    "serve.sh": "bf1951a38069fee1866ec19589ddb8c3be723f4c95487806431993bc719d8f01",
+    "gain_patch.py": "da2cc68a1676e99cf28a9966d9bb99d4bcd127e46b00a74f0987ee7ef7d2615e"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 9,
+    "issued_origins": {
+     "confirmed": 6,
+     "pred": 3
+    },
+    "consumed": 49,
+    "consumed_origins": {
+     "confirmed": 44,
+     "pred": 5
+    },
+    "plan": 59,
+    "rows": 292300
+   }
+  },
+  {
+   "job": "skew/s22rnv17",
+   "arm": "q4f6r-data",
+   "package": "skew/s22rnv17",
+   "client": "c8901bc097a5b1b874a5754841d989086d2209f0833cc501676baccc2a58b50b",
+   "samples": 112,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv17/mirror/q4f6r-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv17/package",
+   "script": {
+    "q4probe.py": "dc408cbbe28154a778f0636365e7b21a13bbcdad2aa4e271b58be65b9dabd4be",
+    "serve.sh": "0946573de12891985c58954d097c1f1b68ec68bdcc63055a3ba18dfdb230ab00",
+    "gain_patch.py": "da2cc68a1676e99cf28a9966d9bb99d4bcd127e46b00a74f0987ee7ef7d2615e",
+    "q4act.py": "f4d63eb61ef597c7490252a000ef101bd6623b39c063f3143c1d4ac058d6c966"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 15,
+    "issued_origins": {
+     "confirmed": 8,
+     "pred": 7
+    },
+    "consumed": 38,
+    "consumed_origins": {
+     "confirmed": 33,
+     "pred": 5
+    },
+    "plan": 53,
+    "rows": 228928
+   }
+  },
+  {
+   "job": "skew/s22rnv18",
+   "arm": "q4f6r-data",
+   "package": "skew/s22rnv18",
+   "client": "a89f073ac7313461a0933854afac382dcb4f80fe98201227fd848117286c178f",
+   "samples": 112,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv18/mirror/q4f6r-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv18/package",
+   "script": {
+    "q4probe.py": "dc408cbbe28154a778f0636365e7b21a13bbcdad2aa4e271b58be65b9dabd4be",
+    "serve.sh": "0c1d4d9137a129ff3bd66890ab24dd4dfbb3ecd0040ee3e70598b069a77c9798",
+    "gain_patch.py": "da2cc68a1676e99cf28a9966d9bb99d4bcd127e46b00a74f0987ee7ef7d2615e",
+    "q4act.py": "bac6bbdbaa7467ae683f2d09499f4aff7e56bc6b7804ece0d98a37bd94849e7c"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 19,
+    "issued_origins": {
+     "confirmed": 12,
+     "pred": 7
+    },
+    "consumed": 45,
+    "consumed_origins": {
+     "confirmed": 37,
+     "pred": 8
+    },
+    "plan": 59,
+    "rows": 255071
+   }
+  },
+  {
+   "job": "skew/s22rnv19",
+   "arm": "q4f6r-data",
+   "package": "skew/s22rnv19",
+   "client": "c821e65f757135d3de5f34b4d34f2494644bcc9c8343ce6bc9c2c33724ff6dbf",
+   "samples": 112,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv19/mirror/q4f6r-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv19/package",
+   "script": {
+    "q4probe.py": "dc408cbbe28154a778f0636365e7b21a13bbcdad2aa4e271b58be65b9dabd4be",
+    "serve.sh": "b60efbdf9fcd986352ffe75914fbc5b9832b628b50feebfe9adeae5e5df0dee1",
+    "gain_patch.py": "da2cc68a1676e99cf28a9966d9bb99d4bcd127e46b00a74f0987ee7ef7d2615e",
+    "q4act.py": "2b96ee66f01f98c72a09c8d1fb656bd4b6a16af0f6f7b920cf39ddc9ea7f3e46"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 19,
+    "issued_origins": {
+     "confirmed": 12,
+     "pred": 7
+    },
+    "consumed": 46,
+    "consumed_origins": {
+     "confirmed": 37,
+     "pred": 9
+    },
+    "plan": 59,
+    "rows": 279949
+   }
+  },
+  {
+   "job": "skew/s22rnv2",
+   "arm": "q4f6r-data",
+   "package": "skew/s22rnv2",
+   "client": "39f5539968546363b7a97d000b38a12856db30cfa00623080979d149ec36208b",
+   "samples": 512,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv2/mirror/q4f6r-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv2/package",
+   "script": {
+    "q4probe.py": "61ed77e2ec05166175a78052a29b685927acc8a4b3463ed4750c8b24bc863bdf",
+    "serve.sh": "49055ab9ca4198ab0e794bdaa8720b72d55fe7edcc9c78565e9618912f10f0cd",
+    "gain_patch.py": "7004a664b5cee45bc0b5cf9387510936d7359b086b7f496368f97b13060390eb"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 17,
+    "issued_origins": {
+     "confirmed": 12,
+     "pred": 5
+    },
+    "consumed": 233,
+    "consumed_origins": {
+     "confirmed": 222,
+     "pred": 11
+    },
+    "plan": 269,
+    "rows": 1401282
+   }
+  },
+  {
+   "job": "skew/s22rnv20",
+   "arm": "q4f6r-data",
+   "package": "skew/s22rnv20",
+   "client": "5415c1eda0cbf043b4d9287cf30db8cbdc2f4749a49558c320171e0016152075",
+   "samples": 112,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv20/mirror/q4f6r-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv20/package",
+   "script": {
+    "q4probe.py": "dc408cbbe28154a778f0636365e7b21a13bbcdad2aa4e271b58be65b9dabd4be",
+    "serve.sh": "038532e304315993664ff5cbd35fee1cc0ca7f3ab58ab80e1b212780f5cee9d2",
+    "gain_patch.py": "da2cc68a1676e99cf28a9966d9bb99d4bcd127e46b00a74f0987ee7ef7d2615e",
+    "q4act.py": "ad93d41a924471c142a36c91942ffae98dc07458ad91908665c7a8ebccbad472"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 19,
+    "issued_origins": {
+     "confirmed": 11,
+     "pred": 8
+    },
+    "consumed": 48,
+    "consumed_origins": {
+     "pred": 9,
+     "confirmed": 39
+    },
+    "plan": 59,
+    "rows": 286235
+   }
+  },
+  {
+   "job": "skew/s22rnv21",
+   "arm": "q4f6r-data",
+   "package": "skew/s22rnv21",
+   "client": "f46d482d85567e79070d44a5d31ffe8129d34f5c5b177549a88b905621d3177a",
+   "samples": 112,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv21/mirror/q4f6r-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv21/package",
+   "script": {
+    "q4probe.py": "befab32e94afe40b78ea65a700e3f731e633653da94127161b707cc325c36044",
+    "serve.sh": "bc73f4810752c43d90b67b73602fcc79fb4f1c27b7c070d716881e19c70001fb",
+    "gain_patch.py": "da2cc68a1676e99cf28a9966d9bb99d4bcd127e46b00a74f0987ee7ef7d2615e",
+    "q4act.py": "2897cd68895bbe3ee5026628c8175879c1c173267a94ae3cb1959d3419e37637"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 17,
+    "issued_origins": {
+     "confirmed": 12,
+     "pred": 5
+    },
+    "consumed": 45,
+    "consumed_origins": {
+     "confirmed": 38,
+     "pred": 7
+    },
+    "plan": 59,
+    "rows": 299768
+   }
+  },
+  {
+   "job": "skew/s22rnv22",
+   "arm": "q4f6r-data",
+   "package": "skew/s22rnv22",
+   "client": "739010687012169741e234c4b6fa360377dfaa06c43a321a22fad371ed42232b",
+   "samples": 112,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv22/mirror/q4f6r-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv22/package",
+   "script": {
+    "q4probe.py": "47205899a4a338a90f6631031bba4dca17373f5d04f00eea7bfa0cb0926903f9",
+    "serve.sh": "8721b82c9ceb9645ff6bfa6572d45bdf5c31e720c5cc83611a2a5c13876280d9",
+    "gain_patch.py": "66fc10d454dc9cac0d13162ecbb4a11318f553e8b25e4658b2d12363e610c2d3",
+    "q4act.py": "68ecb908af6010abb3d386d0c22f0a1cee0c10999881524c8efce307b459323f"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 19,
+    "issued_origins": {
+     "confirmed": 13,
+     "pred": 6
+    },
+    "consumed": 45,
+    "consumed_origins": {
+     "confirmed": 38,
+     "pred": 7
+    },
+    "plan": 59,
+    "rows": 279217
+   }
+  },
+  {
+   "job": "skew/s22rnv23",
+   "arm": "q4f6r-data",
+   "package": "skew/s22rnv23",
+   "client": "0146048088dec58eea195ff7b9c4139b3f817c022eaa200f469b9e64596aa679",
+   "samples": 112,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv23/mirror/q4f6r-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv23/package",
+   "script": {
+    "q4probe.py": "47205899a4a338a90f6631031bba4dca17373f5d04f00eea7bfa0cb0926903f9",
+    "serve.sh": "453928b4fe6f7fb4d3adddd5d57a04bdb0c746d6d28d57f6a1fdd011456dfd02",
+    "gain_patch.py": "66fc10d454dc9cac0d13162ecbb4a11318f553e8b25e4658b2d12363e610c2d3",
+    "q4act.py": "68ecb908af6010abb3d386d0c22f0a1cee0c10999881524c8efce307b459323f"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 15,
+    "issued_origins": {
+     "confirmed": 10,
+     "pred": 5
+    },
+    "consumed": 48,
+    "consumed_origins": {
+     "confirmed": 41,
+     "pred": 7
+    },
+    "plan": 59,
+    "rows": 299594
+   }
+  },
+  {
+   "job": "skew/s22rnv24",
+   "arm": "q4f6r-data",
+   "package": "skew/s22rnv24",
+   "client": "a3c90a05ccf0487418bd3c67123768962fa8b107aa3c537bd60519937ea11d39",
+   "samples": 512,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv24/mirror/q4f6r-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv24/package",
+   "script": {
+    "q4probe.py": "f53130ff42b33a915eeee9455ff85cd2f42fbaff912783181da28c1261d7079a",
+    "serve.sh": "064a01af3a7fe7ebcaf8d93cb2949b4fa307c77625942bf009c7a2a012bbc4ef",
+    "gain_patch.py": "da2cc68a1676e99cf28a9966d9bb99d4bcd127e46b00a74f0987ee7ef7d2615e"
+   },
+   "switch": "1",
+   "policy": null
+  },
+  {
+   "job": "skew/s22rnv25",
+   "arm": "q4f6r-data",
+   "package": "skew/s22rnv25",
+   "client": "5eb28102413476ff4fa65842f2c56c956945e3ca99a3add18fc7c4a401ee7b36",
+   "samples": 112,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv25/mirror/q4f6r-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv25/package",
+   "script": {
+    "q4probe.py": "47205899a4a338a90f6631031bba4dca17373f5d04f00eea7bfa0cb0926903f9",
+    "serve.sh": "4cde437722bfe6e53b1e34f87cb2b55cdc9a142de8011fe8136d7e1f5b682d1a",
+    "gain_patch.py": "66fc10d454dc9cac0d13162ecbb4a11318f553e8b25e4658b2d12363e610c2d3",
+    "q4act.py": "68ecb908af6010abb3d386d0c22f0a1cee0c10999881524c8efce307b459323f"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 19,
+    "issued_origins": {
+     "confirmed": 14,
+     "pred": 5
+    },
+    "consumed": 47,
+    "consumed_origins": {
+     "confirmed": 39,
+     "pred": 8
+    },
+    "plan": 59,
+    "rows": 291935
+   }
+  },
+  {
+   "job": "skew/s22rnv26",
+   "arm": "q4f6r-data",
+   "package": "skew/s22rnv26",
+   "client": "9f3230a059ee83efc87cc2db76d7ebc344d0fc29de6b9e30fab005e0e4a8dd27",
+   "samples": 64,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv26/mirror/q4f6r-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv26/package",
+   "script": {
+    "q4probe.py": "1c4237fed5768bb35d93860807ad2c3d5a20c0589daac279657425488b6a633e",
+    "serve.sh": "e9d8f34c90416cfda25a447b8e79743645a183262693819dcbe521c5a4e5bd60",
+    "gain_patch.py": "66fc10d454dc9cac0d13162ecbb4a11318f553e8b25e4658b2d12363e610c2d3",
+    "q4act.py": "2f30cb2dfe28a1dcfe65bcaad04a3f56250c6948b8bdf3a9759e192ef945193b"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 303,
+    "ready": 301,
+    "primary": 141,
+    "native": 137
+   }
+  },
+  {
+   "job": "skew/s22rnv27",
+   "arm": "q4f6r-data",
+   "package": "skew/s22rnv27",
+   "client": "3e1fe75aef369bd3a6c97693fef3815a7035ee8ba67e77b033d5f8f3e6d1941d",
+   "samples": 64,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv27/mirror/q4f6r-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv27/package",
+   "script": {
+    "q4act.py": "6e52cc921941284a5b22c1da18048c01823bf9fc75c7cb53aa1159e53e82389f",
+    "q4probe.py": "1c4237fed5768bb35d93860807ad2c3d5a20c0589daac279657425488b6a633e",
+    "serve.sh": "627a09a2463781aa82f6201e7f8f8261997153ff2ea7dc740a6f0d83e01dbe9b",
+    "gain_patch.py": "66fc10d454dc9cac0d13162ecbb4a11318f553e8b25e4658b2d12363e610c2d3"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 267,
+    "ready": 181,
+    "primary": 56,
+    "native": 171
+   }
+  },
+  {
+   "job": "skew/s22rnv28",
+   "arm": "q4f6r-data",
+   "package": "skew/s22rnv28",
+   "client": "24c8f1269eb34d185e69c1affaba5cae368847b4c83f0caa397958df25bbec90",
+   "samples": 64,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv28/mirror/q4f6r-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv28/package",
+   "script": {
+    "q4act.py": "ff0c9164404a4aa892f1a0d2eb6c83024a8ee99a40d4d3763b491f843492920f",
+    "q4probe.py": "1c4237fed5768bb35d93860807ad2c3d5a20c0589daac279657425488b6a633e",
+    "serve.sh": "e49fcab74dc405d8413fbec371ac9eaed020b8afba5cf9bffadcfcd548c405ef",
+    "gain_patch.py": "66fc10d454dc9cac0d13162ecbb4a11318f553e8b25e4658b2d12363e610c2d3"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 398,
+    "ready": 397,
+    "primary": 132,
+    "native": 221
+   }
+  },
+  {
+   "job": "skew/s22rnv29",
+   "arm": "q4f6r-data",
+   "package": "skew/s22rnv29",
+   "client": "5d5307eaea857f1214f7a6172c82da1f6a7cfea22e081336941893d3f5e949fe",
+   "samples": 64,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv29/mirror/q4f6r-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv29/package",
+   "script": {
+    "q4act.py": "ba1f51fb298d3a8fb3abe988fddc9764c9854ea41b60025c0447309be4c57054",
+    "q4probe.py": "1c4237fed5768bb35d93860807ad2c3d5a20c0589daac279657425488b6a633e",
+    "serve.sh": "39195e365b2af58f4f0239b25f6898f055a5e49fb34f0ca09dac112f15c29f6d",
+    "gain_patch.py": "66fc10d454dc9cac0d13162ecbb4a11318f553e8b25e4658b2d12363e610c2d3"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 259,
+    "ready": 259,
+    "primary": 94,
+    "native": 223
+   }
+  },
+  {
+   "job": "skew/s22rnv3",
+   "arm": "q4f6r-data",
+   "package": "skew/s22rnv3",
+   "client": "3feffb949165dfceb1605fcc9b15ccb35d1a918f9357839485c92ef2e225db2d",
+   "samples": 8,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv3/mirror/q4f6r-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv3/package",
+   "script": {
+    "q4probe.py": "6e393665886df6f1d48254ae350029b2ecf430bdb2805e244a96ee71a9d23544",
+    "serve.sh": "044545b4feca6f539052c3660ceee1b4901d3c819b2b075dbb23d4643492f650",
+    "gain_patch.py": "7004a664b5cee45bc0b5cf9387510936d7359b086b7f496368f97b13060390eb"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 5,
+    "issued_origins": {
+     "confirmed": 2,
+     "pred": 3
+    },
+    "consumed": 1,
+    "consumed_origins": {
+     "pred": 1
+    },
+    "plan": 6,
+    "rows": 495
+   }
+  },
+  {
+   "job": "skew/s22rnv30",
+   "arm": "q4f6r-data",
+   "package": "skew/s22rnv30",
+   "client": "ae8e960eb684e9e30920398f2c3e0dcef622708c0f1ba5e4b0a3593b8c5b7bec",
+   "samples": 112,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv30/mirror/q4f6r-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv30/package",
+   "script": {
+    "q4act.py": "68ecb908af6010abb3d386d0c22f0a1cee0c10999881524c8efce307b459323f",
+    "q4probe.py": "47205899a4a338a90f6631031bba4dca17373f5d04f00eea7bfa0cb0926903f9",
+    "serve.sh": "4d269789f188f20d48a4ac99fe5ea54997ab25e9306f9b75f1189266b859d5ed",
+    "gain_patch.py": "66fc10d454dc9cac0d13162ecbb4a11318f553e8b25e4658b2d12363e610c2d3"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 19,
+    "issued_origins": {
+     "confirmed": 13,
+     "pred": 6
+    },
+    "consumed": 46,
+    "consumed_origins": {
+     "pred": 9,
+     "confirmed": 37
+    },
+    "plan": 59,
+    "rows": 286729
+   }
+  },
+  {
+   "job": "skew/s22rnv31",
+   "arm": "q4f6r-data",
+   "package": "skew/s22rnv31",
+   "client": "6ad5114daacb5c4858ab1d51073244bd8f42204f43afa9baa7239a59b29b5d10",
+   "samples": 112,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv31/mirror/q4f6r-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv31/package",
+   "script": {
+    "q4act.py": "68ecb908af6010abb3d386d0c22f0a1cee0c10999881524c8efce307b459323f",
+    "q4probe.py": "47205899a4a338a90f6631031bba4dca17373f5d04f00eea7bfa0cb0926903f9",
+    "serve.sh": "968242ec780e03fcc5db08c71c307c0e051187ac110316dbb66b70671cdad787",
+    "gain_patch.py": "66fc10d454dc9cac0d13162ecbb4a11318f553e8b25e4658b2d12363e610c2d3"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 18,
+    "issued_origins": {
+     "confirmed": 14,
+     "pred": 4
+    },
+    "consumed": 45,
+    "consumed_origins": {
+     "confirmed": 39,
+     "pred": 6
+    },
+    "plan": 59,
+    "rows": 273513
+   }
+  },
+  {
+   "job": "skew/s22rnv32",
+   "arm": "q4f6r-data",
+   "package": "skew/s22rnv32",
+   "client": "f83e5def4fb9fe8401fa9fa3e7a84bf012f1f97a38a184d68ce1eb0c6493d596",
+   "samples": 112,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv32/mirror/q4f6r-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv32/package",
+   "script": {
+    "q4act.py": "68ecb908af6010abb3d386d0c22f0a1cee0c10999881524c8efce307b459323f",
+    "q4probe.py": "47205899a4a338a90f6631031bba4dca17373f5d04f00eea7bfa0cb0926903f9",
+    "serve.sh": "6f861424934dbf6f8e1616099d99995133407075e7d49f797d95f908e8fd64c1",
+    "gain_patch.py": "66fc10d454dc9cac0d13162ecbb4a11318f553e8b25e4658b2d12363e610c2d3"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 16,
+    "issued_origins": {
+     "confirmed": 10,
+     "pred": 6
+    },
+    "consumed": 44,
+    "consumed_origins": {
+     "confirmed": 36,
+     "pred": 8
+    },
+    "plan": 59,
+    "rows": 275634
+   }
+  },
+  {
+   "job": "skew/s22rnv33",
+   "arm": "q4f6r-data",
+   "package": "skew/s22rnv33",
+   "client": "a49fd17b88b0c72094d7c402d56db766e4dc6bae363d8166034f67720541d325",
+   "samples": 64,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv33/mirror/q4f6r-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv33/package",
+   "script": {
+    "q4act.py": "eb8336d14d4d7a0589e8978e0bb77db6e075e204d77724898ea6f19d247abcd8",
+    "q4probe.py": "1c4237fed5768bb35d93860807ad2c3d5a20c0589daac279657425488b6a633e",
+    "serve.sh": "9011f037f9aa787a04f2b252e76610e8c92b649436e51512ed2da738b5de4bf5",
+    "gain_patch.py": "66fc10d454dc9cac0d13162ecbb4a11318f553e8b25e4658b2d12363e610c2d3"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 287,
+    "ready": 287,
+    "primary": 104,
+    "native": 232
+   }
+  },
+  {
+   "job": "skew/s22rnv34",
+   "arm": "q4f6r-data",
+   "package": "skew/s22rnv34",
+   "client": "721b4a28a01228a90d70dd22d1329234322217039edc492d6a8f45e56aede2a2",
+   "samples": 64,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv34/mirror/q4f6r-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv34/package",
+   "script": {
+    "q4act.py": "63ae88f7173506547249f7cf6ac5c62bbca4e896f61aa7b20f99b9b082d1b613",
+    "q4probe.py": "1c4237fed5768bb35d93860807ad2c3d5a20c0589daac279657425488b6a633e",
+    "serve.sh": "a938a173d10c6a03febaba2dc071b034d3a37a6c9aea135b5f3aca58630e66d9",
+    "gain_patch.py": "66fc10d454dc9cac0d13162ecbb4a11318f553e8b25e4658b2d12363e610c2d3"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 262,
+    "ready": 261,
+    "primary": 99,
+    "native": 252
+   }
+  },
+  {
+   "job": "skew/s22rnv35",
+   "arm": "q4f6r-data",
+   "package": "skew/s22rnv35",
+   "client": "63ccf97c0cb82b79da3c9a92ce8545643db47e352fccae9491ec0f8e40203aa1",
+   "samples": 112,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv35/mirror/q4f6r-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv35/package",
+   "script": {
+    "q4act.py": "68ecb908af6010abb3d386d0c22f0a1cee0c10999881524c8efce307b459323f",
+    "q4probe.py": "47205899a4a338a90f6631031bba4dca17373f5d04f00eea7bfa0cb0926903f9",
+    "serve.sh": "3632bd0475c62166e54564717cc63cbcd6cbc1cba4e6ccd09dd6a34f2a419c01",
+    "gain_patch.py": "66fc10d454dc9cac0d13162ecbb4a11318f553e8b25e4658b2d12363e610c2d3"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 16,
+    "issued_origins": {
+     "confirmed": 11,
+     "pred": 5
+    },
+    "consumed": 45,
+    "consumed_origins": {
+     "confirmed": 40,
+     "pred": 5
+    },
+    "plan": 59,
+    "rows": 288228
+   }
+  },
+  {
+   "job": "skew/s22rnv36",
+   "arm": "q4f6r-data",
+   "package": "skew/s22rnv36",
+   "client": "a6bf32d723379722ce31661ed0d272ac9aea57fbd695b208eea51fa8e6b702d6",
+   "samples": 112,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv36/mirror/q4f6r-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv36/package",
+   "script": {
+    "q4act.py": "68ecb908af6010abb3d386d0c22f0a1cee0c10999881524c8efce307b459323f",
+    "q4probe.py": "47205899a4a338a90f6631031bba4dca17373f5d04f00eea7bfa0cb0926903f9",
+    "serve.sh": "7faefdb948a6a59c2222e56163cf728f1394b70e89508f7afeed5c46d4a80c2d",
+    "gain_patch.py": "66fc10d454dc9cac0d13162ecbb4a11318f553e8b25e4658b2d12363e610c2d3"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 21,
+    "issued_origins": {
+     "confirmed": 14,
+     "pred": 7
+    },
+    "consumed": 47,
+    "consumed_origins": {
+     "confirmed": 38,
+     "pred": 9
+    },
+    "plan": 59,
+    "rows": 282497
+   }
+  },
+  {
+   "job": "skew/s22rnv4",
+   "arm": "q4f6r-data",
+   "package": "skew/s22rnv4",
+   "client": "e48fe8d27eee75daaaf4e8830d76816eec7d5a972ba6687617175a41f6724f11",
+   "samples": 112,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv4/mirror/q4f6r-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv4/package",
+   "script": {
+    "q4probe.py": "6e393665886df6f1d48254ae350029b2ecf430bdb2805e244a96ee71a9d23544",
+    "serve.sh": "4f66d6660f95270225d471aafd2644e1a9dafa0d6a08df3cc1ee031562c9133a",
+    "gain_patch.py": "7004a664b5cee45bc0b5cf9387510936d7359b086b7f496368f97b13060390eb"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 10,
+    "issued_origins": {
+     "confirmed": 7,
+     "pred": 3
+    },
+    "consumed": 50,
+    "consumed_origins": {
+     "confirmed": 44,
+     "pred": 6
+    },
+    "plan": 59,
+    "rows": 316509
+   }
+  },
+  {
+   "job": "skew/s22rnv5",
+   "arm": "q4f6r-data",
+   "package": "skew/s22rnv5",
+   "client": "4d341b056ca73ab03884fe34883acd83db6be42f67baaa95a7727287e5f379cd",
+   "samples": 112,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv5/mirror/q4f6r-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv5/package",
+   "script": {
+    "q4probe.py": "5263efb81e2e1f740753a9497ccef8f37605620fba0c66d4f5d33325f7bc0907",
+    "serve.sh": "f971b9bae1d87d6e5c4b71b9a7182b834778ed8a77841318155f5442a04b5e47",
+    "gain_patch.py": "7004a664b5cee45bc0b5cf9387510936d7359b086b7f496368f97b13060390eb"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 9,
+    "issued_origins": {
+     "confirmed": 6,
+     "pred": 3
+    },
+    "consumed": 52,
+    "consumed_origins": {
+     "confirmed": 47,
+     "pred": 5
+    },
+    "plan": 59,
+    "rows": 291499
+   }
+  },
+  {
+   "job": "skew/s22rnv6",
+   "arm": "q4f6r-data",
+   "package": "skew/s22rnv6",
+   "client": "e10df386900f1be8f6e36b613ea36bcead35391a4a8ffa91d8ef1cbfabef5a8e",
+   "samples": 112,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv6/mirror/q4f6r-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv6/package",
+   "script": {
+    "q4probe.py": "f5fb8e85ef85c273c07fdf14ce6c0e08bccd82e58c535fdc3248214ac1204f30",
+    "serve.sh": "1a98eb50c1d433b2e83b18a348ee2e269edfc08f81e8e527564ff8f348d1120d",
+    "gain_patch.py": "7004a664b5cee45bc0b5cf9387510936d7359b086b7f496368f97b13060390eb"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 9,
+    "issued_origins": {
+     "confirmed": 7,
+     "pred": 2
+    },
+    "consumed": 51,
+    "consumed_origins": {
+     "confirmed": 47,
+     "pred": 4
+    },
+    "plan": 59,
+    "rows": 297102
+   }
+  },
+  {
+   "job": "window",
+   "arm": "q4f6a-data",
+   "package": "reduce",
+   "client": "5c97d324ac1a7df4512f9cda21ae20ff178775784250f33489758d4089a0ab0c",
+   "samples": 512,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/window/mirror/q4f6a-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/reduce/q4f6-code",
+   "script": {
+    "gain_patch.py": "d66222cbfed657f8b189194f2ad157b86afb8c9d301463062776f67abcd9662e",
+    "q4plan.py": "e650bfbdf9802c3428c3973da10fa0b6b1bf28e564d9c6b0b59c3be436714e8e",
+    "q4probe.py": "d615c7a8862812b84f0c8d7425a1c41a9244f9fcca310d93dee132f9979a6e58",
+    "serve.sh": "c8d94bda9ebc7dda02660665fc3435a3167754a768f5c2e6e702c7ff0f8ff1e8"
+   },
+   "switch": "0",
+   "policy": null
+  },
+  {
+   "job": "window",
+   "arm": "q4f6d-data",
+   "package": "window",
+   "client": "1901a9c6064d8334e826a2748a008a593a60446c6ecd42f0f08f6b3f563f80c3",
+   "samples": 512,
+   "launch": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/window/mirror/q4f6d-prefill/argv.json",
+   "source": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/recovered-20261229/79/window/q4f6-code",
+   "script": {
+    "gain_patch.py": "d66222cbfed657f8b189194f2ad157b86afb8c9d301463062776f67abcd9662e",
+    "q4plan.py": "1bbd28f923695834bafa9ec7205bbb5117b410dc13b205648e34b296d03ae527",
+    "q4probe.py": "d615c7a8862812b84f0c8d7425a1c41a9244f9fcca310d93dee132f9979a6e58",
+    "serve.sh": "cb0fed20c446b0bd455a2a65c3940de4cc8d7bd3706ced2e46592332a7346ae8"
+   },
+   "switch": "1",
+   "policy": {
+    "issued": 5,
+    "issued_origins": {
+     "demand": 5
+    },
+    "consumed": 237,
+    "consumed_origins": {
+     "demand": 237
+    },
+    "rows": 3741326,
+    "layer_records": 11000,
+    "forecast_calls": 10274,
+    "forecast_offers": 245,
+    "already_ready_offers": 245,
+    "forecast_issued": 0,
+    "kind": {
+     "predicted": 104,
+     "resident": 133
+    },
+    "used_ticket_counts": {
+     "1": 62,
+     "2": 29,
+     "3": 33,
+     "4": 83,
+     "5": 30
+    },
+    "prior_step_consumes": 237
+   }
+  }
+ ]
+}

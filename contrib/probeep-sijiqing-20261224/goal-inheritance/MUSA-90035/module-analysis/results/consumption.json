@@ -1,0 +1,155 @@
+{
+  "id": "consumption",
+  "title": "预搬的权重有多少真正进入专家计算",
+  "question": "权重发出后，专家计算用了新槽位、已有副本，还是原来的位置？",
+  "finding": "262次发起中261次就绪，实际用新槽99次。按每128行分块的最忙卡负载比较，只有58次比常驻方案更好，41次持平。",
+  "basis": "22帧×40层×8卡共7040份收发及专家计算回执。按帧和层计，新槽99次均有权重与恢复记录，另用常驻副本252次、保持原位529次。表中只列有候选评估的模式。",
+  "action": "先检查162次就绪却未采用的预搬。唯一未就绪在C32帧21第0层，新槽只能减少8块，常驻可减少9块，按时到达也不会获选。",
+  "boundary": "回执核对发送与接收签名、行数和槽位分布。分块数是负载指标，不能证明提速或跨次输出等价。",
+  "falsify": "任一层的实际槽位行数、权重或恢复记录与所选动作冲突，就不能计作已核实消费。",
+  "sources": [
+    "audit/q4-run-index-v2-20261229.json",
+    "audit/q4-whole-20261229.json",
+    "data/decisions34.csv",
+    "data/quality34.json",
+    "data/witness34.py",
+    "data/analyze34.py",
+    "code/consumption.py"
+  ],
+  "table": [
+    [
+      "并发与模式",
+      "发起",
+      "就绪",
+      "用新槽",
+      "严格占优",
+      "持平"
+    ],
+    [
+      "C1 car",
+      112,
+      112,
+      34,
+      17,
+      17
+    ],
+    [
+      "C1 local",
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      "C1 split",
+      91,
+      91,
+      38,
+      24,
+      14
+    ],
+    [
+      "C32 car",
+      32,
+      32,
+      15,
+      9,
+      6
+    ],
+    [
+      "C32 split",
+      27,
+      26,
+      12,
+      8,
+      4
+    ],
+    [
+      "合计",
+      262,
+      261,
+      99,
+      58,
+      41
+    ]
+  ],
+  "metrics": {
+    "original": 529,
+    "evaluated": 401,
+    "issued": 262,
+    "ready": 261,
+    "native": 252,
+    "primary": 99,
+    "receipts": 7040,
+    "strict": 58,
+    "tie": 41,
+    "ready_unused": 162,
+    "late": [
+      {
+        "frame": 21,
+        "layer": 0,
+        "new": 8,
+        "native": 9,
+        "eligible": false
+      }
+    ],
+    "by_scope_mode": {
+      "C1 car": {
+        "evaluated": 112,
+        "issued": 112,
+        "ready": 112,
+        "native": 67,
+        "strict": 17,
+        "tie": 17,
+        "ready_unused": 78,
+        "primary": 34,
+        "original": 11
+      },
+      "C1 split": {
+        "evaluated": 113,
+        "issued": 91,
+        "ready": 91,
+        "native": 63,
+        "strict": 24,
+        "tie": 14,
+        "ready_unused": 53,
+        "primary": 38,
+        "original": 12
+      },
+      "C1 local": {
+        "evaluated": 112,
+        "issued": 0,
+        "ready": 0,
+        "native": 90,
+        "strict": 0,
+        "tie": 0,
+        "ready_unused": 0,
+        "original": 22
+      },
+      "C32 car": {
+        "evaluated": 32,
+        "issued": 32,
+        "ready": 32,
+        "native": 14,
+        "strict": 9,
+        "tie": 6,
+        "ready_unused": 17,
+        "primary": 15,
+        "original": 3
+      },
+      "C32 split": {
+        "evaluated": 32,
+        "issued": 27,
+        "ready": 26,
+        "native": 18,
+        "strict": 8,
+        "tie": 4,
+        "ready_unused": 14,
+        "primary": 12,
+        "original": 2
+      }
+    }
+  },
+  "script": "consumption.py"
+}

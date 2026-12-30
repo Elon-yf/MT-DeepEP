@@ -1,0 +1,537 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ProbeEP｜跨层竞争的设计、实现与证据</title><style>
+*{box-sizing:border-box}body{font:17px/1.78 system-ui,sans-serif;background:#f7f9fb;margin:0;color:#172b3d}main,nav{max-width:1120px;margin:auto;padding:22px 5vw}main{background:white;border-top:4px solid #087c72;padding-bottom:5em}nav{display:flex;flex-wrap:wrap;gap:1em;font-size:15px}a{color:#046860;text-underline-offset:.23em}h1,h2,h3{line-height:1.35;letter-spacing:-.02em}h1{font-size:clamp(27px,4vw,38px)}h2{margin-top:2em;border-top:1px solid #dbe5ea;padding-top:1.1em;font-size:25px}h3{font-size:20px}h1+p{color:#486374;font-size:14px}h1+p+p{border-left:4px solid #168677;background:#eef8f5;padding:1em}strong{color:#013e42}p,li,td,code{overflow-wrap:anywhere}li{margin:.6em 0}code{background:#f0f4f6;padding:.13em .23em;font: .85em/1.6 ui-monospace,monospace}.scroll{overflow:auto}table{border-collapse:collapse;font-size:15px;width:100%;line-height:1.65}th,td{text-align:left;min-width:8em;border:1px solid #dbe5ea;padding:10px;vertical-align:top}th{background:#e8f3f0;color:#164d48}tbody tr:nth-child(even){background:#f9fafc}td:first-child{font-weight:600}h2:target{color:#087c72}@media(max-width:650px){main,nav{padding:15px}body{font-size:16px}h2{font-size:22px}}
+</style></head><body><nav><a href="#rows">改派回算</a><a href="#design">原始设计</a><a href="#source">代码依据</a><a href="#historical">各版数据</a><a href="#plan">修改顺序</a><a href="#check">最小验证</a><a href="#inventory">证据原件</a></nav><main><h1>ProbeEP的竞争应该发生在哪里？</h1>
+<p>2026年12月29日修订 · 原始设计、源码与历史运行对照</p>
+<p><strong>第一处要改的是决定每个Token去哪张卡执行的代码。</strong> Qwen3高吞吐版已经能提前搬权重，但原生规划器先选定执行卡。预测命中后，只能给已选中的位置供应权重。原设计还要求：在决定执行卡之前，把已就绪的副本、当前真实需求和下一层预测放在一起，判断换一种安排能否更早完成。</p>
+<p>旧版审计把另一路实现的队列上限当成主要问题。这个判断撤回。提高同时搬运的数量不会让一个已被排除的执行位置重新进入选择。</p>
+<h2 id="rows">一次改派到底省了什么</h2>
+<p><strong>83上Qwen3旧版的403次新副本胜出，实际执行了2,944次专家调用。按原始Top8回算，只有1行因此不再需要发到对卡。</strong> 其余2,943行仍有其他专家在对卡。403次决策中有402次没有消除任何一行发往对卡的需求。</p>
+<p>例如，日志中0号卡上的一行输入选了专家 <code>45、109、4、29、93、122、13、30</code>。按初始布局，109、93、122在1号卡。把122搬回来，另外两个仍在1号卡，这行输入还得发过去一次。另一行在1号卡，选了 <code>30、107、113、65、101、86、103、110</code>，只有30在对卡。把30搬回来才省下一次发送。</p>
+<p>这个回算以所有专家在原卡执行为参照，只数“同一Token到同一目标卡”的必要发送。它没有测链路流量，也没有与使用常驻副本的策略对比。即使发送行数不降，最忙卡的FFN也可能变快。<strong>现有结果说明计数不能代表通信收益，还不能给TTFT回退定因。</strong></p>
+<h2 id="design">原始设计和论文要求的判断</h2>
+<p>技术报告《ProbeEP Rendezvous》§§4–9要求预测先行、真实路由到达后修正剩余动作，专家放置和Token去向共同决策。§17的最小版本甚至允许只预测一个热点。关键是这个热点能不能改变方案，以及改变以后是否值得。</p>
+<p>论文v16把竞争写成两种选择。出发时刻、预测结果、已发传输、显存和可用带宽完全相同。两者都可以预搬。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>选择</th>
+<th>现在如何执行</th>
+<th>以后如何准备</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>当前层优先</td>
+<td>先排好当前层</td>
+<td>用剩余空档为下一层准备</td>
+</tr>
+<tr>
+<td>跨层竞争</td>
+<td>给下一层预留一部分资源，重新安排当前层尚未提交的执行位置</td>
+<td>看提前准备省下的等待能否覆盖当前层多花的时间</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>竞争净收益＝相对当前层优先方案，后续少花的时间－当前层多花的时间。</strong> 两边算到同一终点。先看相邻两层时，还要计入结束后仍占用资源的工作。如果空档本来就足以搬完，提前抢占当前层资源不会额外省时。已经在途的传输继续，已经提交的去向不变，主计算不等预测。</p>
+<p><strong>论文中的路由回放也把这两部分分开了。</strong> 36条请求、两张卡、每卡23对相邻层，共1,656个窗口，每个窗口假设一次可选机会。只顾当前层可避免1,041次跨卡行发送，用空档准备后为1,286次，再允许竞争为1,337次。合计新增296次里，245次来自空档，只有51次来自改变当前选择（后面少发164次，当前多发113次）。配对起点后移一层，两部分为196次和34次。这是特定机会约束下的离线计数，不能换算成毫秒或TTFT百分比。</p>
+<h3>依据到哪里为止</h3>
+<ul>
+<li>原始技术报告：<code>/home/elongao/Paper/big/doc/Benefit-Aware-Predictive-Expert-Localization-for-ProbeEP.md</code>。第204行讨论关键路径，第266行讨论可用窗口，第306行给出执行顺序，第325行解释多流水，第575行限定首版范围。这是设计假设。</li>
+<li>ProbeEP论文：<code>/home/elongao/Paper/papers/Benefit-Aware-Predictive-Expert-Localization-for-ProbeEP/ieee-draft/main.tex</code>，与v16归档正文一致。第517–546行定义比较，第565–605行给出修正与搜索，第639–641行明确区分固定方案供权重和改变方案，第1122行是上述回放拆分。回放原件：<code>/home/elongao/Paper/papers/Benefit-Aware-Predictive-Expert-Localization-for-ProbeEP/revisions/spatiotemporal-v15-YpGO2eNT/route-check.json</code>。</li>
+<li><a href="https://arxiv.org/pdf/2602.00509v2#page=7">PROBE §4.3，式8</a>支持联合安排专家与Token，并看最慢卡的计算与通信。<a href="https://arxiv.org/pdf/2603.28768v2#page=6">CRAFT §4.2.1</a>支持按不同副本预算回放各层负载变化。两者都不能证明此处实现了论文中的跨层比较，日志里的策略名也不能证明复现了CRAFT。</li>
+<li><a href="https://arxiv.org/pdf/2408.10284v1#page=4">AdapMoE §4.3</a>可参考如何跳过已有缓存的搬运，<a href="https://arxiv.org/pdf/2507.06567v3#page=7">SlimCaching §IV</a>可参考多个候选间的相互影响。这里的两方案时间差来自ProbeEP论文。下面的修改顺序是对本地源码的工程判断。</li>
+</ul>
+<h2 id="source">1. 从部署入口追到物理路由</h2>
+<p><strong>源码从哪里来。</strong> 79原运行目录 <code>/tmp/r277ab-on-2-lzyzl-2/work/r58-ep8/runtime/probeep_runtime/</code> 的取源包是 <code>/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/user-r58-source-20261204T112222Z/probeep-runtime-f4c7fa10da18ef7d.tar.gz</code>。它提供原生运行时，没有后来添加的EP2适配层。原生的观察、规划、标定、放置和传输函数已与私人副本逐函数比对，不能据此说整包相同。</p>
+<p>私人副本：<code>/home/elongao/Paper/big/reproduction-worktrees/probeep-r277ab-qwen-20261204</code>。下表相对路径以此为准。8个关键文件与第3节本地分支快照逐字节一致。打包和挂接入口在 <code>/home/elongao/.codex/skills/probeep-qwen-ep2/scripts</code> 的 <code>ep2_package.py:25,297</code>、<code>native_baseline.py:46–76</code> 和 <code>native/bf16_worker.py:140</code>。这些证据确定代码路径，不代表22当前有服务加载它。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>顺序</th>
+<th>Qwen3高吞吐EP2源码</th>
+<th>对判断的影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 提前预测</td>
+<td><code>adapter/ep2_predict.py:40–60</code> 的 <code>local_candidates</code>；<code>adapter/ep2_sidecar.py:294,340,413–456</code></td>
+<td>按远端专家的预测调用数排序。队列可接续发送，当前每个目的端至多一笔预搬在途。单个专家的调用数看不出哪些Token还要访问同卡其他专家。</td>
+</tr>
+<tr>
+<td>② 观测真实需求</td>
+<td><code>adapter/ep2_attach.py:145–170</code> 的 <code>Batch.placement</code></td>
+<td>交换真实计数与就绪信息，但交给原生规划器的是计数。共享就绪表留到规划结束后使用。</td>
+</tr>
+<tr>
+<td>③ 确定执行卡</td>
+<td><code>probeep_runtime/musa_prefill.py:315–351</code> 的 <code>prepare_placement</code></td>
+<td>第320行筛选迁移，只查询正式缓存中的驻留状态。没有获准的副本就返回原卡。有获准项才准备槽位并写入 <code>routed</code>。预搬暂存区的就绪状态不参与这次筛选。</td>
+</tr>
+<tr>
+<td>④ 使用已有预搬</td>
+<td><code>adapter/ep2_sidecar.py:143–150,220–233,570–584</code> 的 <code>split_transfers / promote / adopt</code></td>
+<td>只从原计划已要求的搬运中找匹配项。没有对应目的卡和专家，就不能新增去向。</td>
+</tr>
+<tr>
+<td>⑤ 仲裁发送</td>
+<td><code>adapter/ep2_attach.py:174</code> → <code>adapter/ep2_sidecar.py:125–131,469–503</code></td>
+<td>比较待发首项和原生最大行数，平局优先真实需求。这里决定谁先发，返回的执行计划不变。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>可以直接检验的反例：</strong> 原生按冷搬成本否决某副本，而同一专家在该目的卡的暂存区已经就绪。如果原生返回空计划，后面的 <code>adopt</code> 会直接返回。即使预搬早到了，也没有机会用它重选执行卡。该分支可以从源码确定；这种情况在实机出现多少次，尚无同版本统计。</p>
+<h3>其他入口不能当作同一条调用链</h3>
+<p>83旧版由 <code>adapter/sglang_placement.py:81–145</code> 调用 <code>resident_placement.py:77–93</code> 和 <code>competition.py:99–154</code>，在原卡、常驻副本和已就绪的新副本中选择当前动作。它确实能改派，不能据此断言高吞吐版也用同一判断。<code>async_hotspots.py</code> 的通用管理器也不能替代高吞吐版的 <code>Sidecar</code>。以下仅作组件索引。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>代码位置</th>
+<th>源码中实际做了什么</th>
+<th>当前边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>预测器</td>
+<td><code>probeep_runtime/qwen_learned_bridge.py:1-21,40-99</code>；<code>adapter/ep2_predict.py</code></td>
+<td>从相邻层残差推断下一层 Top-8，使用专用 worker/stream</td>
+<td>是 Qwen3-30B-A3B 几何和权重契约；不是 Qwen4 通用预测器</td>
+</tr>
+<tr>
+<td>物理槽位/副本</td>
+<td><code>probeep_runtime/replica_cache.py:35-215</code></td>
+<td>维护 home/replica slots、placement commit/freeze、ready route map</td>
+<td>物理放置基础存在；收益依赖真实 dispatch/FFN/Combine 路径</td>
+</tr>
+<tr>
+<td>跨机规划</td>
+<td><code>probeep_runtime/expert_migration.py:646-812</code></td>
+<td>lag-1 异步 D2H、side stream、非阻塞 poll，复用上一轮 committed placement</td>
+<td>是上一轮计划复用，不是当前层实时最优规划；受预算、slot、admission、layer limit 限制</td>
+</tr>
+<tr>
+<td>FFN/DeepEP 接入</td>
+<td><code>probeep_runtime/sglang_plugin.py:186-205,261-339</code></td>
+<td>在官方 DeepEP 后接 ProbeEP 的 FFN/packed W13 hook</td>
+<td>官方 DeepEP 仍拥有 dispatch、slot、combine 和通信；ProbeEP 并未接管完整数据面</td>
+</tr>
+<tr>
+<td>消费前校验</td>
+<td><code>adapter/predicted_batch.py:222-290</code></td>
+<td>校验预测、消费者 fence、提交状态和实际 FFN slot rows</td>
+<td>有单批次/单目标层的配对证明，不等于全模型逐层闭环</td>
+</tr>
+<tr>
+<td>逐层 trace</td>
+<td><code>probeep_runtime/sglang_deferred_trace.py:16-107</code></td>
+<td>可选诊断目录、真实 MoE manifest、延迟回收</td>
+<td>代码明确“不加 wait”；这是诊断路径，不能直接当性能路径</td>
+</tr>
+<tr>
+<td>运行时 arm/skew</td>
+<td><code>probeep_runtime/benchmark_toggle.py:12,27-29,227-377</code></td>
+<td>环境变量控制 arm、skew、admission、capture</td>
+<td>这些是控制状态；必须有 rank ACK、服务日志和实际 route 证据才能证明命中</td>
+</tr>
+<tr>
+<td>逐层预测审计</td>
+<td><code>scripts/audit_qwen_layers.py:13-16,27-46,68-149</code></td>
+<td>检查 1–47 层、每请求×层×rank、live/archived Top-8</td>
+<td>只证明预测/坐标一致性；源码明确不做 speculative copy 或 timing claim</td>
+</tr>
+<tr>
+<td>运行时审计</td>
+<td><code>scripts/audit_qwen_run.py:32-45,70-110,126-169</code></td>
+<td>检查 arm、ticket、跨 rank candidate/competition、transfer/consumed/timeline</td>
+<td>能证明运行链条是否命中，不能单独证明 TTFT 收益</td>
+</tr>
+<tr>
+<td>专家阶段审计</td>
+<td><code>scripts/audit_qwen_expert_stages.py:1-82</code></td>
+<td>检查 dispatch、FFN、combine、物理 FFN 和重建误差</td>
+<td>只读采样阶段证据，不是端到端性能证据</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="historical">2. 历史数据：可以直接使用什么</h2>
+<h3>2.1 Qwen3 真实 GPU 历史记录</h3>
+<p>主证据：</p>
+<p><code>/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/validated-results-20261209/results.json</code></p>
+<p>环境是固定 83 双卡、TP2/EP2、Qwen3-30B-A3B BF16、47层、36条请求。它能直接支持“当时开启组出现回退且未通过等价门”的结论：</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">预测关</th>
+<th style="text-align: right;">预测开</th>
+<th style="text-align: right;">开−关</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TTFT P50</td>
+<td style="text-align: right;">4275.04 ms</td>
+<td style="text-align: right;">5194.77 ms</td>
+<td style="text-align: right;">+21.51%</td>
+</tr>
+<tr>
+<td>TTFT P95</td>
+<td style="text-align: right;">4607.31 ms</td>
+<td style="text-align: right;">5667.45 ms</td>
+<td style="text-align: right;">+23.01%</td>
+</tr>
+<tr>
+<td>首 Token 序列等价</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">33/36</td>
+<td style="text-align: right;">未通过</td>
+</tr>
+<tr>
+<td>全层影子 Top-8</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">221866/266208 = 83.343%</td>
+<td style="text-align: right;">预测质量诊断</td>
+</tr>
+<tr>
+<td>CPU 冻结回放</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">221889/266208 = 83.352%</td>
+<td style="text-align: right;">与 GPU 影子接近</td>
+</tr>
+<tr>
+<td>预测票据</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">853</td>
+<td style="text-align: right;">运行时拆账</td>
+</tr>
+<tr>
+<td>对应真实目标</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">835/853 = 97.89%</td>
+<td style="text-align: right;">命中目标的票据</td>
+</tr>
+<tr>
+<td>实际预测副本消费</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">403/853 = 47.25%</td>
+<td style="text-align: right;">竞争胜出并执行 FFN</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>原始记录复核。</strong> 从83的 <code>/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/private83-gpu/qwen-depth-trace-on-01-files/gpu-out/qwen-depth-trace-on-01/server.log</code> 解析3,384条记录，按批次和目标层配成1,692个双卡窗口。853次提交在评分时均已就绪。18次未匹配真实需求，835次匹配中403次选择新副本、300次选择常驻副本、132次保留原卡。432次当下未选用不能解释为搬晚，也不能保证后来一定没用。</p>
+<p><strong>首页回算方法。</strong> <code>adapter/batch_evidence.py:92</code> 保存实际Top8；<code>adapter/sglang_placement.py:96–145</code> 只在目的卡上把选中的专家转到本地。按每卡64个原生专家恢复原卡映射，在目的卡实际Top8中选出包含该专家的行，逐决策核对选中行数与实际FFN行数相同，再数其余七个专家中还有几个属于对卡。剩余0个、1个、至少2个的行分别为1、58、2,885。与 <code>musa_prefill.py:397–402</code> 和DeepEP的 <code>deep_ep/buffer.py:330–337</code> 按Token与目的卡标记发送的接口一致。逐决策计数、两类样例及来源哈希：<code>/home/elongao/.codex/reviews/probeep-full-audit-20261228/mechanism-evidence-20261229.json</code>。</p>
+<p>证据说明：</p>
+<ul>
+<li><code>/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/19-qwen-effective-data-report-20261209.md</code></li>
+<li><code>/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/validated-results-20261209/experiment-index.csv</code></li>
+<li><code>/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/validated-results-20261209/evidence-manifest.json</code></li>
+</ul>
+<h3>2.2 Qwen3 32并发历史服务</h3>
+<p>主证据目录：</p>
+<p><code>/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/attempt-16/qwen-live29-83-predicted-competition-16</code></p>
+<p>该轮是 Qwen3-30B-A3B BF16、83 GPU0/1、32并发、4096输入/1024输出。正式服务原件的字段名是<code>ttft_ms</code>：预测开组原始值为588419.93/1085960.47 ms，换算为588.42/1085.96秒；历史基线约565.99/1043.98秒，输出整串仅1/32一致。它可作为“曾有严重回退/等价性问题”的历史证据，不能用作当前 Qwen4 结论。</p>
+<h3>2.3 Qwen4 历史回放</h3>
+<p>主报告：</p>
+<p><code>/home/elongao/.codex/reviews/mt-deepep-sijiqing-sync-20261224/qwen4-replay-evidence-20261224.md</code></p>
+<p>日志审计：</p>
+<p><code>/home/elongao/.codex/reviews/mt-deepep-sijiqing-sync-20261224/qwen4-replay-log-audit-20261224.md</code></p>
+<p>可读到的历史记录：</p>
+<ul>
+<li><code>s21n0v2/q4f6n-data</code>：515条记录（512条计时、3条检查），TTFT 平均16791.25 ms，P50 9621.68 ms；8 rank q4clock 384条，FFN 15360条。</li>
+<li><code>s22rnv16/q4f6r-data</code>：114条记录（112条计时、2条检查），TTFT 平均15589.50 ms，P50 11339.68 ms；q4clock 96条，FFN 3840条；<code>steps.jsonl</code> 61步，其中59步有 plan、9次 issued、49次 consumed，出现 <code>pred</code> 字段。</li>
+</ul>
+<p><strong>已找回对应启动包。</strong> 79的 <code>s22rnv16</code> 是诊断任务名，不能把它当作22号机器。其 <code>package/q4probe.py</code> 等4份脚本与准入清单的哈希一致，<code>steps.jsonl</code> 和两轮客户端文件与回放归档对应文件逐字节一致。下表仅解释执行行为，不以不同样本的延迟计算增益。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>79历史运行</th>
+<th>可查的启动配置</th>
+<th>实际证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>s21n0v2</td>
+<td><code>package/serve.sh:49,62,72</code>，EPLB和ProbeEP都关</td>
+<td>不是只关ProbeEP的对照</td>
+</tr>
+<tr>
+<td>s22rnv16</td>
+<td><code>package/serve.sh:36–37,71</code>，EPLB为deepseek_vec，24个冗余位、手动重排一次，ProbeEP开</td>
+<td>8个Rank记录第3层锚点，第4层选择第7–12层中的一层。61步中59步有计划，9次新发，49次使用中7次对应当步新发、42次复用先前副本</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>package/q4probe.py:76–138,230,263,326</code> 用256行分块估计峰值，未缓存时扣一块，再按真实Top8核对改派。这不是每一层当前与下一层的时间比较。另一个本地副本 <code>/home/elongao/.codex/reviews/mt-deepep-sijiqing-sync-20261224/private-p0-v1/q4f6-code/q4probe.py:240,384,462</code> 有后台选择逻辑，不能替代该次部署包。其他日志里的deepseek_temporal和缺失配置警告也不移入这轮解释。</p>
+<h3>2.4 DeepSeek 历史逐层预测</h3>
+<p>DeepSeek 逐层预测结果存在于：</p>
+<p><code>/home/elongao/Paper/big/reproduction-worktrees/promoe/reproduction/evidence/promoe-predictor-learned-online01-deepseek-full-20261123/unpacked/promoe-predictor-learned-online01-deepseek/output/results/</code>（其下 <code>request-*.json</code>）</p>
+<p>这些 JSON 含 <code>metrics[{source_layer,target_layer,hits,slots,tokens,accuracy}]</code>，能支持逐层预测命中率分析；但现有盘点还没有把它们和正式同负载端到端 A/B 绑定，因此不能直接与 Qwen3 或 Qwen4 做性能百分比比较。</p>
+<h2 id="identity">3. 79、83、22 与镜像/分支状态</h2>
+<h3>3.1 本地可复用的源代码与交接快照</h3>
+<ul>
+<li>ProbeEP 源码快照：<code>/home/elongao/param_test/MT-DeepEP-fork-sync-20261224-a/contrib/probeep-sijiqing-20261224/sources/probeep-r277ab-qwen-20261204</code></li>
+<li>MT-DeepEP 上游快照：同目录 <code>sources/MT-DeepEP-upstream/</code>，提交 <code>ca030a01450309bc4345ade8d143596e853f6068</code></li>
+<li>fork worktree：<code>/home/elongao/param_test/MT-DeepEP-fork-sync-20261224-a</code></li>
+<li>分支：<code>probeep/sijiqing-sync-20261224</code></li>
+<li>当前提交：<code>8e5df58a1805666f5693e6d40aa8340babd167e4</code></li>
+<li>历史讨论入口：<code>https://github.com/yingzhou-bjtu/MT-DeepEP/pull/1</code>。本次源码结论以列明的本地文件为准，未把PR、79归档和私人适配版视为同一版本。</li>
+</ul>
+<p>该目录是源码/文档快照，不是运行数据归档；模型、权重、凭据、容器层和运行日志没有提交到分支。</p>
+<h3>3.2 22 镜像</h3>
+<p>历史实时核验记录：</p>
+<p><code>/home/elongao/param_test/MT-DeepEP-fork-sync-20261224-a/contrib/probeep-sijiqing-20261224/evidence/image-transfer-live-20261224.md</code></p>
+<p>固定镜像 ID 为 <code>sha256:c7a6ba7357fcfa12b30a3e7b78d17d739d30d3115591bff2d10276e99b208732</code>，22上存在，Docker报告大小约39.78GB，55层；当时只读核验，没有停止或重启容器。</p>
+<h3>3.3 当前会话连接边界</h3>
+<p>上次会话检查（2026-12-28 17:03，使用 <code>sijiqing --status 79/83/22</code> 只读核验）返回：22 为 <code>shell-detected</code>，79/83 控制会话为 <code>starting</code> 且未选择目标。因此本报告不把历史22核验冒充为本轮新鲜远端读取；当前报告依赖本地已同步证据。恢复远端读取后只做只读核对，不重复启动实验。</p>
+<h2 id="status">4. 三条路径各能证明什么</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>对象</th>
+<th>已确认</th>
+<th>还不能下的结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen3旧版，83实机</td>
+<td>新副本确实被FFN消费，单专家改派很少消除整行发送。历史首Token仅33/36一致</td>
+<td>不能把回退归因于预测错误或队列深度，不能据此否定完整机制</td>
+</tr>
+<tr>
+<td>Qwen3高吞吐版，源码</td>
+<td>已有逐层异步预测、早发、真实计数交换、匹配后复用</td>
+<td>预测未进入当前放置准入，不能用旧版403次消费证明此路径实机收益</td>
+</tr>
+<tr>
+<td>Qwen4，79诊断</td>
+<td>固定层策略有实际发起和复用，找到了对应启动包</td>
+<td>不属于逐层联合方案。对照同时改变EPLB和负载，不能单独归因</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="plan">5. 按什么顺序改</h2>
+<ol>
+<li><strong>先把评估和生效拆开。</strong> 在私人副本的 <code>Batch.placement</code> 取得共享就绪状态后，让它在 <code>select_critical_migrations</code> 过滤之前进入候选。原卡、正式常驻、可安全使用的暂存副本、新搬运都要能参选。计入暂存转正式槽位的真实开销。先生成两个不改缓存和路由的备选计划，最后只生效一次。直接提前调用 <code>compete()</code> 或运行两次有副作用的原生函数都不行。</li>
+<li><strong>给评分保留每行共享关系。</strong> 以真实Top8和源卡为准，保留或压缩表示每行还需访问的卡，候选包含能共同消掉一次发送的小组合。算完改派后重算最忙卡负载、Dispatch和Combine。可能只改善计算，也可能只省通信，最终按同一终点时间选，不把行数直接当时间。</li>
+<li><strong>再做跨层比较。</strong> 两方案共用显存、链路、已发传输和截止时间。真实路由到来时只重排未发、未提交部分。超时走原生，不引入主计算等待。原报告包含Token预发；它必须等真实激活就绪，有安全窗口才发，还要实现失配恢复与唯一合并。首步只改放置，不能据此宣称完整设计已实现。</li>
+</ol>
+<h2 id="check">6. 最小验证：什么结果能说明改对了</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>用同一输入验证</th>
+<th>通过条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一个预搬副本已就绪，按冷搬价格会被拒，计入实际转槽成本后值得用</td>
+<td>新版能改变物理执行卡，旧版不能。过期或未就绪时不得误用。逻辑Top8、权重和每个调用唯一性不变</td>
+</tr>
+<tr>
+<td>同一行还剩两个远端专家，或只剩一个</td>
+<td>前者只搬一个不能记为省去整行；最后一个移走才计一次。同步核对最忙卡负载</td>
+</tr>
+<tr>
+<td>空档足够，或本层与下层确实冲突</td>
+<td>空档足够时竞争没有额外收益。冲突时只在后续节省超过当前代价及时间余量时改变计划，已发工作保持一致</td>
+</tr>
+<tr>
+<td>以上通过后，在同一模型、同初态、相同请求对照</td>
+<td>分别记录只看当前、空档预搬、允许竞争。核对各卡真实路由、实际消费与输出，再分列整层、全部层和客户端TTFT。当前尚无该结论</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="inventory">7. 数据证据登记：路径、身份、真实性与可用边界</h2>
+<p>下面登记的是本报告实际使用的原件或本地同步副本。<code>真实性</code>表示文件是否能由原始记录、哈希或只读同步关系复核；它不表示该数据已经满足同负载 A/B 性能合同。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>数据/证据</th>
+<th>绝对路径</th>
+<th>主机/容器/代码身份</th>
+<th>类型与真实性</th>
+<th>可以支持</th>
+<th>不能支持</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen3 结果汇总</td>
+<td><code>/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/validated-results-20261209/results.json</code></td>
+<td>83，worker35083；同一历史 campaign 的 SGLang 原件；精确镜像摘要未随该文件保存</td>
+<td>本地同步 JSON，和证据清单同目录，真实性可复核</td>
+<td>Qwen3 36 请求的 OFF/ON TTFT、等价性、预测票据拆账</td>
+<td>不能补出镜像 digest、源码 commit，不能外推 Qwen4</td>
+</tr>
+<tr>
+<td>Qwen3 实验分类</td>
+<td><code>/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/validated-results-20261209/experiment-index.csv</code></td>
+<td>同上；合同、样本数和有效性标签写在原件</td>
+<td>本地分类索引</td>
+<td>哪些是基线、回退、诊断或不可比实验</td>
+<td>不能替代原始服务日志</td>
+</tr>
+<tr>
+<td>Qwen3 32 并发服务结果</td>
+<td><code>/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/attempt-16/qwen-live29-83-predicted-competition-16/service-result.json</code></td>
+<td>83/worker35083（由上级 <code>bench-status-6d29a02fe9ee416e.json</code> 的 host/target 字段确认）；代码目录 <code>/src/qwen-live29-83-predicted-competition-16</code>；SGLang runtime version <code>0.0.0.dev12902+ge24de6d29.d20260717</code>；Python <code>/root/.virtualenvs/sglang-default/bin/python</code>；容器/镜像 digest 未记录</td>
+<td>32 请求服务原件，<code>success=true</code>，并由 bench-status 关联到同一作业</td>
+<td>这轮的 TTFT/TPOT/E2E、请求合同和完成数</td>
+<td>不能作为当前 Qwen4 或正式 ProbeEP gain；该轮输出等价性历史上未通过</td>
+</tr>
+<tr>
+<td>Qwen3 启动合同</td>
+<td><code>/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/attempt-16/qwen-live29-83-predicted-competition-16/server-launch.json</code>、<code>server-info.json</code>、<code>model-info.json</code></td>
+<td>83/worker35083；Qwen3MoeForCausalLM；TP2/EP2、DeepEP、BF16；runtime version 同上；<code>enable_eplb=false</code>；<code>current_arm=learned_live_load</code>、<code>competition_policy=craft</code></td>
+<td>启动参数和服务状态原件</td>
+<td>该轮真实使能的模型/并行/后端/开关</td>
+<td>不能证明所有 ProbeEP 子开关都开启，也不能补齐镜像 digest</td>
+</tr>
+<tr>
+<td>Qwen3 运行时事件</td>
+<td><code>/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/attempt-16/bench-status-deb1e43e8220bf23.json</code>及同目录 <code>bench-archive-part-*.json</code></td>
+<td>host=worker35083，target=83，服务 session 原件</td>
+<td>运行时回执；包含 <code>decision=e122-&gt;r0</code>、<code>planned_rows=37</code>、<code>observed_rows=37</code>、rank 0/1 记录</td>
+<td>证明一部分实际 layer decision/FFN rows 事件可见</td>
+<td>该回执本身不是全层、多候选、跨机完整闭环</td>
+</tr>
+<tr>
+<td>83旧版Top8与决策</td>
+<td><code>/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/private83-gpu/qwen-depth-trace-on-01-files/gpu-out/qwen-depth-trace-on-01/server.log</code></td>
+<td>83，EP2，BF16，双卡成对</td>
+<td>从3,384条未截断事件复核</td>
+<td>新旧副本、实际消费和行发送回算</td>
+<td>不是高吞吐版运行证明</td>
+</tr>
+<tr>
+<td>79的Qwen4诊断运行</td>
+<td><code>/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv16</code> 下的 <code>admitted.json</code>、<code>container.json</code>、<code>campaign-owner.json</code>、<code>package/</code>、<code>mirror/q4f6r-prefill/run.log</code>、<code>mirror/q4f6r-data/steps.jsonl</code></td>
+<td>79，yf-q4f6-20261221，容器78053d774256，SGLang修订f6ade2cfd5319390b8d892863ebfb0ebfb37a5f5，镜像摘要sha256:01ae69bcd4357ad9d3561a9bbd8fd0fcfc2a7640a19fecba8b3fd48c149bd86b</td>
+<td>启动脚本与清单匹配，日志和回放同源</td>
+<td>真实固定层策略和复用</td>
+<td>不支持逐层策略或同负载时间收益</td>
+</tr>
+<tr>
+<td>79的Qwen4另一组</td>
+<td><code>/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s21n0v2/package/serve.sh</code></td>
+<td>相同容器和镜像，配置不同</td>
+<td>对应归档客户端记录</td>
+<td>还原两个开关</td>
+<td>不是EPLB单开</td>
+</tr>
+<tr>
+<td>Qwen4 原始归档</td>
+<td><code>/home/elongao/.codex/reviews/mt-deepep-sijiqing-sync-20261224/replay-local/s21n0v2-q4f6n-data.tar.gz</code>、<code>s22rnv16-q4f6r-data.tar.gz</code></td>
+<td>NFS原件来自79侧读回；归档SHA256分别为 <code>5b1516...e7aaf</code>、<code>2b04e9...18786</code></td>
+<td>原始压缩包，已做大小和哈希核验</td>
+<td>可重新检查逐rank q4clock、FFN和<code>s22</code>的<code>steps.jsonl</code></td>
+<td>不含完整镜像/代码身份，也不是同负载正式实验</td>
+</tr>
+<tr>
+<td>DeepSeek逐层预测</td>
+<td><code>/home/elongao/Paper/big/reproduction-worktrees/promoe/reproduction/evidence/promoe-predictor-learned-online01-deepseek-full-20261123/unpacked/promoe-predictor-learned-online01-deepseek/output/results/</code>（其下 <code>request-*.json</code>）</td>
+<td>主机、容器、镜像、代码提交和同负载服务命令未在这组JSON中闭合</td>
+<td>本地逐请求JSON，字段结构可读</td>
+<td><code>source_layer→target_layer</code> 的 hits/slots/tokens/accuracy</td>
+<td>不能直接与Qwen3/Qwen4拼成性能百分比，也不能证明当前ProbeEP实现</td>
+</tr>
+<tr>
+<td>ProbeEP源码快照</td>
+<td><code>/home/elongao/param_test/MT-DeepEP-fork-sync-20261224-a/contrib/probeep-sijiqing-20261224/sources/probeep-r277ab-qwen-20261204</code></td>
+<td>本地快照名 <code>r277ab-qwen-20261204</code>；fork worktree提交 <code>8e5df58a1805666f5693e6d40aa8340babd167e4</code>；上游快照 <code>ca030a...</code>；79原运行源归档 <code>user-r58-source-20261204T112222Z</code></td>
+<td>源码/文档快照，不含模型、凭据、容器层、运行日志</td>
+<td>代码是否存在、函数边界、环境变量门控</td>
+<td>不能代替某一轮服务已加载该源码的运行证据</td>
+</tr>
+<tr>
+<td>22镜像交接</td>
+<td><code>/home/elongao/param_test/MT-DeepEP-fork-sync-20261224-a/contrib/probeep-sijiqing-20261224/evidence/image-transfer-live-20261224.md</code></td>
+<td>22/worker31022；镜像ID <code>sha256:c7a6...8732</code>，约39.78GB，55层</td>
+<td>22只读Docker核验记录</td>
+<td>镜像存在且当时未停止容器</td>
+<td>不能证明当前会话仍在运行，也不能证明该镜像含Qwen4 ProbeEP闭环</td>
+</tr>
+<tr>
+<td>12月28日会话只读状态</td>
+<td><code>/home/elongao/.codex/reviews/probeep-full-audit-20261228/current-session-readonly-status-20261228.json</code></td>
+<td>本机控制会话：79/83为<code>starting</code>且未选定目标；22为<code>shell-detected</code>，身份回执分别在<code>/run/user/1000/sijiqing-connect*/</code></td>
+<td>本机状态文件与控制套接字核验</td>
+<td>证明本轮没有执行新实验，且没有可直接读取的79/83新鲜远端目标</td>
+<td>不证明服务进程、容器镜像或代码已在远端当前会话加载</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>读表规则</strong>：只有同时具备“原始运行合同+主机身份+实际事件+同负载对照”的记录，才可进入正式性能结论。仅有字段、计划、回放或源码的记录进入诊断/待验证区。</p>
+<h2 id="enablement">8. 功能使能矩阵：源码、配置与运行证据分开看</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>源码是否存在</th>
+<th>主要使能门</th>
+<th>本地运行证据</th>
+<th>当前判定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen3旧版</td>
+<td>见第1节其他入口</td>
+<td>预测策略、就绪状态、真实选择</td>
+<td>新副本403次，常驻923次，原卡366次</td>
+<td>证实改派和消费，不证明全方案</td>
+</tr>
+<tr>
+<td>高吞吐异步预测和早发</td>
+<td>ep2_predict、Sidecar.begin、_continue</td>
+<td>挂接后按模式启动</td>
+<td>找到代码，不用83旧版记录代替</td>
+<td>同版本动作及时间待验</td>
+</tr>
+<tr>
+<td>真实路由与竞争</td>
+<td>Batch.placement、Sidecar.compete</td>
+<td>真实统计，预搬和消费模式共享仲裁</td>
+<td>先确定去向，后仲裁</td>
+<td>尚缺提交前联合比较</td>
+</tr>
+<tr>
+<td>槽位与就绪</td>
+<td>Landing.promote、Sidecar.adopt</td>
+<td>只有消费模式可替换匹配的原计划搬运</td>
+<td>检查版本和完成事件</td>
+<td>不能仅凭权重就绪断言有FFN收益</td>
+</tr>
+<tr>
+<td>Qwen4</td>
+<td>见第2.3节</td>
+<td>固定锚点和目标范围</td>
+<td>61步记录已对齐</td>
+<td>仅诊断</td>
+</tr>
+<tr>
+<td>逐层追踪</td>
+<td><code>sglang_deferred_trace.py:16-107</code>、<code>scripts/audit_qwen_layers.py:13-149</code>、<code>audit_qwen_run.py</code></td>
+<td><code>PROBEEP_NORMAL_LAYER_DUMP_DEFERRED=1</code>及诊断目录；<code>audit_qwen_layers</code>固定1–47层</td>
+<td>Qwen3 full47 shadow/CPU replay和trace-on原件存在</td>
+<td>逐层诊断可用；脚本明确不作 speculative copy/timing claim</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="evidence">9. 可复核索引</h2>
+<p>本报告引用的核心原件和源码锚点已登记到：</p>
+<p><code>/home/elongao/.codex/reviews/probeep-full-audit-20261228/evidence-index-20261228.json</code></p>
+<p>相关实验根目录的只读规模与文件类型统计登记到：</p>
+<p><code>/home/elongao/.codex/reviews/probeep-full-audit-20261228/root-catalog-20261228.json</code></p>
+<p>索引只读记录文件存在性、大小、SHA-256（目录则记录文件计数和样例）、数据身份、用途以及关键源码匹配行。它用于复核“报告引用的是什么原件”，不把哈希本身当成运行收益证据。</p>
+<p>逐对象的路径、主机、容器/镜像、代码版本、真实性和可用边界闭合情况另见：<code>/home/elongao/.codex/reviews/probeep-full-audit-20261228/provenance-closure-matrix-20261228.json</code>。矩阵对每个对象的主机、容器/镜像、代码版本和真实性分别标注<code>closed</code>、<code>partial</code>、<code>missing</code>或<code>not_applicable</code>；“partial/missing”是证据边界，不是对数据内容的否定。</p>
+<p>对原件中的主机、容器、镜像digest、runtime版本、代码commit和启动命令字段还做了只读存在性扫描：</p>
+<p><code>/home/elongao/.codex/reviews/probeep-full-audit-20261228/provenance-scan-20261228.json</code></p>
+<p>扫描结果保留“字段存在”与“字段缺失”的区别；没有找到的镜像digest、容器ID或代码commit不做推断。</p>
+<p>特别是DeepSeek目录中的<code>source_api_commit</code>、<code>model_revision</code>等是数据集或环境元数据字段；本报告不把它们等同于承载该性能结果的容器、服务代码或运行命令身份。</p>
+<p><strong>12月29日补充索引</strong>：<code>/home/elongao/.codex/reviews/probeep-full-audit-20261228/mechanism-evidence-20261229.json</code>。12月28日索引描述当时已查范围，Qwen4身份和源码关系以本次补充为准。本次未检查远端实时服务，未修改实验源码或正式腾讯文档。</p></main></body></html>
