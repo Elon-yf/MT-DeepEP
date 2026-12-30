@@ -24,8 +24,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 6346,
-      "sha256": "0faba14a2afe003a7e4404f163edb374dd271bcd6c74eef59206f50a259793ec"
+      "bytes": 6737,
+      "sha256": "92d3519bc931c7f12ddd5e673e167a86b65a53d5e7695bcaaab6c31244086a6e"
     },
     {
       "path": "UPPER_BOUND_REFERENCE_MAP.md",
@@ -774,8 +774,8 @@
     },
     {
       "path": "goal-inheritance/MUSA-90035/verified-20261230/README.md",
-      "bytes": 3654,
-      "sha256": "9253567c8e4581e979c72f7f30dbc2efdf970bf8d90172d3ce69a526a2182546"
+      "bytes": 4205,
+      "sha256": "c133c5c2df2dc1718c0080508a4891d4d38daa47e1c2dd666aa943ae957e15ba"
     },
     {
       "path": "goal-inheritance/MUSA-90035/verified-20261230/actions-smoke.log",
@@ -934,13 +934,13 @@
     },
     {
       "path": "goal-inheritance/MUSA-90035/verified-20261230/推导.md",
-      "bytes": 37312,
-      "sha256": "92f09d1c0c524a9e007bb4546b3f5cdce88ac0c2ee3320bf83b48600f41d61da"
+      "bytes": 40948,
+      "sha256": "366f43afcb69d7ea46e5a0109c3c00a5398cab2b20ec6d2c1003e31eadec6dbf"
     },
     {
       "path": "goal-inheritance/MUSA-90035/verified-20261230/核心表.md",
-      "bytes": 7032,
-      "sha256": "bebe33f1409003645f252f9ff02bed9165ecebb31b5f1e4f5271a4ce063556fc"
+      "bytes": 3294,
+      "sha256": "339bab7f5cf8f91cd19e9e4092b794397d96be363955c076569c27fb802aa222"
     },
     {
       "path": "goal-inheritance/MUSA-90035/versions.md",
@@ -1393,11 +1393,6 @@
       "sha256": "05892d0dbb5840548e5dd96105fdf989e2c980af5546331b5568afa46adbd2d8"
     },
     {
-      "path": "goal-inheritance/full-audit-20261228/recovered-20261229/79/dual/q4f6-code/q4_pr1_cpu.cpython-310-x86_64-linux-gnu.so",
-      "bytes": 361520,
-      "sha256": "b0e519f6890152fc6ba82794484174a5772ccb320eefe9c29209e529c8fc796d"
-    },
-    {
       "path": "goal-inheritance/full-audit-20261228/recovered-20261229/79/dual/q4f6-code/q4calibrate.py",
       "bytes": 5644,
       "sha256": "1c39e3676f56ac81b81d3c658c26202846fdc4ab08fb729c6131517e47626eb2"
@@ -1568,11 +1563,6 @@
       "sha256": "05892d0dbb5840548e5dd96105fdf989e2c980af5546331b5568afa46adbd2d8"
     },
     {
-      "path": "goal-inheritance/full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/q4_pr1_cpu.cpython-310-x86_64-linux-gnu.so",
-      "bytes": 361520,
-      "sha256": "b0e519f6890152fc6ba82794484174a5772ccb320eefe9c29209e529c8fc796d"
-    },
-    {
       "path": "goal-inheritance/full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/q4calibrate.py",
       "bytes": 5644,
       "sha256": "1c39e3676f56ac81b81d3c658c26202846fdc4ab08fb729c6131517e47626eb2"
@@ -1736,11 +1726,6 @@
       "path": "goal-inheritance/full-audit-20261228/recovered-20261229/79/run/q4f6-code/preflight_f6.py",
       "bytes": 5335,
       "sha256": "07aa1924c26a9548973e959d83235077bba8ae812ff5da82b6aa0bdb7a6636bc"
-    },
-    {
-      "path": "goal-inheritance/full-audit-20261228/recovered-20261229/79/run/q4f6-code/q4_pr1_cpu.cpython-310-x86_64-linux-gnu.so",
-      "bytes": 361520,
-      "sha256": "b0e519f6890152fc6ba82794484174a5772ccb320eefe9c29209e529c8fc796d"
     },
     {
       "path": "goal-inheritance/full-audit-20261228/recovered-20261229/79/run/q4f6-code/q4calibrate.py",
@@ -1911,11 +1896,6 @@
       "path": "goal-inheritance/full-audit-20261228/recovered-20261229/79/window/q4f6-code/preflight_f6.py",
       "bytes": 5342,
       "sha256": "05892d0dbb5840548e5dd96105fdf989e2c980af5546331b5568afa46adbd2d8"
-    },
-    {
-      "path": "goal-inheritance/full-audit-20261228/recovered-20261229/79/window/q4f6-code/q4_pr1_cpu.cpython-310-x86_64-linux-gnu.so",
-      "bytes": 361520,
-      "sha256": "b0e519f6890152fc6ba82794484174a5772ccb320eefe9c29209e529c8fc796d"
     },
     {
       "path": "goal-inheritance/full-audit-20261228/recovered-20261229/79/window/q4f6-code/q4calibrate.py",
@@ -3436,6 +3416,46 @@
       "path": "sources/probeep-r277ab-qwen-20261204/tests/test_ep2_warm_probe.py",
       "bytes": 2485,
       "sha256": "16824dab98749be6fdeb34c10ad179149b0faada8a51bab97a63e98cbe6933f6"
+    },
+    {
+      "path": "goal-inheritance/MUSA-90035/module-analysis/results/manifest.json",
+      "bytes": 16017,
+      "sha256": "c81d4869a37c7a131eca6737d7edf2a7c346c138d79b49b9c0471c63ebed958a"
+    },
+    {
+      "path": "goal-inheritance/MUSA-90035/verified-20261230/HANDOFF.md",
+      "bytes": 7184,
+      "sha256": "b029aeaac1249790c73658861db90ced1c9257075558f9082c8306b6b89a33ec"
+    },
+    {
+      "path": "goal-inheritance/full-audit-20261228/recovered-20261229/79/dual/q4f6-code/manifest.json",
+      "bytes": 3174,
+      "sha256": "edafd0342ff40a13e650cf980b5902a64570a485d24e0c1f9a84887ad0885eae"
+    },
+    {
+      "path": "goal-inheritance/full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/manifest.json",
+      "bytes": 3192,
+      "sha256": "22007f3ad424eb50142ab12350b6ab0c8f8371a328641f4776b345e0ad108871"
+    },
+    {
+      "path": "goal-inheritance/full-audit-20261228/recovered-20261229/79/run/q4f6-code/manifest.json",
+      "bytes": 3174,
+      "sha256": "bd48a96011626899809e36d9553a89e95c4a30faf1cd73406f23540698d8a0a0"
+    },
+    {
+      "path": "goal-inheritance/full-audit-20261228/recovered-20261229/79/window/q4f6-code/manifest.json",
+      "bytes": 3262,
+      "sha256": "e8952b62fad3673b3f83b8f4ea519be8eed03d734afb2b970f52df62e707d130"
+    },
+    {
+      "path": "goal-inheritance/MUSA-90035/verified-20261230/action-budget.csv",
+      "bytes": 14580,
+      "sha256": "924067c75ea85af75acddaed89640526f7ca5ed880e97c499c7812a9b084596b"
+    },
+    {
+      "path": "goal-inheritance/MUSA-90035/verified-20261230/action-times.csv",
+      "bytes": 9239,
+      "sha256": "aec94a026373a036174ebc8491602a25a1393a03005ea04fe7c66e88a5924bbf"
     }
   ]
 }
