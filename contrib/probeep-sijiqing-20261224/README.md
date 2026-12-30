@@ -16,12 +16,13 @@
 - `evidence/image-transfer.md`：固定运行镜像的摘要与历史跨机传输校验。
 - `evidence/image-transfer-live-20261224.md`、`evidence/image22-live-facts.txt`：本轮22实时Docker核验回执。
 - `UPPER_BOUND_REFERENCE_MAP.md`：16份用于提炼 ProbeEP 性能上界的参考论文原文 PDF 逐篇映射。
+- `goal-inheritance/raw-replay-archive/`：Qwen4 原始回放完整压缩归档的4个 GitHub 分片；clone 后按目录内 README 重组。
 
 ## 来源与范围
 
 - 本分支内可读的 ProbeEP 源码入口是 `sources/probeep-r277ab-qwen-20261204/`；上游基线入口是 `sources/MT-DeepEP-upstream/`。
-- 历史四季青运行输出和原始回放不随源码快照进入 Git；现在可审阅的 DIY 离线分析已经放在 `goal-inheritance/`，完整相对路径见 [`PORTABLE_DATA_INDEX.md`](PORTABLE_DATA_INDEX.md)。
-- 本快照排除了 `__pycache__`、`.pytest_cache`、`.git`、模型文件、容器层、凭据和预测器权重；约2.2GB原始回放仍在外部数据迁移流程中。
+- 现在可审阅的 DIY 离线分析和 Qwen4 原始回放归档分片都在 `goal-inheritance/`，完整相对路径见 [`PORTABLE_DATA_INDEX.md`](PORTABLE_DATA_INDEX.md)。
+- 本快照排除了 `__pycache__`、`.pytest_cache`、`.git`、模型文件、容器层、凭据和预测器权重；原始回放以压缩归档分片进入 GitHub，解包后为2,285,339,345字节、17,421个文件。
 
 ## 如何阅读
 
@@ -62,7 +63,15 @@
 - [`GOAL_HANDOFF_PROMPT.md`](GOAL_HANDOFF_PROMPT.md)：可直接复制给下一位 Agent 的接手提示词。
 - `goal-inheritance/`：已上传的约71MiB（74.7MB）Goal、verified、assessment、full-audit和设计材料。
 
-GitHub 分支没有包含约2.2GB Qwen4原始回放、模型层、容器层、凭据或预测器权重；这些内容不能从 clone 内路径读取，四季青22迁移也尚未完成验收。
+GitHub 分支已经包含约2.2GB Qwen4原始回放的完整压缩归档分片；模型层、容器层、凭据和预测器权重仍不进入分支，四季青22迁移仍未完成验收。
+
+## Qwen4 原始回放已上传到 GitHub
+
+之前未完成的原始回放现在已经上传到本分支，形式是4个小于100MB的压缩归档分片。入口是 [`goal-inheritance/raw-replay-archive/README.md`](goal-inheritance/raw-replay-archive/README.md)，其中有重组命令、分片大小和归档 SHA256。
+
+重组后的归档：`330,401,573`字节，SHA256为`381964b599c3c93565a673d4fd6f47dbe9ac44846bfebf62711f01ca13cb8582`。解包后根目录为`goal-inheritance-20261230/`，Qwen4原始回放在`goal-inheritance-20261230/sources/04-qwen4-replay/`。
+
+四季青22仍未同步成功。绝对目标路径是`/data/10.121.37.13/yf-moe/lab/goal-inheritance-20261230/`，当前只有两个0字节`.partial`残留；不要把它们当成有效数据。
 
 ## 提交链与接手基线
 

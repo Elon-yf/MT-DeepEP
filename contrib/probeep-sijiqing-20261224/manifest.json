@@ -4,18 +4,18 @@
   "files": [
     {
       "path": "GOAL_HANDOFF_PROMPT.md",
-      "bytes": 4924,
-      "sha256": "7ff08e152fad49b5feff0535cd9d5de3891a136c765e611abff4997cd541151d"
+      "bytes": 6570,
+      "sha256": "215c1fd58d37981f875fbf33b1be67a253b2a00c3a26d8d662b56cce8a16b9ee"
     },
     {
       "path": "GOAL_INHERITANCE_README.md",
-      "bytes": 6540,
-      "sha256": "a861b2e4d78472c1c094dffef299911af0f05970164b134fccfbb9f5396f9512"
+      "bytes": 6945,
+      "sha256": "b263814e7f9a21f563d9ced581c1358ab68a90a8998722ba5e4e9ac685014d3f"
     },
     {
       "path": "PORTABLE_DATA_INDEX.md",
-      "bytes": 4514,
-      "sha256": "02f2b988dcb97f33354582ebd8164e933c62bedbf39b287c56efab6fbe32ebba"
+      "bytes": 5032,
+      "sha256": "695408e228a86510233e12d47bfad3d606e4a96f88e8cb53d10fab129602e802"
     },
     {
       "path": "PORTABLE_PATH_MAP.md",
@@ -24,8 +24,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 6866,
-      "sha256": "5f7ceccac8a5bb14cc2e81c63324863ef2c9c686a2bb9b989cd42a0c9668bf03"
+      "bytes": 7769,
+      "sha256": "3a51821a6beb9b251f7382be4530a7e122e19a09b33abc1c2221750562a3111f"
     },
     {
       "path": "UPPER_BOUND_REFERENCE_MAP.md",
@@ -773,9 +773,24 @@
       "sha256": "40e5fc371d0187b655cd3878a880491e9b0658a3161385420fa714cd71f9d302"
     },
     {
+      "path": "goal-inheritance/MUSA-90035/verified-20261230/HANDOFF.md",
+      "bytes": 8910,
+      "sha256": "3dc0139e054f4c341cb6674d5564d2c6c329cc32dd6fb5b7ea81db5d75ba0782"
+    },
+    {
       "path": "goal-inheritance/MUSA-90035/verified-20261230/README.md",
       "bytes": 3848,
       "sha256": "d2a529fadfe61ecf5fc1280b11f1740783a7b6bde3891e5757bc6fbcc9ebea96"
+    },
+    {
+      "path": "goal-inheritance/MUSA-90035/verified-20261230/action-budget.csv",
+      "bytes": 14580,
+      "sha256": "924067c75ea85af75acddaed89640526f7ca5ed880e97c499c7812a9b084596b"
+    },
+    {
+      "path": "goal-inheritance/MUSA-90035/verified-20261230/action-times.csv",
+      "bytes": 9239,
+      "sha256": "aec94a026373a036174ebc8491602a25a1393a03005ea04fe7c66e88a5924bbf"
     },
     {
       "path": "goal-inheritance/MUSA-90035/verified-20261230/actions-smoke.log",
@@ -931,6 +946,11 @@
       "path": "goal-inheritance/MUSA-90035/verified-20261230/verify.py",
       "bytes": 10359,
       "sha256": "b8c5bc30844972697cb1b63ad8a4ff6181fc46b23ff516cebcbc110ae69c1b64"
+    },
+    {
+      "path": "goal-inheritance/MUSA-90035/verified-20261230/交接提示词.md",
+      "bytes": 4727,
+      "sha256": "7f14be5068f77203196bd0d14c1ba2c4223544ba097ce97e189a25d6a0f944ad"
     },
     {
       "path": "goal-inheritance/MUSA-90035/verified-20261230/推导.md",
@@ -1393,6 +1413,11 @@
       "sha256": "05892d0dbb5840548e5dd96105fdf989e2c980af5546331b5568afa46adbd2d8"
     },
     {
+      "path": "goal-inheritance/full-audit-20261228/recovered-20261229/79/dual/q4f6-code/q4_pr1_cpu.cpython-310-x86_64-linux-gnu.so",
+      "bytes": 361520,
+      "sha256": "b0e519f6890152fc6ba82794484174a5772ccb320eefe9c29209e529c8fc796d"
+    },
+    {
       "path": "goal-inheritance/full-audit-20261228/recovered-20261229/79/dual/q4f6-code/q4calibrate.py",
       "bytes": 5644,
       "sha256": "1c39e3676f56ac81b81d3c658c26202846fdc4ab08fb729c6131517e47626eb2"
@@ -1563,6 +1588,11 @@
       "sha256": "05892d0dbb5840548e5dd96105fdf989e2c980af5546331b5568afa46adbd2d8"
     },
     {
+      "path": "goal-inheritance/full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/q4_pr1_cpu.cpython-310-x86_64-linux-gnu.so",
+      "bytes": 361520,
+      "sha256": "b0e519f6890152fc6ba82794484174a5772ccb320eefe9c29209e529c8fc796d"
+    },
+    {
       "path": "goal-inheritance/full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/q4calibrate.py",
       "bytes": 5644,
       "sha256": "1c39e3676f56ac81b81d3c658c26202846fdc4ab08fb729c6131517e47626eb2"
@@ -1726,6 +1756,11 @@
       "path": "goal-inheritance/full-audit-20261228/recovered-20261229/79/run/q4f6-code/preflight_f6.py",
       "bytes": 5335,
       "sha256": "07aa1924c26a9548973e959d83235077bba8ae812ff5da82b6aa0bdb7a6636bc"
+    },
+    {
+      "path": "goal-inheritance/full-audit-20261228/recovered-20261229/79/run/q4f6-code/q4_pr1_cpu.cpython-310-x86_64-linux-gnu.so",
+      "bytes": 361520,
+      "sha256": "b0e519f6890152fc6ba82794484174a5772ccb320eefe9c29209e529c8fc796d"
     },
     {
       "path": "goal-inheritance/full-audit-20261228/recovered-20261229/79/run/q4f6-code/q4calibrate.py",
@@ -1898,6 +1933,11 @@
       "sha256": "05892d0dbb5840548e5dd96105fdf989e2c980af5546331b5568afa46adbd2d8"
     },
     {
+      "path": "goal-inheritance/full-audit-20261228/recovered-20261229/79/window/q4f6-code/q4_pr1_cpu.cpython-310-x86_64-linux-gnu.so",
+      "bytes": 361520,
+      "sha256": "b0e519f6890152fc6ba82794484174a5772ccb320eefe9c29209e529c8fc796d"
+    },
+    {
       "path": "goal-inheritance/full-audit-20261228/recovered-20261229/79/window/q4f6-code/q4calibrate.py",
       "bytes": 5644,
       "sha256": "1c39e3676f56ac81b81d3c658c26202846fdc4ab08fb729c6131517e47626eb2"
@@ -1961,6 +2001,41 @@
       "path": "goal-inheritance/full-audit-20261228/结论与概要.md",
       "bytes": 2149,
       "sha256": "59a7f4b179f1e086c402097c24ca2fb73bfe58cd51ab225e93dc12d47ad636f7"
+    },
+    {
+      "path": "goal-inheritance/raw-replay-archive/README.md",
+      "bytes": 1876,
+      "sha256": "debff729562a30cd5762a2e1ec36d1a07fa429a2dedc21fdd61550e93c3bac4e"
+    },
+    {
+      "path": "goal-inheritance/raw-replay-archive/SHA256SUMS.parts",
+      "bytes": 448,
+      "sha256": "22e1912549e19187c91ca1fa99f26d67681b91ac9b370f12be56de250592b81c"
+    },
+    {
+      "path": "goal-inheritance/raw-replay-archive/goal-inheritance-20261230-v2.tar.zst.part-000",
+      "bytes": 83886080,
+      "sha256": "1908e414c6233dde9a0c361d4fb62f844d627a8609c35b6721b63ad2162d5636"
+    },
+    {
+      "path": "goal-inheritance/raw-replay-archive/goal-inheritance-20261230-v2.tar.zst.part-001",
+      "bytes": 83886080,
+      "sha256": "fc0a0d6f6ff3f71624df2065eb32c1a75da683bfc3b470af6cc05ef52097aa07"
+    },
+    {
+      "path": "goal-inheritance/raw-replay-archive/goal-inheritance-20261230-v2.tar.zst.part-002",
+      "bytes": 83886080,
+      "sha256": "a0a35ecd8c7edc261c24c983e1b5c50de30ed88171db271203f64e34075e39d0"
+    },
+    {
+      "path": "goal-inheritance/raw-replay-archive/goal-inheritance-20261230-v2.tar.zst.part-003",
+      "bytes": 78743333,
+      "sha256": "7c363951a584c4324a5c0746e55a2a8ca6245dce11dde1877b4f8a693af877d2"
+    },
+    {
+      "path": "goal-inheritance/raw-replay-archive/reassemble.sh",
+      "bytes": 600,
+      "sha256": "402330c563fdd13118fcf94786ed78fb51c46e85d7b1c574858b28e47f258de7"
     },
     {
       "path": "sources/MT-DeepEP-upstream/.clang-format",
@@ -3416,51 +3491,6 @@
       "path": "sources/probeep-r277ab-qwen-20261204/tests/test_ep2_warm_probe.py",
       "bytes": 2485,
       "sha256": "16824dab98749be6fdeb34c10ad179149b0faada8a51bab97a63e98cbe6933f6"
-    },
-    {
-      "path": "goal-inheritance/MUSA-90035/module-analysis/results/manifest.json",
-      "bytes": 16017,
-      "sha256": "c81d4869a37c7a131eca6737d7edf2a7c346c138d79b49b9c0471c63ebed958a"
-    },
-    {
-      "path": "goal-inheritance/MUSA-90035/verified-20261230/HANDOFF.md",
-      "bytes": 8910,
-      "sha256": "3dc0139e054f4c341cb6674d5564d2c6c329cc32dd6fb5b7ea81db5d75ba0782"
-    },
-    {
-      "path": "goal-inheritance/full-audit-20261228/recovered-20261229/79/dual/q4f6-code/manifest.json",
-      "bytes": 3174,
-      "sha256": "edafd0342ff40a13e650cf980b5902a64570a485d24e0c1f9a84887ad0885eae"
-    },
-    {
-      "path": "goal-inheritance/full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/manifest.json",
-      "bytes": 3192,
-      "sha256": "22007f3ad424eb50142ab12350b6ab0c8f8371a328641f4776b345e0ad108871"
-    },
-    {
-      "path": "goal-inheritance/full-audit-20261228/recovered-20261229/79/run/q4f6-code/manifest.json",
-      "bytes": 3174,
-      "sha256": "bd48a96011626899809e36d9553a89e95c4a30faf1cd73406f23540698d8a0a0"
-    },
-    {
-      "path": "goal-inheritance/full-audit-20261228/recovered-20261229/79/window/q4f6-code/manifest.json",
-      "bytes": 3262,
-      "sha256": "e8952b62fad3673b3f83b8f4ea519be8eed03d734afb2b970f52df62e707d130"
-    },
-    {
-      "path": "goal-inheritance/MUSA-90035/verified-20261230/action-budget.csv",
-      "bytes": 14580,
-      "sha256": "924067c75ea85af75acddaed89640526f7ca5ed880e97c499c7812a9b084596b"
-    },
-    {
-      "path": "goal-inheritance/MUSA-90035/verified-20261230/action-times.csv",
-      "bytes": 9239,
-      "sha256": "aec94a026373a036174ebc8491602a25a1393a03005ea04fe7c66e88a5924bbf"
-    },
-    {
-      "path": "goal-inheritance/MUSA-90035/verified-20261230/交接提示词.md",
-      "bytes": 4727,
-      "sha256": "7f14be5068f77203196bd0d14c1ba2c4223544ba097ce97e189a25d6a0f944ad"
     }
   ]
 }

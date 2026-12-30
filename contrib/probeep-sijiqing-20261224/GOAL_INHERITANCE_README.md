@@ -34,16 +34,15 @@ goal_root="$pkg_root/goal-inheritance"
 - `goal-inheritance/MUSA-90035/`：原 Goal、Goal 核对、verified-20261230 离线结果、assessment、offline-review、阶段表、推导，以及 `papers/` 下的16份上界分析参考原文 PDF。
 - `goal-inheritance/full-audit-20261228/`：全量审计索引、运行索引和复核材料。
 - `goal-inheritance/design/Benefit-Aware-Predictive-Expert-Localization-for-ProbeEP.md`：设计报告。
+- `goal-inheritance/raw-replay-archive/`：Qwen4 原始回放完整压缩归档的4个 GitHub 分片、分片校验和重组脚本。
 - `sources/probeep-r277ab-qwen-20261204/`：已提交的 ProbeEP 运行源码快照。
 - `manifest.json`、`manifest.tsv`：包含上述分支内容的文件清单和 SHA256。
 
-**没有上传到普通 Git 分支的数据**：
-
-- Qwen4 原始回放树（约 2.2 GB，包含大量运行日志和原始请求/响应）。
+**仍没有上传到普通 Git 分支的数据**：
 - 本地 `goal-inheritance-20261230-v2.tar.zst` 压缩包。
 - 模型文件、容器层、凭据和预测器权重。
 
-因此，当前 PR 已经是“源码 + DIY 离线分析数据 + 交接文档”，不是“包含 2.2 GB 原始回放的完整数据镜像”。没有远端回读和 SHA256 验收前，也不能声称原始回放已经同步到四季青22。
+因此，当前 PR 已经是“源码 + DIY 离线分析数据 + Qwen4原始回放压缩归档分片 + 交接文档”。GitHub 分片重组后得到330,401,573字节归档，解包得到2,285,339,345字节、17,421个文件；四季青22仍未完成同步。
 
 ## Clone 后的数据入口
 
@@ -63,12 +62,20 @@ goal_root="$pkg_root/goal-inheritance"
 
 仓库内旧报告可能保留生成时的历史绝对路径，它们是来源记录，不是 clone 后的入口；实际读取时按本表的相对路径定位同名文件。
 
+## Qwen4 原始回放 GitHub 入口
+
+先读 [`goal-inheritance/raw-replay-archive/README.md`](goal-inheritance/raw-replay-archive/README.md)，执行其中的 `cat`、SHA256 和 `tar --zstd -xf` 命令。解包后的原始回放入口是：
+
+```text
+goal-inheritance-20261230/sources/04-qwen4-replay/
+```
+
 ## 四季青22原始数据迁移状态
 
 - 目标主机：`worker31022` / `10.121.31.22`。
 - 共享 NFS 根：`/data/10.121.37.13/`，来源为 `10.121.37.13:/data/zhouyu`。
 - 计划目标目录：`/data/10.121.37.13/yf-moe/lab/goal-inheritance-20261230/`。
-- **状态：未完成验收。** 当前没有远端完整归档、远端 SHA256 回读或原子发布回执。
+- **状态：未完成。** 当前目录只有两个0字节`.partial`残留，没有远端完整归档、远端 SHA256 回读或原子发布回执。
 - 容器内的 `/ipfs` 只是挂载路径，不能当作22宿主机目录；没有现有挂载证据时不要创建或修改容器挂载。
 
 恢复原始回放迁移时，先检查目标目录中的 `.goal-inheritance-v2.tar.zst.partial`，再传输，最后核对远端大小、SHA256，并从目标目录回读 `README.md`。在这三项通过前，交接文档只能写“未完成”。

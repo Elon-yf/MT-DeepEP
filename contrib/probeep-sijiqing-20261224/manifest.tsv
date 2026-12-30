@@ -1,9 +1,9 @@
 path	bytes	sha256
-GOAL_HANDOFF_PROMPT.md	4924	7ff08e152fad49b5feff0535cd9d5de3891a136c765e611abff4997cd541151d
-GOAL_INHERITANCE_README.md	6540	a861b2e4d78472c1c094dffef299911af0f05970164b134fccfbb9f5396f9512
-PORTABLE_DATA_INDEX.md	4514	02f2b988dcb97f33354582ebd8164e933c62bedbf39b287c56efab6fbe32ebba
+GOAL_HANDOFF_PROMPT.md	6570	215c1fd58d37981f875fbf33b1be67a253b2a00c3a26d8d662b56cce8a16b9ee
+GOAL_INHERITANCE_README.md	6945	b263814e7f9a21f563d9ced581c1358ab68a90a8998722ba5e4e9ac685014d3f
+PORTABLE_DATA_INDEX.md	5032	695408e228a86510233e12d47bfad3d606e4a96f88e8cb53d10fab129602e802
 PORTABLE_PATH_MAP.md	2304	f16d7ea2dc9001f5923557f45839c8b2f38452890b149bc13e6d68ac308fa9d4
-README.md	6866	5f7ceccac8a5bb14cc2e81c63324863ef2c9c686a2bb9b989cd42a0c9668bf03
+README.md	7769	3a51821a6beb9b251f7382be4530a7e122e19a09b33abc1c2221750562a3111f
 UPPER_BOUND_REFERENCE_MAP.md	5523	19c215b0163fe07bad52ff18ce44c3c86356232c8982520ac406f1c6b0d4cdc4
 evidence/image-transfer-live-20261224.md	783	bc88d75a01540c43daaa77f419fa5eb74e12381d9bbf93fe6cb2f4dad0220e0e
 evidence/image-transfer.md	1397	039cf842d552467ae4d83010fc14bd7f90c909dc3e2b1916b8e27155176ae804
@@ -153,7 +153,10 @@ goal-inheritance/MUSA-90035/stage-boundaries-proposal.md	3259	bdf38d4d839dea56ee
 goal-inheritance/MUSA-90035/stage-map-original.md	6410	d9533910dfc18dfb53a3174c6cb41b454d5abf00b7856947a6024b7b26ed369d
 goal-inheritance/MUSA-90035/stage-map.md	8449	fdea70c8bf6f12f2db89a72b721e1c0049cf8f63c200f164015c354a0473c957
 goal-inheritance/MUSA-90035/timing.csv	996	40e5fc371d0187b655cd3878a880491e9b0658a3161385420fa714cd71f9d302
+goal-inheritance/MUSA-90035/verified-20261230/HANDOFF.md	8910	3dc0139e054f4c341cb6674d5564d2c6c329cc32dd6fb5b7ea81db5d75ba0782
 goal-inheritance/MUSA-90035/verified-20261230/README.md	3848	d2a529fadfe61ecf5fc1280b11f1740783a7b6bde3891e5757bc6fbcc9ebea96
+goal-inheritance/MUSA-90035/verified-20261230/action-budget.csv	14580	924067c75ea85af75acddaed89640526f7ca5ed880e97c499c7812a9b084596b
+goal-inheritance/MUSA-90035/verified-20261230/action-times.csv	9239	aec94a026373a036174ebc8491602a25a1393a03005ea04fe7c66e88a5924bbf
 goal-inheritance/MUSA-90035/verified-20261230/actions-smoke.log	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 goal-inheritance/MUSA-90035/verified-20261230/actions.py	7164	f1ceede85a389a9542054424d5f2c6fa5b8191bf3f5d126c72b9f427139869b5
 goal-inheritance/MUSA-90035/verified-20261230/archive.csv	20114	4ae310ec08554ffad123fb5a24546e49758cdd9fd20926cd31a59951696306e1
@@ -185,6 +188,7 @@ goal-inheritance/MUSA-90035/verified-20261230/span34.csv	2622	7eae3ba0702de0253e
 goal-inheritance/MUSA-90035/verified-20261230/switch.csv	125	5d1960bb6dd62333f44f91fb38f151df257226b7895c520b229f9d93b7d14087
 goal-inheritance/MUSA-90035/verified-20261230/verify-smoke.log	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 goal-inheritance/MUSA-90035/verified-20261230/verify.py	10359	b8c5bc30844972697cb1b63ad8a4ff6181fc46b23ff516cebcbc110ae69c1b64
+goal-inheritance/MUSA-90035/verified-20261230/交接提示词.md	4727	7f14be5068f77203196bd0d14c1ba2c4223544ba097ce97e189a25d6a0f944ad
 goal-inheritance/MUSA-90035/verified-20261230/推导.md	40829	93f864314926ebccc9f3c4ee069d4d758093af904fb522a3a55664e57064f229
 goal-inheritance/MUSA-90035/verified-20261230/核心表.md	2673	c957b72adc0483c8b591c3a2e360d3cce26287889992b680b7d06bf72580d7b9
 goal-inheritance/MUSA-90035/versions.md	10150	68d513c12aec0a14c41af25d8c3ff96eac8e80aa99014a25656990c77daad32b
@@ -277,6 +281,7 @@ goal-inheritance/full-audit-20261228/recovered-20261229/79/dual/q4f6-code/pr1/pr
 goal-inheritance/full-audit-20261228/recovered-20261229/79/dual/q4f6-code/pr1/probeep_runtime/replica_cache.py	11489	61c73bf64d61bd463ff9698d9ad79defa0beebe818f69668d2df802548bf52f5
 goal-inheritance/full-audit-20261228/recovered-20261229/79/dual/q4f6-code/pr1-sources.json	1451	9190600f2bfcc5a3809ec7ab122bf5b69f01c0d043b99d3e8af9f328eac70963
 goal-inheritance/full-audit-20261228/recovered-20261229/79/dual/q4f6-code/preflight_f6.py	5342	05892d0dbb5840548e5dd96105fdf989e2c980af5546331b5568afa46adbd2d8
+goal-inheritance/full-audit-20261228/recovered-20261229/79/dual/q4f6-code/q4_pr1_cpu.cpython-310-x86_64-linux-gnu.so	361520	b0e519f6890152fc6ba82794484174a5772ccb320eefe9c29209e529c8fc796d
 goal-inheritance/full-audit-20261228/recovered-20261229/79/dual/q4f6-code/q4calibrate.py	5644	1c39e3676f56ac81b81d3c658c26202846fdc4ab08fb729c6131517e47626eb2
 goal-inheritance/full-audit-20261228/recovered-20261229/79/dual/q4f6-code/q4clock.py	9056	9c2be449f1255b4f344f55e52d50a81ca9701a7c3d6d251825589526c8713e95
 goal-inheritance/full-audit-20261228/recovered-20261229/79/dual/q4f6-code/q4ffn.py	9201	81c1cb8dde6c236c6962eb18c2b9b61fe36e3418fa688d28a4d8d4e369d5beab
@@ -311,6 +316,7 @@ goal-inheritance/full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/pr1/
 goal-inheritance/full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/pr1/probeep_runtime/replica_cache.py	11489	61c73bf64d61bd463ff9698d9ad79defa0beebe818f69668d2df802548bf52f5
 goal-inheritance/full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/pr1-sources.json	1451	9190600f2bfcc5a3809ec7ab122bf5b69f01c0d043b99d3e8af9f328eac70963
 goal-inheritance/full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/preflight_f6.py	5342	05892d0dbb5840548e5dd96105fdf989e2c980af5546331b5568afa46adbd2d8
+goal-inheritance/full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/q4_pr1_cpu.cpython-310-x86_64-linux-gnu.so	361520	b0e519f6890152fc6ba82794484174a5772ccb320eefe9c29209e529c8fc796d
 goal-inheritance/full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/q4calibrate.py	5644	1c39e3676f56ac81b81d3c658c26202846fdc4ab08fb729c6131517e47626eb2
 goal-inheritance/full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/q4clock.py	9056	9c2be449f1255b4f344f55e52d50a81ca9701a7c3d6d251825589526c8713e95
 goal-inheritance/full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/q4ffn.py	9201	81c1cb8dde6c236c6962eb18c2b9b61fe36e3418fa688d28a4d8d4e369d5beab
@@ -344,6 +350,7 @@ goal-inheritance/full-audit-20261228/recovered-20261229/79/run/q4f6-code/pr1/pro
 goal-inheritance/full-audit-20261228/recovered-20261229/79/run/q4f6-code/pr1/probeep_runtime/replica_cache.py	11489	61c73bf64d61bd463ff9698d9ad79defa0beebe818f69668d2df802548bf52f5
 goal-inheritance/full-audit-20261228/recovered-20261229/79/run/q4f6-code/pr1-sources.json	1451	9190600f2bfcc5a3809ec7ab122bf5b69f01c0d043b99d3e8af9f328eac70963
 goal-inheritance/full-audit-20261228/recovered-20261229/79/run/q4f6-code/preflight_f6.py	5335	07aa1924c26a9548973e959d83235077bba8ae812ff5da82b6aa0bdb7a6636bc
+goal-inheritance/full-audit-20261228/recovered-20261229/79/run/q4f6-code/q4_pr1_cpu.cpython-310-x86_64-linux-gnu.so	361520	b0e519f6890152fc6ba82794484174a5772ccb320eefe9c29209e529c8fc796d
 goal-inheritance/full-audit-20261228/recovered-20261229/79/run/q4f6-code/q4calibrate.py	5644	1c39e3676f56ac81b81d3c658c26202846fdc4ab08fb729c6131517e47626eb2
 goal-inheritance/full-audit-20261228/recovered-20261229/79/run/q4f6-code/q4clock.py	9056	9c2be449f1255b4f344f55e52d50a81ca9701a7c3d6d251825589526c8713e95
 goal-inheritance/full-audit-20261228/recovered-20261229/79/run/q4f6-code/q4ffn.py	9201	81c1cb8dde6c236c6962eb18c2b9b61fe36e3418fa688d28a4d8d4e369d5beab
@@ -378,6 +385,7 @@ goal-inheritance/full-audit-20261228/recovered-20261229/79/window/q4f6-code/pr1/
 goal-inheritance/full-audit-20261228/recovered-20261229/79/window/q4f6-code/pr1/probeep_runtime/replica_cache.py	11489	61c73bf64d61bd463ff9698d9ad79defa0beebe818f69668d2df802548bf52f5
 goal-inheritance/full-audit-20261228/recovered-20261229/79/window/q4f6-code/pr1-sources.json	1451	9190600f2bfcc5a3809ec7ab122bf5b69f01c0d043b99d3e8af9f328eac70963
 goal-inheritance/full-audit-20261228/recovered-20261229/79/window/q4f6-code/preflight_f6.py	5342	05892d0dbb5840548e5dd96105fdf989e2c980af5546331b5568afa46adbd2d8
+goal-inheritance/full-audit-20261228/recovered-20261229/79/window/q4f6-code/q4_pr1_cpu.cpython-310-x86_64-linux-gnu.so	361520	b0e519f6890152fc6ba82794484174a5772ccb320eefe9c29209e529c8fc796d
 goal-inheritance/full-audit-20261228/recovered-20261229/79/window/q4f6-code/q4calibrate.py	5644	1c39e3676f56ac81b81d3c658c26202846fdc4ab08fb729c6131517e47626eb2
 goal-inheritance/full-audit-20261228/recovered-20261229/79/window/q4f6-code/q4clock.py	9056	9c2be449f1255b4f344f55e52d50a81ca9701a7c3d6d251825589526c8713e95
 goal-inheritance/full-audit-20261228/recovered-20261229/79/window/q4f6-code/q4ffn.py	9201	81c1cb8dde6c236c6962eb18c2b9b61fe36e3418fa688d28a4d8d4e369d5beab
@@ -391,6 +399,13 @@ goal-inheritance/full-audit-20261228/recovered-20261229/83/residual-d.log	814735
 goal-inheritance/full-audit-20261228/recovery-20261229.json	96244	21af91167f1be90e0019ca80b911f8b6938156360c575e190337c0a4722ce07d
 goal-inheritance/full-audit-20261228/root-catalog-20261228.json	11909	9549f28f7ddab48ecd45633b454179b18a39d68f7d2d2e529b2ab0a23c997ba3
 goal-inheritance/full-audit-20261228/结论与概要.md	2149	59a7f4b179f1e086c402097c24ca2fb73bfe58cd51ab225e93dc12d47ad636f7
+goal-inheritance/raw-replay-archive/README.md	1876	debff729562a30cd5762a2e1ec36d1a07fa429a2dedc21fdd61550e93c3bac4e
+goal-inheritance/raw-replay-archive/SHA256SUMS.parts	448	22e1912549e19187c91ca1fa99f26d67681b91ac9b370f12be56de250592b81c
+goal-inheritance/raw-replay-archive/goal-inheritance-20261230-v2.tar.zst.part-000	83886080	1908e414c6233dde9a0c361d4fb62f844d627a8609c35b6721b63ad2162d5636
+goal-inheritance/raw-replay-archive/goal-inheritance-20261230-v2.tar.zst.part-001	83886080	fc0a0d6f6ff3f71624df2065eb32c1a75da683bfc3b470af6cc05ef52097aa07
+goal-inheritance/raw-replay-archive/goal-inheritance-20261230-v2.tar.zst.part-002	83886080	a0a35ecd8c7edc261c24c983e1b5c50de30ed88171db271203f64e34075e39d0
+goal-inheritance/raw-replay-archive/goal-inheritance-20261230-v2.tar.zst.part-003	78743333	7c363951a584c4324a5c0746e55a2a8ca6245dce11dde1877b4f8a693af877d2
+goal-inheritance/raw-replay-archive/reassemble.sh	600	402330c563fdd13118fcf94786ed78fb51c46e85d7b1c574858b28e47f258de7
 sources/MT-DeepEP-upstream/.clang-format	488	f18d57c1282f8a9d18ed140cff99b582c669feb2ef30346fc7aeda489e2d8d59
 sources/MT-DeepEP-upstream/.github/workflows/format.yml	507	58d3099329fb8621304ace8506102cee99d4e0c97f29b0f277b8d2a3eb52fb0e
 sources/MT-DeepEP-upstream/.gitignore	120	7efbcbc63644759afd5a89410a51b086f737bc4c67951bf120d372029e1fb8dc
@@ -682,12 +697,3 @@ sources/probeep-r277ab-qwen-20261204/tests/test_ep2_rank.py	15352	723a65f9e6b0a9
 sources/probeep-r277ab-qwen-20261204/tests/test_ep2_sender_handoff.py	39061	f090d96b763d436c9f19d26fb5a334f4368cc56ee86fd572fed8ddef79f18add
 sources/probeep-r277ab-qwen-20261204/tests/test_ep2_submit_order.py	5580	1df802938397120244b958a06e685a580583e68bd1394929438fd36781354196
 sources/probeep-r277ab-qwen-20261204/tests/test_ep2_warm_probe.py	2485	16824dab98749be6fdeb34c10ad179149b0faada8a51bab97a63e98cbe6933f6
-goal-inheritance/MUSA-90035/module-analysis/results/manifest.json	16017	c81d4869a37c7a131eca6737d7edf2a7c346c138d79b49b9c0471c63ebed958a
-goal-inheritance/MUSA-90035/verified-20261230/HANDOFF.md	8910	3dc0139e054f4c341cb6674d5564d2c6c329cc32dd6fb5b7ea81db5d75ba0782
-goal-inheritance/full-audit-20261228/recovered-20261229/79/dual/q4f6-code/manifest.json	3174	edafd0342ff40a13e650cf980b5902a64570a485d24e0c1f9a84887ad0885eae
-goal-inheritance/full-audit-20261228/recovered-20261229/79/reduce/q4f6-code/manifest.json	3192	22007f3ad424eb50142ab12350b6ab0c8f8371a328641f4776b345e0ad108871
-goal-inheritance/full-audit-20261228/recovered-20261229/79/run/q4f6-code/manifest.json	3174	bd48a96011626899809e36d9553a89e95c4a30faf1cd73406f23540698d8a0a0
-goal-inheritance/full-audit-20261228/recovered-20261229/79/window/q4f6-code/manifest.json	3262	e8952b62fad3673b3f83b8f4ea519be8eed03d734afb2b970f52df62e707d130
-goal-inheritance/MUSA-90035/verified-20261230/action-budget.csv	14580	924067c75ea85af75acddaed89640526f7ca5ed880e97c499c7812a9b084596b
-goal-inheritance/MUSA-90035/verified-20261230/action-times.csv	9239	aec94a026373a036174ebc8491602a25a1393a03005ea04fe7c66e88a5924bbf
-goal-inheritance/MUSA-90035/verified-20261230/交接提示词.md	4727	7f14be5068f77203196bd0d14c1ba2c4223544ba097ce97e189a25d6a0f944ad
