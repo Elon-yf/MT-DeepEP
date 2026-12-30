@@ -1,16 +1,36 @@
 {
   "schema": "probeep-sijiqing-manifest/v1",
-  "generated": "2026-12-24",
+  "generated": "2026-12-30",
   "files": [
     {
+      "path": "GOAL_HANDOFF_PROMPT.md",
+      "bytes": 5537,
+      "sha256": "91e58a4395af40368491a97836475a2638bba6ef7adfe253ca89cbf8ae3c8c5f"
+    },
+    {
+      "path": "GOAL_INHERITANCE_README.md",
+      "bytes": 7759,
+      "sha256": "876a7c5355788b52f7b37bb99baf66a4e7182bbcef47db0301bcd35cdc03a127"
+    },
+    {
       "path": "README.md",
-      "bytes": 2886,
-      "sha256": "9f48cdf4d2c22666833fb3d5115788551a2dbbb002bbe525c5df38b1780e7f93"
+      "bytes": 3836,
+      "sha256": "704afc90a5a91772d5daa56fe42d08f8ee709cf0bf30cb186e4466c330437a16"
+    },
+    {
+      "path": "evidence/image-transfer-live-20261224.md",
+      "bytes": 783,
+      "sha256": "bc88d75a01540c43daaa77f419fa5eb74e12381d9bbf93fe6cb2f4dad0220e0e"
     },
     {
       "path": "evidence/image-transfer.md",
       "bytes": 1397,
       "sha256": "039cf842d552467ae4d83010fc14bd7f90c909dc3e2b1916b8e27155176ae804"
+    },
+    {
+      "path": "evidence/image22-live-facts.txt",
+      "bytes": 8331,
+      "sha256": "cfb25fc419a4834fe8b4beece7428808f25353db98c3c212bcc4439aeefcc249"
     },
     {
       "path": "evidence/manifest-note.txt",

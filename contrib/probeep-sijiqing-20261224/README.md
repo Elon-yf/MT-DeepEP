@@ -32,3 +32,12 @@
 - 快照文件已在本机完成清单和哈希核对；未修改原始运行目录。
 - 上游仓库工作树干净，基线提交为 `ca030a01450309bc4345ade8d143596e853f6068`。
 - 镜像证据见 `evidence/image-transfer.md`。历史记录显示镜像曾在22完成 `installed_on_22`；本轮重新连接22时因严格 host-key 校验失败，未绕过校验，也未声称本轮重新传输成功。
+
+## Goal 继承入口（2026-12-30）
+
+这次分支更新只增加 Goal 交接文档，不覆盖本目录已有的源码、镜像证据和历史清单：
+
+- [`GOAL_INHERITANCE_README.md`](GOAL_INHERITANCE_README.md)：`MUSA-90035 / ProbeEP Goal` 的当前结论、数据位置、迁移状态、阅读顺序和验收边界。
+- [`GOAL_HANDOFF_PROMPT.md`](GOAL_HANDOFF_PROMPT.md)：可直接复制给下一位 Agent 的接手提示词，要求先读证据、区分已确认与待核验内容，再继续工作。
+
+GitHub 分支只保存源码、脚本、文档和轻量证据索引；完整 Qwen4 回放、日志、模型层和容器层不放入普通 Git 分支。它们的本地权威位置、归档校验值和四季青22目标目录均以 `GOAL_INHERITANCE_README.md` 为准。
