@@ -2,7 +2,7 @@
 
 这份目录把当前可审阅的 ProbeEP 实验代码、MT-DeepEP 上游基线和镜像交接证据放在一个位置。它是源码与文档快照，不是运行数据归档；模型、凭据、容器层、日志和预测器权重均不进入 Git。
 
-**MUSA-90035（已暂停，完整设计推算未完成）** · [PR结构与数据继承提示词](GOAL_INHERITANCE_README.md) · [Goal分析执行提示词](GOAL_HANDOFF_PROMPT.md) · [性能交接](goal-inheritance/MUSA-90035/verified-20261230/HANDOFF.md) · [13 阶段工作表](goal-inheritance/MUSA-90035/verified-20261230/核心表.md) · [逐项推导](goal-inheritance/MUSA-90035/verified-20261230/推导.md)
+**MUSA-90035（已暂停，完整设计推算未完成）** · [唯一 Agent 接手文档](GOAL_HANDOFF_PROMPT.md) · [PR内部结构索引](GOAL_INHERITANCE_README.md) · [性能交接](goal-inheritance/MUSA-90035/verified-20261230/HANDOFF.md) · [13 阶段工作表](goal-inheritance/MUSA-90035/verified-20261230/核心表.md) · [逐项推导](goal-inheritance/MUSA-90035/verified-20261230/推导.md)
 
 ## 目录
 
@@ -26,8 +26,8 @@
 
 ## 如何阅读
 
-1. 先把 [`GOAL_INHERITANCE_README.md`](GOAL_INHERITANCE_README.md) 交给 Agent，恢复 clone 后的 PR 结构、数据入口和外部运行依赖。
-2. 再把 [`GOAL_HANDOFF_PROMPT.md`](GOAL_HANDOFF_PROMPT.md) 交给 Agent，按其中的 canonical override 继续 Goal 分析；结构索引仍见 [`PORTABLE_DATA_INDEX.md`](PORTABLE_DATA_INDEX.md)。
+1. 只把 [`GOAL_HANDOFF_PROMPT.md`](GOAL_HANDOFF_PROMPT.md) 交给 Agent；它已经包含 PR clone、数据恢复、当前进度和上界分析的完整交接路径。
+2. [`GOAL_INHERITANCE_README.md`](GOAL_INHERITANCE_README.md) 仅供 PR 维护者查阅目录结构。
 3. 需要看实现时，进入 `sources/probeep-r277ab-qwen-20261204/`，再从 `adapter/serve_bf16.py`、`adapter/predicted_batch.py`、`probeep_runtime/sglang_prefill.py`、`probeep_runtime/qwen_learned_bridge.py` 阅读调用链。
 4. 对照 `sources/MT-DeepEP-upstream/` 查看上游 DeepEP 的 dispatch/combine 与编译配置；它不是 ProbeEP 改动的替代品。
 
@@ -57,10 +57,10 @@
 
 这次分支更新新增了可从 clone 根目录直接读取的 Goal 数据和交接文档：
 
-- [`GOAL_INHERITANCE_README.md`](GOAL_INHERITANCE_README.md)：给 Agent 的 PR 结构、数据继承和外部依赖提示词。
+- [`GOAL_INHERITANCE_README.md`](GOAL_INHERITANCE_README.md)：PR 内部结构索引，不作为 Agent 交接入口。
 - [`PORTABLE_DATA_INDEX.md`](PORTABLE_DATA_INDEX.md)：所有已上传 DIY 数据的 clone 相对路径。
 - [`UPPER_BOUND_REFERENCE_MAP.md`](UPPER_BOUND_REFERENCE_MAP.md)：上界分析参考 PDF 的文件名、作用、原文边界和不可外推项。
-- [`GOAL_HANDOFF_PROMPT.md`](GOAL_HANDOFF_PROMPT.md)：给 Agent 的 MUSA-90035 Goal 分析执行提示词。
+- [`GOAL_HANDOFF_PROMPT.md`](GOAL_HANDOFF_PROMPT.md)：唯一给 Agent 的完整接手文档。
 - `goal-inheritance/`：已上传的约71MiB（74.7MB）Goal、verified、assessment、full-audit和设计材料。
 
 GitHub 分支已经包含约2.2GB Qwen4原始回放的完整压缩归档分片；模型层、容器层、凭据和预测器权重是明确排除的外部依赖，不进入分支。此前Qwen4-35B-A3B模型路径记录为`/data/10.121.37.13/yf-moe/lab/models/Qwen4-35B-A3B-c93e56b8`，运行时视图为`/data/10.121.37.13/yf-moe/lab/qwen4-replay-20261218/q4exp-view`。四季青22迁移仍未完成验收。
@@ -86,4 +86,4 @@ GitHub 分支已经包含约2.2GB Qwen4原始回放的完整压缩归档分片�
 | `f701fa7073897fbbbdd0325a17f07dfb125e6fef` | 补充上界分析参考 PDF 映射、提交链说明和接手提示词入口；用 `git log -1 --format='%H %s'` 读取精确 SHA |
 | 本次文档交接 | 核验结果、交接提示词与阶段耗时对照；撤回旧主表对完整方案上界的解释；清单以 Git 实际文件为准 |
 
-不要 cherry-pick 其中某一个旧提交来代替完整快照；直接 clone `probeep/sijiqing-sync-20261224`，先把 `GOAL_INHERITANCE_README.md` 交给 Agent，再把 `GOAL_HANDOFF_PROMPT.md` 交给 Agent。
+不要 cherry-pick 其中某一个旧提交来代替完整快照；直接 clone `probeep/sijiqing-sync-20261224`，只把 `GOAL_HANDOFF_PROMPT.md` 交给 Agent。

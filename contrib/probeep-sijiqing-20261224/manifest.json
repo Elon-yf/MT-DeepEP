@@ -4,13 +4,13 @@
   "files": [
     {
       "path": "GOAL_HANDOFF_PROMPT.md",
-      "bytes": 8541,
-      "sha256": "151baa8236275f4e8ec28d64bb12336012b0c96c3c3c0976aebf5164e4e74e8a"
+      "bytes": 9504,
+      "sha256": "87a24da7e91f43905a24379695f1a3b3710375da5623ec30ee60cdb29649f992"
     },
     {
       "path": "GOAL_INHERITANCE_README.md",
-      "bytes": 7251,
-      "sha256": "5f48325e9be4184c9c750c779fec6a17c5e9054c484be7694ba5ad5b588c662c"
+      "bytes": 2651,
+      "sha256": "c5b8ec649cd0b619b8e2b608c7ced4e725c6556f2ff85146531594eca5aa868c"
     },
     {
       "path": "PORTABLE_DATA_INDEX.md",
@@ -24,8 +24,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 8568,
-      "sha256": "b6012457e4632e3fbe769037e638641967697360500b23956072a65c6043c0ba"
+      "bytes": 8399,
+      "sha256": "2efacff28d63ad90e56e0c8711775c4724baa91d4612aaad53e7e19c24fe357d"
     },
     {
       "path": "UPPER_BOUND_REFERENCE_MAP.md",
