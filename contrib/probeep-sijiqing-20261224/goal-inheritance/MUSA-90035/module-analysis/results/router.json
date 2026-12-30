@@ -1,0 +1,159 @@
+{
+  "id": "router",
+  "title": "真实路由复核：打平也会采用",
+  "question": "把真实路由代入后，预搬方案有多少次比常驻方案多减了计算块？",
+  "finding": "99次采用中，58次严格优于常驻，41次打平。已就绪但未用的候选中，110次降幅不到2块，52次输给常驻。",
+  "basis": "每张卡按35个槽分别将行数除以128向上取整再求和，取各卡最大值。峰值降幅至少2块且不低于常驻才采用就绪候选。表中后四列只统计就绪项。",
+  "action": "对打平项单独比较优先常驻与优先预搬，观察安装、恢复和整帧耗时。路由后改选无法追回已发的权重。",
+  "boundary": "按真实路由估计的是计算块峰值变化，不是实测算力或耗时。只统计评估过的候选，未发起和未就绪不参加胜负比较。",
+  "falsify": "若打平时优先常驻未减少整帧耗时，或导致输出退化，就保留原有打平规则。",
+  "sources": [
+    "audit/q4-run-index-v2-20261229.json",
+    "audit/q4-whole-20261229.json",
+    "audit/q4-choice-20261229.json",
+    "data/decisions34.csv",
+    "data/polls34.csv",
+    "data/analyze34.py",
+    "data/witness34.py",
+    "code/decisions.py"
+  ],
+  "table": [
+    [
+      "并发与策略",
+      "就绪",
+      "不足2块",
+      "常驻更优",
+      "打平",
+      "严格优"
+    ],
+    [
+      "C1 car",
+      112,
+      50,
+      28,
+      17,
+      17
+    ],
+    [
+      "C1 local",
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      "C1 split",
+      91,
+      40,
+      13,
+      14,
+      24
+    ],
+    [
+      "C32 car",
+      32,
+      9,
+      8,
+      6,
+      9
+    ],
+    [
+      "C32 split",
+      26,
+      11,
+      3,
+      4,
+      8
+    ]
+  ],
+  "metrics": {
+    "by_group": {
+      "C1 car": {
+        "evaluated": 112,
+        "no_issue": 0,
+        "not_ready": 0,
+        "ready": 112,
+        "under_2": 50,
+        "better_native": 28,
+        "tie": 17,
+        "strict": 17,
+        "extra_blocks": 113,
+        "primary": 34,
+        "native": 67,
+        "original": 11
+      },
+      "C1 local": {
+        "evaluated": 112,
+        "no_issue": 112,
+        "not_ready": 0,
+        "ready": 0,
+        "under_2": 0,
+        "better_native": 0,
+        "tie": 0,
+        "strict": 0,
+        "extra_blocks": 0,
+        "primary": 0,
+        "native": 90,
+        "original": 22
+      },
+      "C1 split": {
+        "evaluated": 113,
+        "no_issue": 22,
+        "not_ready": 0,
+        "ready": 91,
+        "under_2": 40,
+        "better_native": 13,
+        "tie": 14,
+        "strict": 24,
+        "extra_blocks": 143,
+        "primary": 38,
+        "native": 63,
+        "original": 12
+      },
+      "C32 car": {
+        "evaluated": 32,
+        "no_issue": 0,
+        "not_ready": 0,
+        "ready": 32,
+        "under_2": 9,
+        "better_native": 8,
+        "tie": 6,
+        "strict": 9,
+        "extra_blocks": 152,
+        "primary": 15,
+        "native": 14,
+        "original": 3
+      },
+      "C32 split": {
+        "evaluated": 32,
+        "no_issue": 5,
+        "not_ready": 1,
+        "ready": 26,
+        "under_2": 11,
+        "better_native": 3,
+        "tie": 4,
+        "strict": 8,
+        "extra_blocks": 89,
+        "primary": 12,
+        "native": 18,
+        "original": 2
+      }
+    },
+    "totals": {
+      "evaluated": 401,
+      "no_issue": 139,
+      "not_ready": 1,
+      "ready": 261,
+      "under_2": 110,
+      "better_native": 52,
+      "tie": 41,
+      "strict": 58,
+      "extra_blocks": 497,
+      "primary": 99,
+      "native": 252,
+      "original": 50
+    }
+  },
+  "script": "decisions.py"
+}

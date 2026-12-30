@@ -1,0 +1,32 @@
+{
+  "repo": "/home/elongao/param_test/vllm-workspace",
+  "head": "1a3ac94d0d5cbefb3c1476fb8b8a6c8065a6d885",
+  "branch": "main",
+  "state": "worktree",
+  "files": {
+    "generated/MUSA-90035/offline-review/clients.py": "ee37431adb0223f7e41f11b177007f43bf74ea25514c3b7df65ed43644bf395a",
+    "generated/MUSA-90035/offline-review/physical.py": "1eb9c09a1030e94a456f754e380888fec961d15d6b0997dd3b6ab8fce13c5e72",
+    "generated/MUSA-90035/offline-review/frozen.py": "95d7e7794a7bf22ed1d7630b58c2c7c23b63fb3bca20cfec09d65d520eb8787c",
+    "generated/MUSA-90035/offline-review/review.py": "f8e531c0cb6a39d0d8dea584b376efdbc626a60ff255b831c2d63ce099789f56",
+    "generated/MUSA-90035/offline-review/origin.py": "e76b982109c2b0192500a237e627b84600c4ea16682612d3cfaf8ffe2bd7f58c",
+    "generated/MUSA-90035/offline-review/stages.py": "85cae09ca75983338b5fdfcd92ee92e817a5247ad6fcb325586c5bf7f8a727fa",
+    "generated/MUSA-90035/offline-review/README.md": "5bf52bef7523b5e2a247c1b90ba0d6050cefdfdeda0c9955261bbf1997238ed5",
+    "generated/MUSA-90035/README.md": "794e636a5409b5bdee578bba77ec5703c7d7d0011b4c34a5e4f72616e4dc6ab3",
+    "generated/MUSA-90035/closure.md": "38ff3c893881e844f81ed989609dc9e026185c3ed34caa3a4916a0ef8e1f7edb",
+    "generated/MUSA-90035/legacy.md": "6de3721407823f712685fed0e1f662a2530658a6ff1ce349bd68f46571fb6171",
+    "generated/MUSA-90035/sources.md": "803558de7a48feef118e25928171b15ff0a73f386ce15ea8e5d1067256921ff0",
+    "generated/MUSA-90035/decisions.md": "3f9fdedadc12ec9c320a9ff39647342a76f244dcd1c2dc5e0c0455d996b6290b",
+    "tickets/wip/MUSA-90035-probeep-layerwise-competition.md": "05e19060818b5470ccf3d0ba8908b4c3b6c2a4a703367caa5984705d73aefe95"
+  },
+  "smoke": {
+    "passed": true,
+    "evidence": {
+      "/home/elongao/param_test/vllm-workspace/generated/MUSA-90035/offline-review/smoke.json": "6c72a52b0e60c226cb0dbbb7c050ee46cd5388a40149843e456ce9e221fab388",
+      "/home/elongao/param_test/vllm-workspace/generated/MUSA-90035/offline-review/results/checked.json": "251bd826dc6f6e41f4cf58f80b0dd3dc6baee52b7b5e26a97591b9b2e523d0c5"
+    }
+  },
+  "open_file": {
+    "path": "/home/elongao/param_test/vllm-workspace/generated/MUSA-90035/offline-review/review.py",
+    "sha256": "f8e531c0cb6a39d0d8dea584b376efdbc626a60ff255b831c2d63ce099789f56"
+  }
+}

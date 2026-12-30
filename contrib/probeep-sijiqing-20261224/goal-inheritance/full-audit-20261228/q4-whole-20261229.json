@@ -1,0 +1,391 @@
+{
+  "root": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv34",
+  "receipts": 7040,
+  "mismatches": [],
+  "counts": {
+    "issued": 262,
+    "ready": 261,
+    "evaluated": 401,
+    "original": 529,
+    "native": 252,
+    "primary": 99
+  },
+  "records": [
+    {
+      "frame": 0,
+      "step": 7,
+      "mode": "seed",
+      "phase": "W00_seed",
+      "stats": {
+        "issued": 0,
+        "ready": 0,
+        "evaluated": 0,
+        "original": 40
+      },
+      "max_rank_span_ms": 952.0983276367188,
+      "saved_restored": 0,
+      "flags": {}
+    },
+    {
+      "frame": 1,
+      "step": 8,
+      "mode": "seed",
+      "phase": "W01_seed",
+      "stats": {
+        "issued": 0,
+        "ready": 0,
+        "evaluated": 0,
+        "original": 40
+      },
+      "max_rank_span_ms": 757.4454956054688,
+      "saved_restored": 0,
+      "flags": {}
+    },
+    {
+      "frame": 2,
+      "step": 9,
+      "mode": "base",
+      "phase": "W02_base",
+      "stats": {
+        "issued": 0,
+        "ready": 0,
+        "evaluated": 0,
+        "original": 40
+      },
+      "max_rank_span_ms": 756.9080810546875,
+      "saved_restored": 0,
+      "flags": {}
+    },
+    {
+      "frame": 3,
+      "step": 10,
+      "mode": "car",
+      "phase": "W03_car",
+      "stats": {
+        "issued": 29,
+        "ready": 29,
+        "evaluated": 29,
+        "original": 15,
+        "native": 13,
+        "primary": 12
+      },
+      "max_rank_span_ms": 758.3786010742188,
+      "saved_restored": 12,
+      "flags": {
+        "[1, 1, -1, -1]": 12
+      }
+    },
+    {
+      "frame": 4,
+      "step": 11,
+      "mode": "split",
+      "phase": "W04_split",
+      "stats": {
+        "issued": 24,
+        "ready": 24,
+        "evaluated": 30,
+        "original": 12,
+        "native": 16,
+        "primary": 12
+      },
+      "max_rank_span_ms": 758.358154296875,
+      "saved_restored": 12,
+      "flags": {
+        "[1, 1, -1, -1]": 12
+      }
+    },
+    {
+      "frame": 5,
+      "step": 12,
+      "mode": "local",
+      "phase": "W05_local",
+      "stats": {
+        "issued": 0,
+        "ready": 0,
+        "evaluated": 30,
+        "original": 18,
+        "native": 22
+      },
+      "max_rank_span_ms": 763.263427734375,
+      "saved_restored": 0,
+      "flags": {}
+    },
+    {
+      "frame": 6,
+      "step": 13,
+      "mode": "local",
+      "phase": "W06_local",
+      "stats": {
+        "issued": 0,
+        "ready": 0,
+        "evaluated": 30,
+        "original": 16,
+        "native": 24
+      },
+      "max_rank_span_ms": 754.509521484375,
+      "saved_restored": 0,
+      "flags": {}
+    },
+    {
+      "frame": 7,
+      "step": 14,
+      "mode": "split",
+      "phase": "W07_split",
+      "stats": {
+        "issued": 23,
+        "ready": 23,
+        "evaluated": 29,
+        "original": 15,
+        "native": 13,
+        "primary": 12
+      },
+      "max_rank_span_ms": 757.750732421875,
+      "saved_restored": 12,
+      "flags": {
+        "[1, 1, -1, -1]": 12
+      }
+    },
+    {
+      "frame": 8,
+      "step": 15,
+      "mode": "car",
+      "phase": "W08_car",
+      "stats": {
+        "issued": 29,
+        "ready": 29,
+        "evaluated": 29,
+        "original": 14,
+        "native": 16,
+        "primary": 10
+      },
+      "max_rank_span_ms": 758.3338012695312,
+      "saved_restored": 10,
+      "flags": {
+        "[1, 1, -1, -1]": 10
+      }
+    },
+    {
+      "frame": 9,
+      "step": 16,
+      "mode": "base",
+      "phase": "W09_base",
+      "stats": {
+        "issued": 0,
+        "ready": 0,
+        "evaluated": 0,
+        "original": 40
+      },
+      "max_rank_span_ms": 754.722900390625,
+      "saved_restored": 0,
+      "flags": {}
+    },
+    {
+      "frame": 10,
+      "step": 17,
+      "mode": "base",
+      "phase": "W10_base",
+      "stats": {
+        "issued": 0,
+        "ready": 0,
+        "evaluated": 0,
+        "original": 40
+      },
+      "max_rank_span_ms": 786.7727661132812,
+      "saved_restored": 0,
+      "flags": {}
+    },
+    {
+      "frame": 11,
+      "step": 18,
+      "mode": "local",
+      "phase": "W11_local",
+      "stats": {
+        "issued": 0,
+        "ready": 0,
+        "evaluated": 26,
+        "original": 17,
+        "native": 23
+      },
+      "max_rank_span_ms": 785.4022216796875,
+      "saved_restored": 0,
+      "flags": {}
+    },
+    {
+      "frame": 12,
+      "step": 19,
+      "mode": "split",
+      "phase": "W12_split",
+      "stats": {
+        "issued": 21,
+        "ready": 21,
+        "evaluated": 26,
+        "original": 16,
+        "native": 18,
+        "primary": 6
+      },
+      "max_rank_span_ms": 788.8485717773438,
+      "saved_restored": 6,
+      "flags": {
+        "[1, 1, -1, -1]": 6
+      }
+    },
+    {
+      "frame": 13,
+      "step": 20,
+      "mode": "car",
+      "phase": "W13_car",
+      "stats": {
+        "issued": 27,
+        "ready": 27,
+        "evaluated": 27,
+        "original": 15,
+        "native": 19,
+        "primary": 6
+      },
+      "max_rank_span_ms": 787.7537231445312,
+      "saved_restored": 6,
+      "flags": {
+        "[1, 1, -1, -1]": 6
+      }
+    },
+    {
+      "frame": 14,
+      "step": 21,
+      "mode": "car",
+      "phase": "W14_car",
+      "stats": {
+        "issued": 27,
+        "ready": 27,
+        "evaluated": 27,
+        "original": 15,
+        "native": 19,
+        "primary": 6
+      },
+      "max_rank_span_ms": 788.36962890625,
+      "saved_restored": 6,
+      "flags": {
+        "[1, 1, -1, -1]": 6
+      }
+    },
+    {
+      "frame": 15,
+      "step": 22,
+      "mode": "split",
+      "phase": "W15_split",
+      "stats": {
+        "issued": 23,
+        "ready": 23,
+        "evaluated": 28,
+        "original": 16,
+        "native": 16,
+        "primary": 8
+      },
+      "max_rank_span_ms": 788.6044921875,
+      "saved_restored": 8,
+      "flags": {
+        "[1, 1, -1, -1]": 8
+      }
+    },
+    {
+      "frame": 16,
+      "step": 23,
+      "mode": "local",
+      "phase": "W16_local",
+      "stats": {
+        "issued": 0,
+        "ready": 0,
+        "evaluated": 26,
+        "original": 19,
+        "native": 21
+      },
+      "max_rank_span_ms": 787.6564331054688,
+      "saved_restored": 0,
+      "flags": {}
+    },
+    {
+      "frame": 17,
+      "step": 24,
+      "mode": "base",
+      "phase": "W17_base",
+      "stats": {
+        "issued": 0,
+        "ready": 0,
+        "evaluated": 0,
+        "original": 40
+      },
+      "max_rank_span_ms": 792.9967041015625,
+      "saved_restored": 0,
+      "flags": {}
+    },
+    {
+      "frame": 18,
+      "step": 25,
+      "mode": "seed",
+      "phase": "C32_32048",
+      "stats": {
+        "issued": 0,
+        "ready": 0,
+        "evaluated": 0,
+        "original": 40
+      },
+      "max_rank_span_ms": 883.5487670898438,
+      "saved_restored": 0,
+      "flags": {}
+    },
+    {
+      "frame": 19,
+      "step": 26,
+      "mode": "seed",
+      "phase": "C32_32048",
+      "stats": {
+        "issued": 0,
+        "ready": 0,
+        "evaluated": 0,
+        "original": 40
+      },
+      "max_rank_span_ms": 2018.71630859375,
+      "saved_restored": 0,
+      "flags": {}
+    },
+    {
+      "frame": 20,
+      "step": 27,
+      "mode": "car",
+      "phase": "C32_32048",
+      "stats": {
+        "issued": 32,
+        "ready": 32,
+        "evaluated": 32,
+        "native": 14,
+        "primary": 15,
+        "original": 11
+      },
+      "max_rank_span_ms": 2019.96630859375,
+      "saved_restored": 15,
+      "flags": {
+        "[1, 1, -1, -1]": 15
+      }
+    },
+    {
+      "frame": 21,
+      "step": 28,
+      "mode": "split",
+      "phase": "C32_32048",
+      "stats": {
+        "issued": 27,
+        "ready": 26,
+        "evaluated": 32,
+        "native": 18,
+        "primary": 12,
+        "original": 10
+      },
+      "max_rank_span_ms": 2033.476318359375,
+      "saved_restored": 12,
+      "flags": {
+        "[1, 1, -1, -1]": 12
+      }
+    }
+  ],
+  "weight_hash_verified": 99,
+  "method": "source matches live weight digest and displaced matches alias on primary. 8 sender signature sums mod 2^128 and row counts vs receiver and FFN recv_rows; per rank/step/layer; no cross-configuration equality claim."
+}

@@ -1,0 +1,198 @@
+{
+  "job": "skew/s22rnv34",
+  "diagnostic_only": true,
+  "sources": {
+    "audit/q4-run-index-v2-20261229.json": {
+      "path": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/q4-run-index-v2-20261229.json",
+      "sha256": "b3c98c4369bf436ed2c88a037aaf7fd3c7c14fbd6da27be1c662e9295c60ef37"
+    },
+    "audit/q4-order-20261229.json": {
+      "path": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/q4-order-20261229.json",
+      "sha256": "15fd9fb6233e9307d6d8d36d902b7e57859d380461391ee0553d26fcaa04ea89"
+    },
+    "audit/q4-whole-20261229.json": {
+      "path": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/q4-whole-20261229.json",
+      "sha256": "eea3cd86b22d19ac1551c854872d8c5f5ad587b48f62dad9a5796f7b56fb1578"
+    },
+    "package/online.cpp": {
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv34/package/online.cpp",
+      "sha256": "600b794df54ee582aec84a951f647c03551760f8ccef0637abe1593977bfda99"
+    },
+    "package/q4clock.py": {
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv34/package/q4clock.py",
+      "sha256": "d741c400aa9c0d347e97de75c6b34716bda6299c6b7df0c5f5dad135aabe6bcc"
+    },
+    "package/q4shadow.py": {
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv34/package/q4shadow.py",
+      "sha256": "def68617233772e70a452d82ca30ad8e006aff81bb8304ff1769baa623a7ff27"
+    },
+    "package/image_dispatch.py": {
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv34/package/image_dispatch.py",
+      "sha256": "e82b9d1abbb85f68019dbe59bdfd103492fac2d8836230571ce83f7707523a02"
+    },
+    "code/prediction.py": {
+      "path": "/home/elongao/param_test/vllm-workspace/generated/MUSA-90035/module-analysis/prediction.py",
+      "sha256": "56846b11421563a13f2370bde342853f15e07bca22124ffbd3321777e5487c3b"
+    },
+    "audit/q4-choice-20261229.json": {
+      "path": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/q4-choice-20261229.json",
+      "sha256": "c86ec3a50d75835b2d02a0b23bb24f95187e38e3763f48de867350da35bab424"
+    },
+    "data/decisions34.csv": {
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/m64-probe-20261222/goal-race34/decisions34.csv",
+      "sha256": "5d591fc812ae0930610b99c3aeb41c942d8d81d1e8bfd3e1104add22a446744f"
+    },
+    "package/rolling_cpu.cpp": {
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv34/package/rolling_cpu.cpp",
+      "sha256": "a2c99cd9ce632816c20c08e46172e10d86836f4c443e78d10bcd7be98c3f8fa3"
+    },
+    "package/pair_device.py": {
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv34/package/pair_device.py",
+      "sha256": "038800084ce08dcdcb93864ac3614f2041396f1135949e47ba5e91fe989bddf6"
+    },
+    "data/witness34.py": {
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/m64-probe-20261222/goal-race34/witness34.py",
+      "sha256": "c4ff0419812e704904107430c5646a274caca9b2a2df65e786cfbe530d8184bf"
+    },
+    "raw/q4clock-rank0.jsonl": {
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv34/mirror/q4f6r-data/q4clock-rank0.jsonl",
+      "sha256": "735a0e70fb9430dbf774d85364bab76c01db4be40992d3d5a3e068d71a6844da"
+    },
+    "raw/q4clock-rank1.jsonl": {
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv34/mirror/q4f6r-data/q4clock-rank1.jsonl",
+      "sha256": "5c870eadb87d176438eff6ab6fb13ecfd2f78694818fb21c13418383cd11e377"
+    },
+    "raw/q4clock-rank2.jsonl": {
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv34/mirror/q4f6r-data/q4clock-rank2.jsonl",
+      "sha256": "982a1fae81b53aa8eff6706a229456dadb1782bb27a9290993d431b06d8f5eed"
+    },
+    "raw/q4clock-rank3.jsonl": {
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv34/mirror/q4f6r-data/q4clock-rank3.jsonl",
+      "sha256": "ccd6fbb0797b5a91b14889ad9d26531dcaffde9b2ec5d03b9ac7f3a053a6d70a"
+    },
+    "raw/q4clock-rank4.jsonl": {
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv34/mirror/q4f6r-data/q4clock-rank4.jsonl",
+      "sha256": "9aa5a5cc76a85ed2e332f7cea80fbbeabcd7ba6865a0d6a25468839b6fb95951"
+    },
+    "raw/q4clock-rank5.jsonl": {
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv34/mirror/q4f6r-data/q4clock-rank5.jsonl",
+      "sha256": "f725c276ea0bee1babbfe51cbe012535765ac9c582f99bd496547933ce1362fb"
+    },
+    "raw/q4clock-rank6.jsonl": {
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv34/mirror/q4f6r-data/q4clock-rank6.jsonl",
+      "sha256": "4cb3597f34a1d2d72d8a5162e7cf119fd4ef8e4d68d05ac352d326988fb4f5f5"
+    },
+    "raw/q4clock-rank7.jsonl": {
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv34/mirror/q4f6r-data/q4clock-rank7.jsonl",
+      "sha256": "4cd8fa564cd20958473254e43bf0bc23209b263ecfd99912b98d531d9e7bda3e"
+    },
+    "package/q4act.py": {
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/s22rnv34/package/q4act.py",
+      "sha256": "63ae88f7173506547249f7cf6ac5c62bbca4e896f61aa7b20f99b9b082d1b613"
+    },
+    "design/report": {
+      "path": "/home/elongao/Paper/big/doc/Benefit-Aware-Predictive-Expert-Localization-for-ProbeEP.md",
+      "sha256": "5476f0e7210c4f7334cfa209be379bb865b95039ecb4d4f6f9435e24dc54bf4d"
+    },
+    "design/paper": {
+      "path": "/home/elongao/Paper/papers/Benefit-Aware-Predictive-Expert-Localization-for-ProbeEP/ieee-draft/main.tex",
+      "sha256": "e1e573cdb327c40aa6760c3522257eebd15c8fc15371ddc2c8063ea6931b562a"
+    },
+    "code/settlement.py": {
+      "path": "/home/elongao/param_test/vllm-workspace/generated/MUSA-90035/module-analysis/settlement.py",
+      "sha256": "5fe09276b9d04c7a1c7cf09157f3715ae56227dd6f329d5760a6b71fc177e2b1"
+    },
+    "data/polls34.csv": {
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/m64-probe-20261222/goal-race34/polls34.csv",
+      "sha256": "e1cdae754bf40c6326c650dd212acf0d0b537741055b4ae44e82731d4417e2dc"
+    },
+    "data/analyze34.py": {
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/m64-probe-20261222/goal-race34/analyze34.py",
+      "sha256": "2d1477637cc3879ff837e8a5575efac4c640e4ec61b589748cc52546fdb453d8"
+    },
+    "data/gate34.cpp": {
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/m64-probe-20261222/goal-race34/gate34.cpp",
+      "sha256": "5b8ffd46e9afcc9926cbac781f21f54e3e9353b0d4043c143c35e80609b72e66"
+    },
+    "code/decisions.py": {
+      "path": "/home/elongao/param_test/vllm-workspace/generated/MUSA-90035/module-analysis/decisions.py",
+      "sha256": "84b4b6d17561373fa8f4b172de16d735b660110bba9586e5bfdbfe808f5ee130"
+    },
+    "data/quality34.json": {
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/m64-probe-20261222/goal-race34/quality34.json",
+      "sha256": "857a9ea7ef858dc8c989b7ef8ddc427a188680e9169f56b5fb4485db9eb6c9bf"
+    },
+    "code/consumption.py": {
+      "path": "/home/elongao/param_test/vllm-workspace/generated/MUSA-90035/module-analysis/consumption.py",
+      "sha256": "718efab278323799453a665ebed82902ad924c894b15724b28d1288afe6c8697"
+    },
+    "data/quality34.csv": {
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/m64-probe-20261222/goal-race34/quality34.csv",
+      "sha256": "7046ea04442a42aa233c0be101fd9a6ce918e9c5575ad8bcc2433d7e078f5e03"
+    },
+    "data/quality34.py": {
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/m64-probe-20261222/goal-race34/quality34.py",
+      "sha256": "b297f48331fe0550f5aec03f6de2a2c5ca80e29fac1ce5867d804e7ae3243626"
+    },
+    "data/pairs34.csv": {
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/m64-probe-20261222/goal-race34/pairs34.csv",
+      "sha256": "abd25877d4abe765fa9f6ac9d4de2ca25a58156e48277d60db691d304400f91a"
+    },
+    "data/forwards34.csv": {
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/m64-probe-20261222/goal-race34/forwards34.csv",
+      "sha256": "6b64336eccd5432b361fc26f6ac0f3ebcb1ddd376f404c9f85e95a58c8a8bb0e"
+    },
+    "data/layers34.csv": {
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/m64-probe-20261222/goal-race34/layers34.csv",
+      "sha256": "fec72a3983cbfd05a84803d177ae87ed68bac1d11f271986482808e78e2d5ac8"
+    },
+    "data/matched34.csv": {
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/m64-probe-20261222/goal-race34/matched34.csv",
+      "sha256": "b2c9931473e99a6aa0e42bdacae1621671cb7a666774a0278281dfb7d90fac53"
+    },
+    "data/contrast34.py": {
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/m64-probe-20261222/goal-race34/contrast34.py",
+      "sha256": "8df965e6b01c13ebabc2eddeace52bb160156a4dd99bacb2b2d9b61efabaf791"
+    },
+    "code/timing.py": {
+      "path": "/home/elongao/param_test/vllm-workspace/generated/MUSA-90035/module-analysis/timing.py",
+      "sha256": "71c5b2e503f874f67b5aa7b8a5f296623ed7a5ac844bcd2d17016a6a47599cb6"
+    },
+    "data/host34.csv": {
+      "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204/22-ep2-baseline-20261214/qwen4-replay-20261218/status-20261220T0811/q4-gains/f6ade2cf-adaptation/skew/m64-probe-20261222/goal-race34/host34.csv",
+      "sha256": "beddee4bd31aecedde01d4916570e6fc25aafa3dad5062326ef2e4ed802c3a3b"
+    },
+    "code/alignment.py": {
+      "path": "/home/elongao/param_test/vllm-workspace/generated/MUSA-90035/module-analysis/alignment.py",
+      "sha256": "39ad155b52711e3504debbaa53456e082c9d2196fd2cf00e43219659b777c7a0"
+    }
+  },
+  "outputs": {
+    "accuracy.csv": "7e0f3e554425cecdde8b99d640987ffeccd099d62972155038e4962a76174a5e",
+    "accuracy.json": "80bb48f3a80c2cc456a1df5be7751aaca18c8aef6e613028fdd169e399a83321",
+    "alignment.csv": "66f35c89723773b71ca5967b79d6df6782290a589daf66690b0863152b6c6042",
+    "alignment.json": "b37817ee62c61c7d9328e54185559031d3a34b27716c8351c19fb433e84def8b",
+    "competition.csv": "2f7579e0280aa67095a5b7cac6ba146ce2b17a0491297a3bf95e0db20cba18ad",
+    "competition.json": "548c889e6e4f0839f554421a206ebbd4d577600e823721641f3cd9049d512a0c",
+    "consumption.csv": "89768e7bf2eaf2c8f485223daee26d1c1322127a26f7c9f66008bcb11929adec",
+    "consumption.json": "94441b8ea469b0d9f7cfc132e3ed1714ce888e8d00fe89858f5bed92800c01ee",
+    "dispatch.csv": "59c2ad5ecc5cf21eb263e1fa529a58a2dc2404b049aebd4bab831dbacf5fccaf",
+    "dispatch.json": "78131f40d6e6f7c8297179c72ab8772d3c4ac023daab9a9f8aa3370d1e87bf8e",
+    "index.html": "00e4d45de848826f3be8540acc9ccbb91b741a7f3c5e7c13541d8985a12e379f",
+    "modules.csv": "94084f1440ed7dc9df99666df01b7d867606472fb4dcaedb59b6db0952d3e114",
+    "net.csv": "8d37c2cf1a5e11330fabd9aeea7af982b7272dc84fd751a264a8b711bedc9f24",
+    "net.json": "d8831d40a3ca84486bcadad19ddfc1fa97b432ab517f55329696e5ecf6490d97",
+    "opportunity.csv": "1d3978fca6e23cbe8dccea3db3cb57f57eab77df8aaec29b8f105960e2ce7bd2",
+    "opportunity.json": "5d81e33b2a5b1f75e96d2fb26b4dfd44c0b6ae8ee92c9f96e57cdd17438f825d",
+    "prediction.csv": "af0e9831be89b66f01fbbbf6c9542ab1427690a16acf2b6917976dbad234e21d",
+    "prediction.json": "c5d6b415306035ae090caa0113a53c2644d38450bd73698422b0ebc538c76674",
+    "quality.csv": "1e05a6b24f466e8ccb1d0beba2bfa743f9ee95baffabed621c4a19383484e535",
+    "quality.json": "4874c5b77f692dd7911ab8765c265c0790b3dc978ea961a850374e91fb1f5385",
+    "router.csv": "c81df7b53a1398513094a98be294c7aaf31cb76e7b27c0d1f9f5d23ea50a5b5c",
+    "router.json": "9cc56d237d64a9007b94bffa34d15073dd23bdffe5dd8502011eea2c6584dcc2",
+    "screen.csv": "04ff8ea15880d99d6a272d2e57f3e7610c9582851567187078cd1ad21ec9e429",
+    "screen.json": "2d84a5c79fe4b9018a53eb9a6d04ca9b669967a16d50f41950d8a5ff63e2edf1",
+    "transfer.csv": "fd6be74f6ad2ab474d4454ff3acfff7e66c317ec05b00b75d0eee986a8422802",
+    "transfer.json": "5e35ac69d2235c1360a8b177cad67debfbd6ced746c2920c4373929ed36f62dd"
+  }
+}

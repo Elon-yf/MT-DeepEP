@@ -1,0 +1,156 @@
+{
+  "id": "transfer",
+  "title": "预搬成效：权重到达后有没有用上",
+  "question": "发起后未采用，是权重来晚了，还是候选没有胜出？",
+  "finding": "262次发起，261次就绪，99次采用。未采用的163次对应978MiB。唯一未就绪的是C32 Split层号0，即使赶上也以8比9落后。",
+  "basis": "按帧和层号逐条核对轮询、采用及安装行数。每次按6MiB计，第二次轮询新增就绪1次，改变选择0次。",
+  "action": "预测偏向常驻、但两次历史未同时支持的标记1发起11次，采用0次。先在独立输入上复核这组，比较暂缓发起与照常发起。",
+  "boundary": "未采用量是本轮发起的权重载荷；不等于链路实测流量，更不能直接换算为可节省时间。",
+  "falsify": "若更多样本中迟到者本可严格胜出，且提前就绪能缩短整帧耗时，再优先改搬运时序。",
+  "sources": [
+    "audit/q4-run-index-v2-20261229.json",
+    "audit/q4-whole-20261229.json",
+    "audit/q4-choice-20261229.json",
+    "data/decisions34.csv",
+    "data/polls34.csv",
+    "data/analyze34.py",
+    "data/gate34.cpp",
+    "code/decisions.py"
+  ],
+  "table": [
+    [
+      "并发与策略",
+      "发起",
+      "就绪",
+      "采用",
+      "严格优",
+      "未用MiB"
+    ],
+    [
+      "C1 car",
+      112,
+      112,
+      34,
+      17,
+      468
+    ],
+    [
+      "C1 local",
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      "C1 split",
+      91,
+      91,
+      38,
+      24,
+      318
+    ],
+    [
+      "C32 car",
+      32,
+      32,
+      15,
+      9,
+      102
+    ],
+    [
+      "C32 split",
+      27,
+      26,
+      12,
+      8,
+      90
+    ]
+  ],
+  "metrics": {
+    "by_group": {
+      "C1 car": {
+        "issued": 112,
+        "ready": 112,
+        "primary": 34,
+        "strict": 17,
+        "tie": 17,
+        "unused_MiB": 468,
+        "late_only": 0,
+        "changed": 0,
+        "flag1_issued": 5,
+        "flag1_used": 0
+      },
+      "C1 local": {
+        "issued": 0,
+        "ready": 0,
+        "primary": 0,
+        "strict": 0,
+        "tie": 0,
+        "unused_MiB": 0,
+        "late_only": 0,
+        "changed": 0,
+        "flag1_issued": 0,
+        "flag1_used": 0
+      },
+      "C1 split": {
+        "issued": 91,
+        "ready": 91,
+        "primary": 38,
+        "strict": 24,
+        "tie": 14,
+        "unused_MiB": 318,
+        "late_only": 0,
+        "changed": 0,
+        "flag1_issued": 4,
+        "flag1_used": 0
+      },
+      "C32 car": {
+        "issued": 32,
+        "ready": 32,
+        "primary": 15,
+        "strict": 9,
+        "tie": 6,
+        "unused_MiB": 102,
+        "late_only": 1,
+        "changed": 0,
+        "flag1_issued": 1,
+        "flag1_used": 0
+      },
+      "C32 split": {
+        "issued": 27,
+        "ready": 26,
+        "primary": 12,
+        "strict": 8,
+        "tie": 4,
+        "unused_MiB": 90,
+        "late_only": 0,
+        "changed": 0,
+        "flag1_issued": 1,
+        "flag1_used": 0
+      }
+    },
+    "totals": {
+      "issued": 262,
+      "ready": 261,
+      "primary": 99,
+      "strict": 58,
+      "tie": 41,
+      "unused_MiB": 978,
+      "late_only": 1,
+      "changed": 0,
+      "flag1_issued": 11,
+      "flag1_used": 0
+    },
+    "not_ready": [
+      {
+        "frame": 21,
+        "step": 28,
+        "layer": 0,
+        "candidate": 8,
+        "resident": 9
+      }
+    ]
+  },
+  "script": "decisions.py"
+}

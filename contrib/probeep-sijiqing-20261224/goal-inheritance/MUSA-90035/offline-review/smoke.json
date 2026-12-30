@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "checks": {
+    "index": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/q4-run-index-v2-20261229.json",
+    "sha256": "b3c98c4369bf436ed2c88a037aaf7fd3c7c14fbd6da27be1c662e9295c60ef37",
+    "old_files": 66,
+    "deployments": 1504,
+    "client_pairs": 9,
+    "forward_rows": 76,
+    "replay_contrasts": 144,
+    "matched_R_S": 3840,
+    "event_counts": {
+      "windows": 1638,
+      "late": 1638,
+      "missing": 1,
+      "evaluated": 1169,
+      "issued": 808,
+      "ready": 807,
+      "primary": 297,
+      "actual": 704853,
+      "uplift": 173,
+      "tie": 124
+    },
+    "files": {
+      "origin.json": "0b95e376ff79a057918ecc2551de6d7be334165fe541a4e36f3c32ff7276b073",
+      "stages.json": "f948fe382d140ae7317ce79ad1e11e4358946d3d26d26079643cb24ba58928cb",
+      "clients.json": "6c7a0b75af8c03cb9cac8d227de3ff1cd8f90bd30b0a12eccdfdfcf5ad793716",
+      "matrix.json": "20de8efc53fee0190fc459f61b7c0cc5a840a613070d5c05a4447ae81a26b746",
+      "frozen.json": "b5b6a08b4a3d8397953a4982df682b70980529d2b48e40cd4240763a8d1cab4c",
+      "paired-stages.csv": "f7506ea93575305d2e657111467d9057a0d73c602b6c0fb5c22a28171852cfec",
+      "frozen-costs.csv": "0fff5e836857dfe2fe32b9e4bb95e90aa0041d3fdad8b3365578f44a78aec9bb",
+      "path-counts.csv": "57a156ffca5d21671aba8b539c76b09c20724ff3d6ef0e723b003b5605b01c9a"
+    }
+  },
+  "rejected": {
+    "lost layer": "partial layer timing",
+    "clock": "span mismatch",
+    "layout": "unmatched input or layout",
+    "missing repeat": "incomplete repeat",
+    "duplicate": "duplicate or unnamed request",
+    "digest": "unverified client: /tmp/tmpmwujvxy1/client.jsonl"
+  },
+  "single": "skew/s22rnv33",
+  "scripts": {
+    "clients.py": "ee37431adb0223f7e41f11b177007f43bf74ea25514c3b7df65ed43644bf395a",
+    "physical.py": "1eb9c09a1030e94a456f754e380888fec961d15d6b0997dd3b6ab8fce13c5e72",
+    "frozen.py": "95d7e7794a7bf22ed1d7630b58c2c7c23b63fb3bca20cfec09d65d520eb8787c",
+    "review.py": "f8e531c0cb6a39d0d8dea584b376efdbc626a60ff255b831c2d63ce099789f56",
+    "origin.py": "e76b982109c2b0192500a237e627b84600c4ea16682612d3cfaf8ffe2bd7f58c",
+    "stages.py": "85cae09ca75983338b5fdfcd92ee92e817a5247ad6fcb325586c5bf7f8a727fa"
+  }
+}

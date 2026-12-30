@@ -1,0 +1,29 @@
+{
+  "repo": "/home/elongao/param_test/vllm-workspace",
+  "branch": "main",
+  "head": "1a3ac94d0d5cbefb3c1476fb8b8a6c8065a6d885",
+  "state": "worktree",
+  "files": {
+    "generated/MUSA-90035/module-analysis/alignment.py": "39ad155b52711e3504debbaa53456e082c9d2196fd2cf00e43219659b777c7a0",
+    "generated/MUSA-90035/module-analysis/analyze.py": "85e0dbb7801f52a408dba605f33241b8513eee54a59167cb5e0a4c6cee088a2a",
+    "generated/MUSA-90035/module-analysis/consumption.py": "718efab278323799453a665ebed82902ad924c894b15724b28d1288afe6c8697",
+    "generated/MUSA-90035/module-analysis/decisions.py": "84b4b6d17561373fa8f4b172de16d735b660110bba9586e5bfdbfe808f5ee130",
+    "generated/MUSA-90035/module-analysis/prediction.py": "56846b11421563a13f2370bde342853f15e07bca22124ffbd3321777e5487c3b",
+    "generated/MUSA-90035/module-analysis/render.py": "42c3ac37cc425c47c8ca962595383926b24cef4dcdfa15bf5e0f3ba2b0dec749",
+    "generated/MUSA-90035/module-analysis/settlement.py": "5fe09276b9d04c7a1c7cf09157f3715ae56227dd6f329d5760a6b71fc177e2b1",
+    "generated/MUSA-90035/module-analysis/timing.py": "71c5b2e503f874f67b5aa7b8a5f296623ed7a5ac844bcd2d17016a6a47599cb6",
+    "generated/MUSA-90035/module-analysis/verify.py": "028ac9d79bbbac28cfd149d6e9b9f790b8f806cc2b923aad0d4e35638e9c436b",
+    "generated/MUSA-90035/module-analysis/README.md": "918dd3d40c72def1fa734b47e879ed31bda9969736d8e83abbfc38b42bfe3ae6"
+  },
+  "smoke": {
+    "passed": true,
+    "evidence": {
+      "/home/elongao/param_test/vllm-workspace/generated/MUSA-90035/module-analysis/smoke.json": "f4bf6fdb143cd192233fd5c88fe504c0d16cda7701a88bb1766af1773fbf3ef1",
+      "/home/elongao/param_test/vllm-workspace/generated/MUSA-90035/module-analysis/results/manifest.json": "c81d4869a37c7a131eca6737d7edf2a7c346c138d79b49b9c0471c63ebed958a"
+    }
+  },
+  "open_file": {
+    "path": "/home/elongao/param_test/vllm-workspace/generated/MUSA-90035/module-analysis/analyze.py",
+    "sha256": "85e0dbb7801f52a408dba605f33241b8513eee54a59167cb5e0a4c6cee088a2a"
+  }
+}

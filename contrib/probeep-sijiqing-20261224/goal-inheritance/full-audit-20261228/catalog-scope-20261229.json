@@ -1,0 +1,58 @@
+{
+ "roots": {
+  "baseline": {
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/qwen-baseline-20261204",
+   "files": 202456,
+   "bytes": 7081746810,
+   "verified_local": 202456,
+   "not_regular": 6
+  },
+  "q4_handoff": {
+   "path": "/home/elongao/.codex/reviews/mt-deepep-sijiqing-sync-20261224",
+   "files": 432,
+   "bytes": 19247918,
+   "verified_local": 432
+  },
+  "attempt16": {
+   "path": "/home/elongao/.codex/reviews/prefill-live-20261201/predictor-competition/attempt-16/qwen-live29-83-predicted-competition-16",
+   "files": 79,
+   "bytes": 2369532,
+   "verified_local": 79
+  },
+  "promoe": {
+   "path": "/home/elongao/Paper/big/reproduction-worktrees/promoe/reproduction/evidence/promoe-predictor-learned-online01-deepseek-full-20261123/unpacked/promoe-predictor-learned-online01-deepseek/output",
+   "files": 1885,
+   "bytes": 167469726,
+   "verified_local": 1885
+  },
+  "q3_private": {
+   "path": "/home/elongao/Paper/big/reproduction-worktrees/probeep-r277ab-qwen-20261204",
+   "files": 254,
+   "bytes": 3672017,
+   "verified_local": 254
+  },
+  "fork": {
+   "path": "/home/elongao/param_test/MT-DeepEP-fork-sync-20261224-a/contrib/probeep-sijiqing-20261224",
+   "files": 298,
+   "bytes": 5850283,
+   "verified_local": 298
+  },
+  "paper": {
+   "path": "/home/elongao/Paper/papers/Benefit-Aware-Predictive-Expert-Localization-for-ProbeEP",
+   "files": 6038,
+   "bytes": 159466515,
+   "verified_local": 6038,
+   "not_regular": 4566
+  },
+  "ep2_commands": {
+   "path": "/home/elongao/.codex/skills/probeep-qwen-ep2/scripts",
+   "files": 366,
+   "bytes": 3354541,
+   "verified_local": 366
+  }
+ },
+ "path": "/home/elongao/.codex/reviews/probeep-full-audit-20261228/file-catalog-20261229.csv.gz",
+ "time": "2026-12-29T07:29:27.036583+08:00",
+ "sha256": "a5b23e53985da610d6f22d46b9b4c682583676e03fbfde91b99de4e64af2d556",
+ "method": "regular files in named evidence folders; no VCS store, interpreter caches, virtual envs, credential files or symlinks. Local hashes establish file identity, not execution. Join f6 and gpu-out identity keys to Q4 and 83 receipts. No attribution by folder name alone."
+}

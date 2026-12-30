@@ -1,0 +1,82 @@
+<none>:<none> sha256:c7a6ba7357fcfa12b30a3e7b78d17d739d30d3115591bff2d10276e99b208732 39.8GB
+__IMG22_INSPECT_DONE__
+> ^Cseradmin@worker31022:~$
+__F2__radmin@worker31022:~$
+id=sha256:c7a6ba7357fcfa12b30a3e7b78d17d739d30d3115591bff2d10276e99b208732 size=39779315381 layers=55
+__F2D__
+__F3__radmin@worker31022:~$
+ad4dcc5dd1eda7f991ee7127eae684ecb742a28b3b96a848621ae7b9aaeffb07  -
+container=cc7cf15bcaf5 name=r126-ll-1328-decode-2-lzyzl-2 image=harbor.mthreads.com:4433/cloud-mirror/mcconline/inference/sglang:v0.5.16-ph1-5.2.0-torch2.11.0.post2-20260922-mimo status=Up 3 weeks
+container=06a5fc003c45 name=yf-vsa-profile-e68a5ba1 image=a3f0208fb2b9 status=Up 3 weeks
+container=389f6c754e15 name=yf-wisp-ttft-live-resize-20261117-v8-gpu6 image=fdb24a440dcc status=Up 5 weeks
+container=1ef39cb28f28 name=yf-pds-prefill-capture03-gpu3 image=a3f0208fb2b9 status=Up 5 weeks
+container=b4af51f39aaf name=yf-promoe-pf-ds2raw06r01-trace-static-static-gpu2 image=a3f0208fb2b9 status=Up 5 weeks
+container=0a4d69f7eec5 name=yf-promoe-pf-ds2raw06r01-main-to-to-gpu2 image=a3f0208fb2b9 status=Up 5 weeks
+container=974fb86dc449 name=yf-promoe-pf-ds2raw06r01-main-promoe-promoe-gpu2 image=a3f0208fb2b9 status=Up 5 weeks
+container=0e1215ca55f0 name=yf-promoe-pf-ds2raw04r01-main-promoe-promoe-gpu2 image=a3f0208fb2b9 status=Up 5 weeks
+container=6a55b13b9466 name=yf-wisp-ttft-live-resize-20261117-v7-gpu6 image=fdb24a440dcc status=Up 5 weeks
+container=f89299161ea2 name=yf-promoe-pf-ds2raw04r01-main-lru-lru-gpu2 image=a3f0208fb2b9 status=Up 5 weeks
+container=30088d39f63b name=yf-promoe-pf-ds2raw04r01-main-static-static-gpu2 image=a3f0208fb2b9 status=Up 5 weeks
+container=f67bf21d71c5 name=yf-promoe-pf-ds2raw04r01-qual-to-to-gpu2 image=a3f0208fb2b9 status=Up 5 weeks
+container=34226cff1fb5 name=yf-promoe-pf-ds2raw04r01-qual-promoe-promoe-gpu2 image=a3f0208fb2b9 status=Up 5 weeks
+container=b364f9d646d1 name=yf-promoe-pf-ds2raw04r01-qual-lru-lru-gpu2 image=a3f0208fb2b9 status=Up 5 weeks
+container=f68118c47d99 name=yf-promoe-pf-ds2raw04r01-qual-static-static-gpu2 image=a3f0208fb2b9 status=Up 5 weeks
+container=99fc6ebe2442 name=yf-promoe-campaign01-ds2raw04r01-cpu image=a3f0208fb2b9 status=Up 5 weeks
+container=1bea90079cf4 name=yf-wisp-ttft-live-resize-20261117-v6-gpu6 image=fdb24a440dcc status=Up 5 weeks
+container=21a87d02bfa0 name=yf-pds-prefill-qual03-gpu3 image=a3f0208fb2b9 status=Up 5 weeks
+container=382496ab5777 name=yf-pds-prefill-qual02-gpu3 image=a3f0208fb2b9 status=Up 5 weeks
+container=dfabbf56a755 name=yf-promoe-pf-ds2proqual01-promoe-gpu2 image=a3f0208fb2b9 status=Up 5 weeks
+container=d50dfc08b4ca name=yf-promoe-pf-ds2lruqual01-lru-gpu2 image=a3f0208fb2b9 status=Up 5 weeks
+container=b458ca6ee011 name=yf-promoe-pf-ds2qual02-static-gpu2 image=a3f0208fb2b9 status=Up 5 weeks
+container=7ec68914b29f name=yf-pds-prefill-qual01-gpu3 image=a3f0208fb2b9 status=Up 5 weeks
+container=548d78da9e92 name=yf-promoe-pf-ds2qual01-static-gpu2 image=a3f0208fb2b9 status=Up 5 weeks
+container=affba4d10d31 name=yf-specfit-indexcopy-firstquery-v2-gpu0 image=a3f0208fb2b9 status=Up 5 weeks
+container=29ea127f717a name=yf-specfit-indexcopy-firstquery-v1-gpu0 image=a3f0208fb2b9 status=Up 5 weeks
+container=c7008c6bc450 name=yf-specfit-sync-firstquery-v1-gpu0 image=a3f0208fb2b9 status=Up 5 weeks
+container=07f51fc57512 name=yf-yalis-main-v2-gpu4 image=a3f0208fb2b9 status=Up 5 weeks
+container=5b2bc82a40e8 name=yf-specfit-full-main-v7r2-gpu0 image=a3f0208fb2b9 status=Up 5 weeks
+container=2c71dd8da817 name=yf-specfit-full-main-v6-gpu0 image=a3f0208fb2b9 status=Up 5 weeks
+container=e0b1100cb45e name=yf-pre-table1-v1-gpu1 image=a3f0208fb2b9 status=Up 5 weeks
+container=03f02b0b10f9 name=yf-specter-full-b1-v1 image=a3f0208fb2b9 status=Up 5 weeks
+container=80160b91bb90 name=yf-specter-full-b1-cpu-v2 image=a3f0208fb2b9 status=Up 5 weeks
+container=b63ff2905862 name=yf-specter-full-b1-cpu-v1 image=a3f0208fb2b9 status=Up 5 weeks
+container=3019500cdda0 name=yf-preattn-table5-transfer-v1 image=a3f0208fb2b9 status=Up 5 weeks
+container=3f131e49af2d name=yf-wisp-main-isovram-tp1-v1 image=fdb24a440dcc status=Up 5 weeks
+container=dc834bac0142 name=yf-wisp-tp2-segment-v3 image=fdb24a440dcc status=Up 5 weeks
+container=8577b3128b58 name=yf-wisp-tp2-segment-v2 image=fdb24a440dcc status=Up 5 weeks
+container=9122dd3b36c7 name=yf-wisp-qa80-tp1-v1 image=fdb24a440dcc status=Up 5 weeks
+container=6d0338c3b5b0 name=yf-specter-q4-musa-v1 image=a3f0208fb2b9 status=Up 5 weeks
+container=73e0c07d97b4 name=yf-wisp-tp2-segment-v1 image=fdb24a440dcc status=Up 5 weeks
+container=98f9b86867d3 name=yf-specter-packed-cpu02 image=a3f0208fb2b9 status=Up 5 weeks
+container=b8a12372e0a1 name=yf-mb-int8-micro-phys7-v2 image=a3f0208fb2b9 status=Up 5 weeks
+container=7bd27887bf3f name=yf-specfit-real-e2e-v2 image=a3f0208fb2b9 status=Up 5 weeks
+container=011a1b78abb0 name=yf-wisp-ttft-tp4-v1 image=fdb24a440dcc status=Up 5 weeks
+container=01bd83da64b4 name=yf-specfit-publish-cpu-v3 image=a3f0208fb2b9 status=Up 5 weeks
+container=f9276ca23b14 name=yf-wisp-ttft-phys4-v1 image=fdb24a440dcc status=Up 5 weeks
+container=89e0a8d682f9 name=yf-promoe-codex-v2 image=a3f0208fb2b9 status=Up 5 weeks
+container=01f4a6783a2d name=yf-specter-codex-v1 image=fdb24a440dcc status=Up 5 weeks
+container=e95905253e2f name=yf-yalis-codex-v1 image=a3f0208fb2b9 status=Up 5 weeks
+container=5fd05e7c5d36 name=yf-preattn-codex-v1 image=a3f0208fb2b9 status=Up 5 weeks
+container=95ed3b1f9924 name=yf-pdscope-codex-v1 image=a3f0208fb2b9 status=Up 5 weeks
+container=dd07f6084e80 name=yf-mb-codex-v1 image=a3f0208fb2b9 status=Up 5 weeks
+container=909600c15e7b name=yf-specfit-codex-v1 image=a3f0208fb2b9 status=Up 5 weeks
+container=594a9de98544 name=yf-wisp-codex-v1 image=fdb24a440dcc status=Up 5 weeks
+container=8d3eb3cd309a name=yf-mbeval image=harbor.mthreads.com:4433/cloud-mirror/mcconline/inference/sglang:v0.5.16-ph1-5.2.0-torch2.11.0.post2-20260922-mimo status=Up 5 weeks
+container=64369da9d997 name=yf-wisp image=registry.mthreads.com/mcctest/inference/vllm:v0.28.0-ph1-5.2.0-torch2.11.0.post2-20261114 status=Up 5 weeks
+container=1c6d60b8138f name=yf-specter image=registry.mthreads.com/mcctest/inference/vllm:v0.28.0-ph1-5.2.0-torch2.11.0.post2-20261114 status=Up 5 weeks
+container=8d85e1cb6f07 name=yf-yalis image=harbor.mthreads.com:4433/cloud-mirror/mcconline/inference/sglang:v0.5.16-ph1-5.2.0-torch2.11.0.post2-20260922-mimo status=Up 5 weeks
+container=226df6535867 name=yf-moespac image=harbor.mthreads.com:4433/cloud-mirror/mcconline/inference/sglang:v0.5.16-ph1-5.2.0-torch2.11.0.post2-20260922-mimo status=Up 5 weeks
+container=5ab2ceb44595 name=yf-specfit image=harbor.mthreads.com:4433/cloud-mirror/mcconline/inference/sglang:v0.5.16-ph1-5.2.0-torch2.11.0.post2-20260922-mimo status=Up 5 weeks
+container=43f5c8950d47 name=yf-moebeyond image=harbor.mthreads.com:4433/cloud-mirror/mcconline/inference/sglang:v0.5.16-ph1-5.2.0-torch2.11.0.post2-20260922-mimo status=Up 5 weeks
+container=c4ecb8f91870 name=yf-trace-dsv2l image=harbor.mthreads.com:4433/cloud-mirror/mcconline/inference/sglang:v0.5.16-ph1-5.2.0-torch2.11.0.post2-20260922-mimo status=Up 5 weeks
+container=b8b44966eef3 name=yf-sglang image=harbor.mthreads.com:4433/cloud-mirror/mcconline/inference/sglang:v0.5.16-ph1-5.2.0-torch2.11.0.post2-20260922-mimo status=Up 5 weeks
+container=18a05def21dc name=probeep-1p1d-onecell_c4x_1121-2-lzyzl-2 image=harbor.mthreads.com:4433/cloud-mirror/mcconline/inference/sglang:v0.5.16-ph1-5.2.0-torch2.11.0.post2-20260922-mimo status=Up 6 weeks
+container=02a529c14fae name=probeep-2-lzyzl-2-20261013-deepep-n1 image=registry.mthreads.com/mcconline/inference/sglang:v0.5.16-ph1-5.2.0-torch2.11.0.post2-20260909-mimo status=Up 2 months
+container=212d43ed15b6 name=sgl-mimo-musa-5.2.0 image=registry.mthreads.com/mcconline/inference/sglang:v0.5.16-ph1-5.2.0-torch2.11.0.post2-20260909-mimo status=Up 3 months
+container=f2d48fbd1f89 name=sgl-mimo-0.5.12-0729 image=harbor.mthreads.com:4433/cloud-mirror/mcconline/inference/sglang:v0.5.12.post1-ph1-4.3.5-torch2.9.0-20260729 status=Up 3 months
+__F3D__
+__LIVE__dmin@worker31022:~$
+id=sha256:c7a6ba7357fcfa12b30a3e7b78d17d739d30d3115591bff2d10276e99b208732 size=39779315381 layers=55 created=2026-07-17T21:23:05.436825381+08:00
+ad4dcc5dd1eda7f991ee7127eae684ecb742a28b3b96a848621ae7b9aaeffb07  -
+__LIVED__
+mccuseradmin@worker31022:~$
