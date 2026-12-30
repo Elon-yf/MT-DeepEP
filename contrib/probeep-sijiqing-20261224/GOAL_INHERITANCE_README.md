@@ -38,9 +38,9 @@ goal_root="$pkg_root/goal-inheritance"
 - `sources/probeep-r277ab-qwen-20261204/`：已提交的 ProbeEP 运行源码快照。
 - `manifest.json`、`manifest.tsv`：包含上述分支内容的文件清单和 SHA256。
 
-**仍没有上传到普通 Git 分支的数据**：
-- 本地 `goal-inheritance-20261230-v2.tar.zst` 压缩包。
-- 模型文件、容器层、凭据和预测器权重。
+**明确不纳入本 PR 的外部依赖**：
+- 模型文件：此前 Qwen4-35B-A3B 使用的宿主机路径为 `/data/10.121.37.13/yf-moe/lab/models/Qwen4-35B-A3B-c93e56b8`；运行时还曾通过 `/data/10.121.37.13/yf-moe/lab/qwen4-replay-20261218/q4exp-view` 暴露模型视图。模型文件不上传 GitHub，也不作为待补数据。
+- 容器层、凭据和预测器权重：同样有意排除，不要求接手 Agent 补传。
 
 因此，当前 PR 已经是“源码 + DIY 离线分析数据 + Qwen4原始回放压缩归档分片 + 交接文档”。GitHub 分片重组后得到330,401,573字节归档；完整解包根目录为2,285,339,345字节、17,421个文件，其中Qwen4原始回放子树为2,196,699,819字节、16,152个文件；四季青22仍未完成同步。
 

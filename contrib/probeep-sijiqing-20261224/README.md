@@ -63,7 +63,7 @@
 - [`GOAL_HANDOFF_PROMPT.md`](GOAL_HANDOFF_PROMPT.md)：可直接复制给下一位 Agent 的接手提示词。
 - `goal-inheritance/`：已上传的约71MiB（74.7MB）Goal、verified、assessment、full-audit和设计材料。
 
-GitHub 分支已经包含约2.2GB Qwen4原始回放的完整压缩归档分片；模型层、容器层、凭据和预测器权重仍不进入分支，四季青22迁移仍未完成验收。
+GitHub 分支已经包含约2.2GB Qwen4原始回放的完整压缩归档分片；模型层、容器层、凭据和预测器权重是明确排除的外部依赖，不进入分支。此前Qwen4-35B-A3B模型路径记录为`/data/10.121.37.13/yf-moe/lab/models/Qwen4-35B-A3B-c93e56b8`，运行时视图为`/data/10.121.37.13/yf-moe/lab/qwen4-replay-20261218/q4exp-view`。四季青22迁移仍未完成验收。
 
 ## Qwen4 原始回放已上传到 GitHub
 

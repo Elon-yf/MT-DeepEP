@@ -42,8 +42,7 @@ goal_root="$pkg_root/goal-inheritance"
 - `goal-inheritance/MUSA-90035/papers/` 中的16份上界分析参考原文 PDF 已上传：`probe.pdf`、`albus.pdf`、`sem.pdf`、`tempo.pdf`、`free.pdf`、`swift.pdf`、`libra.pdf`、`expertflow.pdf`、`promoe.pdf`、`adap.pdf`、`craft.pdf`、`slim.pdf`、`iser.pdf`、`echo.pdf`、`fast.pdf`、`smoe.pdf`。逐篇用途和边界见 `$pkg_root/UPPER_BOUND_REFERENCE_MAP.md`。
 - 这些是用于提炼性能上界的参考原文，不是 ProbeEP 主论文；不能把参考论文中的吞吐、微基准、解码时间线或其他硬件数字直接当作 Qwen4-35B 客户端 TTFT 结果。
 - Qwen4原始回放归档已上传到 GitHub 分片；重组后为330,401,573字节，SHA256=`381964b599c3c93565a673d4fd6f47dbe9ac44846bfebf62711f01ca13cb8582`，完整解包根目录为2,285,339,345字节/17,421文件；其中原始回放子树为2,196,699,819字节/16,152文件，入口是 `goal-inheritance-20261230/sources/04-qwen4-replay/`。
-- 未上传：模型文件、容器层、凭据和预测器权重。
-- 不要把模型文件、容器层、凭据或预测器权重说成已上传。PR 里已包含可审阅的 DIY 离线分析数据、源码快照和 Qwen4 原始回放归档分片；按上面的 README 重组后即可得到完整原始回放树。
+- **明确不上传范围**：模型文件、容器层、凭据和预测器权重。此前 Qwen4-35B-A3B 模型宿主机路径记录为 `/data/10.121.37.13/yf-moe/lab/models/Qwen4-35B-A3B-c93e56b8`，运行时模型视图为 `/data/10.121.37.13/yf-moe/lab/qwen4-replay-20261218/q4exp-view`；这些是外部依赖位置，不是 clone 后路径，也不要求接手 Agent补传。PR 里已包含可审阅的 DIY 离线分析数据、源码快照和 Qwen4 原始回放归档分片；按上面的 README 重组后即可得到完整原始回放树。
 
 【四季青22原始回放状态】
 - 目标主机是 worker31022 / 10.121.31.22。

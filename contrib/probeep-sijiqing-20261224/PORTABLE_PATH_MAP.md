@@ -34,14 +34,14 @@ $goal_root/MUSA-90035/verified-20261230/核心表.md
 
 ## 没有上传内容的替换规则
 
-Qwen4 原始回放、旧服务器运行目录、模型层和容器层没有 clone 内替代路径。遇到这些前缀时，保留为“外部原始证据未随 PR 上传”，不要把它们改写成一个看似存在的仓库文件：
+Qwen4 原始回放已经有 clone 内归档入口；旧服务器运行目录、模型层和容器层仍是外部依赖。遇到这些前缀时，保留来源记录，不要把外部依赖改写成一个看似存在的仓库文件：
 
 - `/home/elongao/.codex/reviews/prefill-live-20261201/.../qwen4-replay-20261218/...`
 - `/home/elongao/.codex/reviews/mt-deepep-sijiqing-sync-20261224/...`
 - `/home/mccuseradmin/...`
 - `/data/10.121.37.13/yf-moe/lab/goal-inheritance-20261230/`（四季青22目标，当前尚未验收）
 
-这类证据只有在外部归档或四季青22目标目录完成大小、SHA256、README 回读三项验收后，才可以更新为可用入口。
+原始回放可直接使用 `goal-inheritance/raw-replay-archive/README.md` 恢复；模型、容器层和凭据有意不进入 PR。四季青22原始回放只有在目标目录完成大小、SHA256、README回读三项验收后，才可以更新为22上的可用入口。
 
 ## 不修改原始来源记录
 

@@ -73,11 +73,12 @@ $goal_root/MUSA-90035/papers/smoe.pdf        # SMoE：误预测后的队列修�
 
 详细的原文页码、公式/图表和不可外推边界见 [`UPPER_BOUND_REFERENCE_MAP.md`](UPPER_BOUND_REFERENCE_MAP.md)。`eplb.md` 和 `lplb.md` 是基线说明，不是独立论文。
 
-## 没有随 PR 上传的内容
+## 有意排除且不属于本 PR 交付的外部依赖
 
-以下内容仍没有随 PR 上传：
+- 模型文件：此前 Qwen4-35B-A3B 的宿主机路径为 `/data/10.121.37.13/yf-moe/lab/models/Qwen4-35B-A3B-c93e56b8`；运行时模型视图为 `/data/10.121.37.13/yf-moe/lab/qwen4-replay-20261218/q4exp-view`。
+- 容器层、凭据和预测器权重也有意排除。
 
-- 模型文件、容器层、凭据和预测器权重。
+这些路径只用于说明历史运行环境，不是 clone 后入口，也不要求接手 Agent补传。
 
 Qwen4 原始回放完整压缩归档已经进入 GitHub 分支，分片入口为：
 
