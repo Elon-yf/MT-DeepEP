@@ -1,70 +1,32 @@
-# MUSA-90035 / ProbeEP Goal 接手提示词
+# MUSA-90035｜交接提示词
 
-把下面整段复制给下一位 Agent。它以用户重新 clone 的 PR 为数据根，不依赖创建这份文档的机器路径。
+[交接文档](goal-inheritance/MUSA-90035/verified-20261230/HANDOFF.md) · [阶段工作表](goal-inheritance/MUSA-90035/verified-20261230/核心表.md) · [数据索引](PORTABLE_DATA_INDEX.md)
+
+用户已要求停止上一轮分析。以下内容供用户决定恢复工作时复制给接手人。
 
 ```text
-你接手的是 MUSA-90035 / ProbeEP Goal。先不要改旧文件、不要开新实机、不要改运行代码，也不要把组合均值当成 ProbeEP 独立收益。先定位 clone 根目录，再按下面顺序恢复上下文，并在开始工作前用自己的话复述“目标、当前结论、未完成项和本轮交付”。
+接手 MUSA-90035 / ProbeEP，沿用这一个 Goal。第一步先向我简短对齐：我要你回答什么、现有证据能说明什么、上轮哪几项已撤回、你准备怎样从论文推到毫秒。不要把交接当作原 Goal 已经完成。
 
-【第一步：定位 clone 后的相对路径】
-repo_root=$(git rev-parse --show-toplevel)
-pkg_root="$repo_root/contrib/probeep-sijiqing-20261224"
-goal_root="$pkg_root/goal-inheritance"
+【从哪里读】
+GitHub：Elon-yf/MT-DeepEP，分支 probeep/sijiqing-sync-20261224。
+从仓库根进入 contrib/probeep-sijiqing-20261224/goal-inheritance/。以下 H=MUSA-90035，V=H/verified-20261230。
+先读 V/HANDOFF.md、H/ProbeEP-Goal提示词.md、V/核心表.md、V/推导.md 的 §1、§2、§6、§7。
+设计以 design/Benefit-Aware-Predictive-Expert-Localization-for-ProbeEP.md 和用户确认为准。勿用开题、Overleaf、保留稿或综述代替。GitHub 上 H/papers/ 有 16 份原文。路径映射见包根 PORTABLE_PATH_MAP.md；原始回放不在 Git，缺原件时注明核验范围。
 
-先读：
-1. "$pkg_root/GOAL_INHERITANCE_README.md"
-2. "$pkg_root/PORTABLE_DATA_INDEX.md"
-3. "$pkg_root/PORTABLE_PATH_MAP.md"
-4. "$pkg_root/README.md"
-5. "$pkg_root/GOAL_HANDOFF_PROMPT.md"
-6. "$pkg_root/UPPER_BOUND_REFERENCE_MAP.md"（先确认16份参考论文分别能支撑哪类上界，哪些不能外推）
+【核心问题与方法】
+现有代码不等于完整设计。用论文原文建立时间模型，用我的方案确定动作集和约束，用本地实验提供负载、配置、基线和成本并做留出检验。三个来源分开写。先推得完整设计的条件上界和预期净节时，再比较旧代码兑现多少、差多少、优先改哪里。旧代码退化不能否定设计；也不能因未实跑而跳过理论推演。
 
-再读原 Goal 和已上传 DIY 数据：
-7. "$goal_root/MUSA-90035/ProbeEP-Goal提示词.md"
-8. "$goal_root/MUSA-90035/verified-20261230/README.md"
-9. "$goal_root/MUSA-90035/verified-20261230/核心表.md"
-10. "$goal_root/MUSA-90035/verified-20261230/推导.md"
-11. "$goal_root/MUSA-90035/goal-audit-20261230/Goal核对报告.md"
-12. "$goal_root/full-audit-20261228/README.md"
-13. "$goal_root/design/Benefit-Aware-Predictive-Expert-Localization-for-ProbeEP.md"
+1. 从 Combine 开始，用 PROBE 式5–8、图10 追同一动作的去重收发、慢卡、归并和预取截止。接上 TEMPO 式4 的激活与计算、FreeBalance 式9–10 的窗口和搬运成本。逐篇回原文核页码、对照、假设和验证方法，说明哪些量要用本地数据替换。其余论文按 V/推导.md §6 定向使用；Sem-MoE 仅 Attention-TP，FAST 仅收发，SMoE 仅纠偏。不要重扫论文库，不搬论文加速比。自行提炼的估法单列。
+2. 贯通后覆盖 H/stage-map.md 中全部 13 个阶段，按阶段匹配逐层预测、联合选址、竞争、权重预搬、Token 预发、多流水、真值纠偏、动态改派与副本消费。对同输入、路由语义、初始布局、槽位、带宽与截止，重算最晚完成和排队传导，等待只计一次。区分理想参照、受约束作用上界、可行例子、含误判及开销的预期净值。事后真值不能当在线策略。按 MoE、整层、连续40层、客户端逐级换时。
+3. 先复用 V/comparison.csv、sample.csv、frames.csv、raw.npz、schedule.csv、budget.csv 和 combine7.csv。按需查 H/作业映射.csv、H/sources.md 及 V/推导.md §2–5 的 formal60、token-live、R14、R34、R35、cost-holdout、net-fit 记录。检查部署、组批、计时、分母、重复、反例与质量。已校验项不全量重盘；缺口优先离线恢复，保留可复算的代入、误差与局限。无法点估时给有依据的范围或临界条件，仍缺则说清最小缺项和影响，不能填零或编数。
 
-需要看实现时，从 "$pkg_root/sources/probeep-r277ab-qwen-20261204/README.md" 开始，再进入 adapter/、probeep_runtime/、scripts/ 和 tests/。
+【必须保留的证据边界】
+自然512请求，U未调优、T调优、F旧固定层原型，客户端平均TTFT分别16710.36、14655.04、14603.44 ms/请求。U→T、T→F、U→F分别少2055.32、51.60、2106.92 ms；答案匹配490→483→480。说明输出变化。10%目标为原始1671.04 ms，分开报告底层调优、ProbeEP独立增量和组合；自然与Skew100、并发1/8/32及按请求加权整体分开。不同轮次不拼接。
+原表撤回：4863.55是删段情景，54.42是R35有限菜单事后最优，22.74/18.01是R35/R36另扣1 ms/启用步的条件折算。不能填入完整设计的理论上界、作用上界或净值。达标反解也不是预测。U的C1_32000第7步删Combine为78.299560 ms，旧81.299错误。
 
-【已确认的当前结论】
-- 自然负载、512 请求：U（未调优 EPLB）= 16,710.36 ms/请求；T（调优 EPLB）= 14,655.04 ms/请求；U→T = -2,055.32 ms、-12.30%。这是底层 EPLB 调优收益，不能归因给 ProbeEP。
-- F（T 配置 + 旧固定层 ProbeEP 原型）= 14,603.44 ms/请求；T→F = -51.60 ms、-0.35%。这是局部旧原型实测，不是完整设计上界。
-- 完整设计没有在同一作业、同一初态、同一路由语义下运行；完整设计客户端 TTFT 点估、相对 F 的精确差距和全局上界当前不可识别。不能填 0，不能从 U/T/F 组合均值倒推。
-- cost-holdout/net-fit 的 12 个后段留出样本中有 7/12 个预测方向错误。这个结果只约束当前预测器在该留出集上的可靠性，不能外推为全局命中率，不能用事后 routed 结果训练后宣称在线预测收益。
-- 下一步优先做同初态对照：逐请求、逐 token/layer/card 记录候选、目的卡、deadline、剩余带宽、在途传输、实际消费、完成时刻和客户端 TTFT；先分开“提前准备”和“提交前确认”，再判断跨层竞争。
-
-【数据上传状态】
-- 已上传：$goal_root/MUSA-90035/（Goal、核对、verified、assessment、offline-review，以及 `papers/` 下的16份上界分析参考原文 PDF）、$goal_root/full-audit-20261228/、$goal_root/design/，以及 $pkg_root/sources/ 中的源码快照。
-- `goal-inheritance/MUSA-90035/papers/` 中的16份上界分析参考原文 PDF 已上传：`probe.pdf`、`albus.pdf`、`sem.pdf`、`tempo.pdf`、`free.pdf`、`swift.pdf`、`libra.pdf`、`expertflow.pdf`、`promoe.pdf`、`adap.pdf`、`craft.pdf`、`slim.pdf`、`iser.pdf`、`echo.pdf`、`fast.pdf`、`smoe.pdf`。逐篇用途和边界见 `$pkg_root/UPPER_BOUND_REFERENCE_MAP.md`。
-- 这些是用于提炼性能上界的参考原文，不是 ProbeEP 主论文；不能把参考论文中的吞吐、微基准、解码时间线或其他硬件数字直接当作 Qwen4-35B 客户端 TTFT 结果。
-- 未上传：约2.2GB Qwen4 原始回放、本地压缩归档、模型文件、容器层、凭据和预测器权重。
-- 因此，不要说“所有原始数据已经在 PR 里”。PR 里是可审阅的 DIY 离线分析数据和源码；原始回放仍需要外部归档或四季青22共享目录。
-
-【四季青22原始回放状态】
-- 目标主机是 worker31022 / 10.121.31.22。
-- 计划目标目录是 /data/10.121.37.13/yf-moe/lab/goal-inheritance-20261230/。
-- 原始回放迁移尚未完成验收。没有远端大小、SHA256 和 README 回读三项证据前，不得声称已同步。
-- 容器内的 /ipfs 不是宿主机目录；没有现有挂载证据时不要创建或修改容器挂载。
-
-【证据和写作规则】
-1. U/T/F 分开，分别说明底层调优、ProbeEP 独立增量和组合变化。
-2. 自然负载、Skew100、并发1/8/32和512请求整体不混写；不同实验的差值不能直接相减去噪或拼成完整方案。
-3. 每个关键数字追到本次 clone 内的文件、字段、计时起止、分母、重复和缺失；旧文件中的历史绝对路径只作来源记录，不能当作当前入口。
-4. 区分配置事实、历史实测、离线反事实、条件推算和不可识别项。不能量化时给出缺字段、影响和最小补证，不填假数。
-5. 原始证据只读。新脚本、分析和结果另建带日期的目录，保留命令、配置、结果和 SHA256。
-6. 原 Goal 要求13个推理阶段×12列表格。若本轮只补一个局部，必须说明它对完整表格的影响，不能把局部完成说成 Goal 完成。
-7. 未得到新的明确授权前，不新增实机采集、不改运行代码、不提交、不推送、不覆盖旧 Goal。
-
-【本轮开始动作】
-先输出四段短内容：
-（1）你继承的目标；
-（2）已确认结论（标注 U/T/F）；
-（3）仍不可识别或缺证据的地方；
-（4）你准备先核验的一个最小问题及其 clone 内证据路径。
-然后从证据最强、能改变下一步判断的字段开始，不重做与当前问题无关的全量盘点。
+【输出】
+先给结论和完整核心表，原列名、顺序逐字保留：
+推理阶段｜基线耗时｜TTFT占比｜ProbeEP模块｜现有实验分析及结论｜实验数据推算的优化空间｜参考文献｜论文理论及推算依据｜理论优化上界｜ProbeEP作用上界｜预期净收益｜TTFT贡献
+先给实测阶段构成，再给该阶段基线→预计耗时、节省ms和阶段降幅，最后给占原始TTFT的贡献。明确每前向和每请求，阶段构成除同范围总耗时，阶段降幅除该段基线，TTFT贡献除原始16710.36。主表每个上界格只填一个有依据的毫秒数；短名称和原文定位即可，解释、公式、局限与改判条件放详细文档。不要把局部百分比相加。保留未调优与调优各自起点。
+仅做离线分析。未经另行授权不新增实机、不改运行代码、不迁移原始回放、不提交推送。原件只读，新结果另存。
 ```
-
-下一位 Agent 的首个回复必须先完成上述四段对齐。任何新结论都要回链到 clone 内文件或四季青22的远端回读证据；没有回链的数字只能标为待核验。

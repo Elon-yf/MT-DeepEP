@@ -4,6 +4,8 @@
 对应分支：`probeep/sijiqing-sync-20261224`
 用途：用户重新 clone 这个 PR 后，可以只用仓库内相对路径恢复 Goal、已上传的 DIY 分析数据和接手规则。
 
+**交接状态：已按用户指示停止分析。** 先读[交接文档](goal-inheritance/MUSA-90035/verified-20261230/HANDOFF.md)和[交接提示词](GOAL_HANDOFF_PROMPT.md)。历史核验已经完成，完整方案的分阶段论文推算尚未完成。旧版主表的删段值和 R35 择优值不作为理论或方案上界。
+
 ## Clone 后先定位
 
 ```bash
@@ -23,7 +25,7 @@ goal_root="$pkg_root/goal-inheritance"
 2. T 配置加旧固定层 ProbeEP 原型（F）为 **14,603.44 ms/请求**，比 T 少 **51.60 ms（0.35%）**。这是局部旧原型的实测差值，不是完整 ProbeEP 设计的收益上界。
 3. 完整设计没有在同一作业、同一初始状态和同一计时契约下运行。因此完整设计的客户端 TTFT 点估、相对 F 的精确差距和全局上界目前都**不可识别**，不得填成 0，也不得由组合均值倒推。
 4. `cost-holdout/net-fit` 的 12 个后段留出样本中有 **7/12 个预测方向错误**。这只能约束当前预测器在该留出集上的可靠性，不能外推为全局命中率，也不能用事后 routed 结果训练后宣称在线预测收益。
-5. 下一步最小闭环是同初态、同请求、同路由语义的对照：逐请求、逐 token/layer/card 记录候选、目的卡、deadline、剩余带宽、在途传输、实际消费、完成时刻和客户端 TTFT；先把“提前准备”和“提交前确认”拆开，再评估跨层竞争。
+5. 恢复工作时，先用论文公式、用户设计和已有负载推算阶段时间，再确定旧实现差距；不能把理论问题直接转为采集或改代码任务。
 
 ## DIY 数据现在到底上传了什么
 
@@ -57,13 +59,7 @@ goal_root="$pkg_root/goal-inheritance"
 | 文件清单 | `manifest.json`、`manifest.tsv` | 验证当前 clone 的文件和 SHA256 |
 | 历史路径映射 | `PORTABLE_PATH_MAP.md` | 把旧报告里的本机路径转换成 clone 路径 |
 
-如果需要脚本访问数据，先执行：
-
-```bash
-repo_root=$(git rev-parse --show-toplevel)
-goal_root="$repo_root/contrib/probeep-sijiqing-20261224/goal-inheritance"
-python3 "$goal_root/MUSA-90035/verified-20261230/verify.py"
-```
+只读复核可直接打开 [对照表](goal-inheritance/MUSA-90035/verified-20261230/comparison.csv) 和 [复算说明](goal-inheritance/MUSA-90035/verified-20261230/推导.md)。提取脚本需要外部原始归档，且会在脚本目录生成结果，单独 clone 不足以重跑。
 
 仓库内旧报告可能保留生成时的历史绝对路径，它们是来源记录，不是 clone 后的入口；实际读取时按本表的相对路径定位同名文件。
 

@@ -4,13 +4,13 @@
   "files": [
     {
       "path": "GOAL_HANDOFF_PROMPT.md",
-      "bytes": 5974,
-      "sha256": "cae4e7345953b0ee85c6011c91e2235851ce95b081b54184f848278ac5f40192"
+      "bytes": 4924,
+      "sha256": "7ff08e152fad49b5feff0535cd9d5de3891a136c765e611abff4997cd541151d"
     },
     {
       "path": "GOAL_INHERITANCE_README.md",
-      "bytes": 6287,
-      "sha256": "3c040485c2aba293edc2190f0a8b7694892717212ecbffa49e02811f5756a87c"
+      "bytes": 6540,
+      "sha256": "a861b2e4d78472c1c094dffef299911af0f05970164b134fccfbb9f5396f9512"
     },
     {
       "path": "PORTABLE_DATA_INDEX.md",
@@ -24,8 +24,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 6737,
-      "sha256": "92d3519bc931c7f12ddd5e673e167a86b65a53d5e7695bcaaab6c31244086a6e"
+      "bytes": 6866,
+      "sha256": "5f7ceccac8a5bb14cc2e81c63324863ef2c9c686a2bb9b989cd42a0c9668bf03"
     },
     {
       "path": "UPPER_BOUND_REFERENCE_MAP.md",
@@ -774,8 +774,8 @@
     },
     {
       "path": "goal-inheritance/MUSA-90035/verified-20261230/README.md",
-      "bytes": 4205,
-      "sha256": "c133c5c2df2dc1718c0080508a4891d4d38daa47e1c2dd666aa943ae957e15ba"
+      "bytes": 3848,
+      "sha256": "d2a529fadfe61ecf5fc1280b11f1740783a7b6bde3891e5757bc6fbcc9ebea96"
     },
     {
       "path": "goal-inheritance/MUSA-90035/verified-20261230/actions-smoke.log",
@@ -934,13 +934,13 @@
     },
     {
       "path": "goal-inheritance/MUSA-90035/verified-20261230/推导.md",
-      "bytes": 40948,
-      "sha256": "366f43afcb69d7ea46e5a0109c3c00a5398cab2b20ec6d2c1003e31eadec6dbf"
+      "bytes": 40829,
+      "sha256": "93f864314926ebccc9f3c4ee069d4d758093af904fb522a3a55664e57064f229"
     },
     {
       "path": "goal-inheritance/MUSA-90035/verified-20261230/核心表.md",
-      "bytes": 3294,
-      "sha256": "339bab7f5cf8f91cd19e9e4092b794397d96be363955c076569c27fb802aa222"
+      "bytes": 2673,
+      "sha256": "c957b72adc0483c8b591c3a2e360d3cce26287889992b680b7d06bf72580d7b9"
     },
     {
       "path": "goal-inheritance/MUSA-90035/versions.md",
@@ -3424,8 +3424,8 @@
     },
     {
       "path": "goal-inheritance/MUSA-90035/verified-20261230/HANDOFF.md",
-      "bytes": 7184,
-      "sha256": "b029aeaac1249790c73658861db90ced1c9257075558f9082c8306b6b89a33ec"
+      "bytes": 8910,
+      "sha256": "3dc0139e054f4c341cb6674d5564d2c6c329cc32dd6fb5b7ea81db5d75ba0782"
     },
     {
       "path": "goal-inheritance/full-audit-20261228/recovered-20261229/79/dual/q4f6-code/manifest.json",
@@ -3456,6 +3456,11 @@
       "path": "goal-inheritance/MUSA-90035/verified-20261230/action-times.csv",
       "bytes": 9239,
       "sha256": "aec94a026373a036174ebc8491602a25a1393a03005ea04fe7c66e88a5924bbf"
+    },
+    {
+      "path": "goal-inheritance/MUSA-90035/verified-20261230/交接提示词.md",
+      "bytes": 4727,
+      "sha256": "7f14be5068f77203196bd0d14c1ba2c4223544ba097ce97e189a25d6a0f944ad"
     }
   ]
 }

@@ -2,7 +2,7 @@
 
 这份目录把当前可审阅的 ProbeEP 实验代码、MT-DeepEP 上游基线和镜像交接证据放在一个位置。它是源码与文档快照，不是运行数据归档；模型、凭据、容器层、日志和预测器权重均不进入 Git。
 
-**MUSA-90035** · [性能交接](goal-inheritance/MUSA-90035/verified-20261230/HANDOFF.md) · [13 阶段核心表](goal-inheritance/MUSA-90035/verified-20261230/核心表.md) · [逐项推导](goal-inheritance/MUSA-90035/verified-20261230/推导.md)
+**MUSA-90035（已暂停，完整设计推算未完成）** · [复制交接提示词](GOAL_HANDOFF_PROMPT.md) · [性能交接](goal-inheritance/MUSA-90035/verified-20261230/HANDOFF.md) · [13 阶段工作表](goal-inheritance/MUSA-90035/verified-20261230/核心表.md) · [逐项推导](goal-inheritance/MUSA-90035/verified-20261230/推导.md)
 
 ## 目录
 
@@ -75,6 +75,6 @@ GitHub 分支没有包含约2.2GB Qwen4原始回放、模型层、容器层、�
 | `dea614bbb8c6dd589efae0197078bc4aa366cad2` | 加入 Goal 继承 README、交接提示词和数据入口 |
 | `5ed11db0e2fceeb9de4a34b15f0a5ab7c6e03e75` | 把路径改成 clone 可用的相对路径，并加入 DIY Goal/verified/full-audit/design 数据 |
 | `f701fa7073897fbbbdd0325a17f07dfb125e6fef` | 补充上界分析参考 PDF 映射、提交链说明和接手提示词入口；用 `git log -1 --format='%H %s'` 读取精确 SHA |
-| 本次文档交接 | 补充 MUSA-90035 性能交接、单值上界和阶段耗时对照；清单以 Git 实际文件为准 |
+| 本次文档交接 | 核验结果、交接提示词与阶段耗时对照；撤回旧主表对完整方案上界的解释；清单以 Git 实际文件为准 |
 
 不要 cherry-pick 其中某一个旧提交来代替完整快照；直接 clone `probeep/sijiqing-sync-20261224`，先读本文件和 `UPPER_BOUND_REFERENCE_MAP.md`。
