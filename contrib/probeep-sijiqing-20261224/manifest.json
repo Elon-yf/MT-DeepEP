@@ -4,18 +4,18 @@
   "files": [
     {
       "path": "GOAL_HANDOFF_PROMPT.md",
-      "bytes": 6570,
-      "sha256": "215c1fd58d37981f875fbf33b1be67a253b2a00c3a26d8d662b56cce8a16b9ee"
+      "bytes": 6632,
+      "sha256": "9e4c6aadff4654aca45a71d6d24394fa2191bbf81a151e5dfd6cfe8928d9b6e4"
     },
     {
       "path": "GOAL_INHERITANCE_README.md",
-      "bytes": 6945,
-      "sha256": "b263814e7f9a21f563d9ced581c1358ab68a90a8998722ba5e4e9ac685014d3f"
+      "bytes": 7029,
+      "sha256": "87c523a10d9b4a273b9291b77324bba79ec1a123ca98ef0beec589036e2263e5"
     },
     {
       "path": "PORTABLE_DATA_INDEX.md",
-      "bytes": 5032,
-      "sha256": "695408e228a86510233e12d47bfad3d606e4a96f88e8cb53d10fab129602e802"
+      "bytes": 5165,
+      "sha256": "82675eed580b86989052c327e6fd28242eacc7018506915da4fe83dbe5842951"
     },
     {
       "path": "PORTABLE_PATH_MAP.md",
@@ -24,8 +24,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 7769,
-      "sha256": "3a51821a6beb9b251f7382be4530a7e122e19a09b33abc1c2221750562a3111f"
+      "bytes": 7979,
+      "sha256": "527146874608eff160735ea1ccafd17498d2929856729fb88e1795f5c6e32d3b"
     },
     {
       "path": "UPPER_BOUND_REFERENCE_MAP.md",
@@ -2004,8 +2004,8 @@
     },
     {
       "path": "goal-inheritance/raw-replay-archive/README.md",
-      "bytes": 1876,
-      "sha256": "debff729562a30cd5762a2e1ec36d1a07fa429a2dedc21fdd61550e93c3bac4e"
+      "bytes": 1981,
+      "sha256": "9f7bf04a3dc711cb4940d83505802a305d624798b6f5e4e90693c79b7cb53f7c"
     },
     {
       "path": "goal-inheritance/raw-replay-archive/SHA256SUMS.parts",
