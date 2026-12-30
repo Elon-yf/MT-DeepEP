@@ -13,6 +13,7 @@
 - `sources/MT-DeepEP-upstream/`：从 `yingzhou-bjtu/MT-DeepEP` 获取的上游源码基线，快照提交为 `ca030a01450309bc4345ade8d143596e853f6068`。
 - `evidence/image-transfer.md`：固定运行镜像的摘要与历史跨机传输校验。
 - `evidence/image-transfer-live-20261224.md`、`evidence/image22-live-facts.txt`：本轮22实时Docker核验回执。
+- `UPPER_BOUND_REFERENCE_MAP.md`：16份用于提炼 ProbeEP 性能上界的参考论文原文 PDF 逐篇映射。
 
 ## 来源与范围
 
@@ -27,6 +28,22 @@
 3. 需要看实现时，进入 `sources/probeep-r277ab-qwen-20261204/`，再从 `adapter/serve_bf16.py`、`adapter/predicted_batch.py`、`probeep_runtime/sglang_prefill.py`、`probeep_runtime/qwen_learned_bridge.py` 阅读调用链。
 4. 对照 `sources/MT-DeepEP-upstream/` 查看上游 DeepEP 的 dispatch/combine 与编译配置；它不是 ProbeEP 改动的替代品。
 
+## 上界分析参考原文（16 PDF）
+
+这些是本 Goal 用来提炼“理论优化上界、ProbeEP 作用上界、预期净收益和 TTFT 贡献”的**参考论文原文**，全部已经随 PR 上传到 `goal-inheritance/MUSA-90035/papers/`。它们不是 ProbeEP 主论文，也不等于对应机制已经在当前代码中实现。逐篇的作用和不可外推边界见 [`UPPER_BOUND_REFERENCE_MAP.md`](UPPER_BOUND_REFERENCE_MAP.md)。
+
+| PDF | 上界分析落点 |
+|---|---|
+| `probe.pdf`、`albus.pdf` | 预测/联合放置、权重预搬、双缓冲和等待窗口 |
+| `sem.pdf`、`swift.pdf` | Attention-TP Token 重排和 Dispatch/Combine 通信量条件 |
+| `tempo.pdf`、`libra.pdf`、`expertflow.pdf` | 来源亲和、副本消费和逐层/多层预测提前量 |
+| `free.pdf`、`iser.pdf` | 按时就绪的搬运窗口与并发复制干扰惩罚 |
+| `promoe.pdf`、`smoe.pdf` | 真实路由后的队列纠偏和误预测补救边界 |
+| `adap.pdf`、`craft.pdf`、`slim.pdf` | 命中价值、有限副本预算和联合动作的组合收益 |
+| `echo.pdf`、`fast.pdf` | 排队/TTFT 基线分离和共享网络收发瓶颈 |
+
+`eplb.md`、`lplb.md` 是基线说明文件；当前交接包不把它们冒充论文。主论文 PDF 也不属于本次“参考 PDF 原文”交付范围。
+
 ## 验证状态
 
 - 快照文件已在本机完成清单和哈希核对；未修改原始运行目录。
@@ -39,7 +56,22 @@
 
 - [`GOAL_INHERITANCE_README.md`](GOAL_INHERITANCE_README.md)：当前结论、数据上传状态和迁移边界。
 - [`PORTABLE_DATA_INDEX.md`](PORTABLE_DATA_INDEX.md)：所有已上传 DIY 数据的 clone 相对路径。
+- [`UPPER_BOUND_REFERENCE_MAP.md`](UPPER_BOUND_REFERENCE_MAP.md)：上界分析参考 PDF 的文件名、作用、原文边界和不可外推项。
 - [`GOAL_HANDOFF_PROMPT.md`](GOAL_HANDOFF_PROMPT.md)：可直接复制给下一位 Agent 的接手提示词。
 - `goal-inheritance/`：已上传的约71MiB（74.7MB）Goal、verified、assessment、full-audit和设计材料。
 
 GitHub 分支没有包含约2.2GB Qwen4原始回放、模型层、容器层、凭据或预测器权重；这些内容不能从 clone 内路径读取，四季青22迁移也尚未完成验收。
+
+## 提交链与接手基线
+
+这个 PR 不是只提交了一个表格。接手 Agent 应把分支最新 HEAD 作为整体快照，下面是从上游 `ca030a01450309bc4345ade8d143596e853f6068` 到当前数据包的提交链：
+
+| 提交 | 内容 |
+|---|---|
+| `ac2008b47d6a1606dc4c4d816f81f2036187dcbe` | 整理 ProbeEP/四季青源码快照和上游基线 |
+| `8e5df58a1805666f5693e6d40aa8340babd167e4` | 记录 host 22 镜像传输与实时核验事实 |
+| `dea614bbb8c6dd589efae0197078bc4aa366cad2` | 加入 Goal 继承 README、交接提示词和数据入口 |
+| `5ed11db0e2fceeb9de4a34b15f0a5ab7c6e03e75` | 把路径改成 clone 可用的相对路径，并加入 DIY Goal/verified/full-audit/design 数据 |
+| 当前分支最新 HEAD | 本次补充上界分析参考 PDF 映射、提交链说明和接手提示词入口；用 `git log -1 --format='%H %s'` 读取精确 SHA |
+
+不要 cherry-pick 其中某一个旧提交来代替完整快照；直接 clone `probeep/sijiqing-sync-20261224`，先读本文件和 `UPPER_BOUND_REFERENCE_MAP.md`。

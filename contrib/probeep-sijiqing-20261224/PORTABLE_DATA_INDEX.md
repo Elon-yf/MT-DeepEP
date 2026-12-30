@@ -16,7 +16,7 @@ goal_root="$pkg_root/goal-inheritance"
 
 | 目录 | 内容 | 说明 |
 |---|---|---|
-| `goal-inheritance/MUSA-90035/` | Goal、核对、verified-20261230、assessment、offline-review、阶段表、推导、论文材料 | DIY 离线分析主包 |
+| `goal-inheritance/MUSA-90035/` | Goal、核对、verified-20261230、assessment、offline-review、阶段表、推导和16份上界分析参考 PDF | DIY 离线分析主包 |
 | `goal-inheritance/full-audit-20261228/` | 全量审计索引、运行索引、复核矩阵 | 审计辅助包 |
 | `goal-inheritance/design/` | ProbeEP 设计报告 | 设计和论文方法依据 |
 | `sources/probeep-r277ab-qwen-20261204/` | ProbeEP 运行源码快照 | 运行/复现实现 |
@@ -44,7 +44,33 @@ $goal_root/MUSA-90035/verified-20261230/推导.md
 $goal_root/full-audit-20261228/README.md
 $goal_root/design/Benefit-Aware-Predictive-Expert-Localization-for-ProbeEP.md
 $pkg_root/sources/probeep-r277ab-qwen-20261204/README.md
+$pkg_root/UPPER_BOUND_REFERENCE_MAP.md
 ```
+
+## 上界分析参考 PDF
+
+以下16份原文已经随 PR 上传，路径统一从 clone 根目录计算：
+
+```text
+$goal_root/MUSA-90035/papers/probe.pdf       # PROBE：预测、联合放置、预搬和等待分量
+$goal_root/MUSA-90035/papers/albus.pdf       # Albus：双缓冲、分段搬运和重叠窗口
+$goal_root/MUSA-90035/papers/sem.pdf         # Sem-MoE：仅 Attention-TP Token 重排
+$goal_root/MUSA-90035/papers/tempo.pdf       # TEMPO：来源亲和和副本消费
+$goal_root/MUSA-90035/papers/free.pdf        # FreeBalance：按时就绪的链路估时
+$goal_root/MUSA-90035/papers/swift.pdf       # SwiftEP：Dispatch/Combine 往返条件
+$goal_root/MUSA-90035/papers/libra.pdf       # Libra：逐层预测提前量
+$goal_root/MUSA-90035/papers/expertflow.pdf  # ExpertFlow：多层预测/预取提前量
+$goal_root/MUSA-90035/papers/promoe.pdf      # ProMoE：真实路由后的队列纠偏
+$goal_root/MUSA-90035/papers/adap.pdf        # AdapMoE：命中价值和剩余搬运成本
+$goal_root/MUSA-90035/papers/craft.pdf       # CRAFT：有限副本预算分配
+$goal_root/MUSA-90035/papers/slim.pdf        # SlimCaching：共同激活的组合收益
+$goal_root/MUSA-90035/papers/iser.pdf        # ISER-MoE：并发复制干扰惩罚
+$goal_root/MUSA-90035/papers/echo.pdf        # EchoMoE：排队/TTFT 基线分离
+$goal_root/MUSA-90035/papers/fast.pdf        # FAST：共享网络收发瓶颈静态上界
+$goal_root/MUSA-90035/papers/smoe.pdf        # SMoE：误预测后的队列修正边界
+```
+
+详细的原文页码、公式/图表和不可外推边界见 [`UPPER_BOUND_REFERENCE_MAP.md`](UPPER_BOUND_REFERENCE_MAP.md)。`eplb.md` 和 `lplb.md` 是基线说明，不是独立论文。
 
 ## 没有随 PR 上传的内容
 

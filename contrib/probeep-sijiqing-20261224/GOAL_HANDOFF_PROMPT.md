@@ -16,15 +16,16 @@ goal_root="$pkg_root/goal-inheritance"
 3. "$pkg_root/PORTABLE_PATH_MAP.md"
 4. "$pkg_root/README.md"
 5. "$pkg_root/GOAL_HANDOFF_PROMPT.md"
+6. "$pkg_root/UPPER_BOUND_REFERENCE_MAP.md"（先确认16份参考论文分别能支撑哪类上界，哪些不能外推）
 
 再读原 Goal 和已上传 DIY 数据：
-6. "$goal_root/MUSA-90035/ProbeEP-Goal提示词.md"
-7. "$goal_root/MUSA-90035/verified-20261230/README.md"
-8. "$goal_root/MUSA-90035/verified-20261230/核心表.md"
-9. "$goal_root/MUSA-90035/verified-20261230/推导.md"
-10. "$goal_root/MUSA-90035/goal-audit-20261230/Goal核对报告.md"
-11. "$goal_root/full-audit-20261228/README.md"
-12. "$goal_root/design/Benefit-Aware-Predictive-Expert-Localization-for-ProbeEP.md"
+7. "$goal_root/MUSA-90035/ProbeEP-Goal提示词.md"
+8. "$goal_root/MUSA-90035/verified-20261230/README.md"
+9. "$goal_root/MUSA-90035/verified-20261230/核心表.md"
+10. "$goal_root/MUSA-90035/verified-20261230/推导.md"
+11. "$goal_root/MUSA-90035/goal-audit-20261230/Goal核对报告.md"
+12. "$goal_root/full-audit-20261228/README.md"
+13. "$goal_root/design/Benefit-Aware-Predictive-Expert-Localization-for-ProbeEP.md"
 
 需要看实现时，从 "$pkg_root/sources/probeep-r277ab-qwen-20261204/README.md" 开始，再进入 adapter/、probeep_runtime/、scripts/ 和 tests/。
 
@@ -36,7 +37,9 @@ goal_root="$pkg_root/goal-inheritance"
 - 下一步优先做同初态对照：逐请求、逐 token/layer/card 记录候选、目的卡、deadline、剩余带宽、在途传输、实际消费、完成时刻和客户端 TTFT；先分开“提前准备”和“提交前确认”，再判断跨层竞争。
 
 【数据上传状态】
-- 已上传：$goal_root/MUSA-90035/（Goal、核对、verified、assessment、offline-review、论文材料）、$goal_root/full-audit-20261228/、$goal_root/design/，以及 $pkg_root/sources/ 中的源码快照。
+- 已上传：$goal_root/MUSA-90035/（Goal、核对、verified、assessment、offline-review，以及 `papers/` 下的16份上界分析参考原文 PDF）、$goal_root/full-audit-20261228/、$goal_root/design/，以及 $pkg_root/sources/ 中的源码快照。
+- `goal-inheritance/MUSA-90035/papers/` 中的16份上界分析参考原文 PDF 已上传：`probe.pdf`、`albus.pdf`、`sem.pdf`、`tempo.pdf`、`free.pdf`、`swift.pdf`、`libra.pdf`、`expertflow.pdf`、`promoe.pdf`、`adap.pdf`、`craft.pdf`、`slim.pdf`、`iser.pdf`、`echo.pdf`、`fast.pdf`、`smoe.pdf`。逐篇用途和边界见 `$pkg_root/UPPER_BOUND_REFERENCE_MAP.md`。
+- 这些是用于提炼性能上界的参考原文，不是 ProbeEP 主论文；不能把参考论文中的吞吐、微基准、解码时间线或其他硬件数字直接当作 Qwen4-35B 客户端 TTFT 结果。
 - 未上传：约2.2GB Qwen4 原始回放、本地压缩归档、模型文件、容器层、凭据和预测器权重。
 - 因此，不要说“所有原始数据已经在 PR 里”。PR 里是可审阅的 DIY 离线分析数据和源码；原始回放仍需要外部归档或四季青22共享目录。
 

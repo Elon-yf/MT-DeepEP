@@ -4,18 +4,18 @@
   "files": [
     {
       "path": "GOAL_HANDOFF_PROMPT.md",
-      "bytes": 5211,
-      "sha256": "08f8c2aaf67643d5d2a9c42348347e00fa425ce53d28f25a4c50565a73d459eb"
+      "bytes": 5974,
+      "sha256": "cae4e7345953b0ee85c6011c91e2235851ce95b081b54184f848278ac5f40192"
     },
     {
       "path": "GOAL_INHERITANCE_README.md",
-      "bytes": 6243,
-      "sha256": "e89dbb910d1b2158a0fc3da2f1af347af15c7cdfc6bc2ff19f79b77789b93135"
+      "bytes": 6287,
+      "sha256": "3c040485c2aba293edc2190f0a8b7694892717212ecbffa49e02811f5756a87c"
     },
     {
       "path": "PORTABLE_DATA_INDEX.md",
-      "bytes": 2748,
-      "sha256": "3a8d40080934c96a7e07efefb7ac7cc7b24fea87691452648606277b020a76f8"
+      "bytes": 4514,
+      "sha256": "02f2b988dcb97f33354582ebd8164e933c62bedbf39b287c56efab6fbe32ebba"
     },
     {
       "path": "PORTABLE_PATH_MAP.md",
@@ -24,8 +24,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 3731,
-      "sha256": "386c13fc97a852308b9fcb6b2b3d09cb581fde4d49c56d5811dd08c4564ad6c6"
+      "bytes": 6346,
+      "sha256": "0faba14a2afe003a7e4404f163edb374dd271bcd6c74eef59206f50a259793ec"
+    },
+    {
+      "path": "UPPER_BOUND_REFERENCE_MAP.md",
+      "bytes": 5523,
+      "sha256": "19c215b0163fe07bad52ff18ce44c3c86356232c8982520ac406f1c6b0d4cdc4"
     },
     {
       "path": "evidence/image-transfer-live-20261224.md",

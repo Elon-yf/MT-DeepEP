@@ -29,7 +29,7 @@ goal_root="$pkg_root/goal-inheritance"
 
 **已上传到这个 PR 的数据（约 71 MiB，即 74.7 MB）**：
 
-- `goal-inheritance/MUSA-90035/`：原 Goal、Goal 核对、verified-20261230 离线结果、assessment、offline-review、阶段表、推导和论文材料。
+- `goal-inheritance/MUSA-90035/`：原 Goal、Goal 核对、verified-20261230 离线结果、assessment、offline-review、阶段表、推导，以及 `papers/` 下的16份上界分析参考原文 PDF。
 - `goal-inheritance/full-audit-20261228/`：全量审计索引、运行索引和复核材料。
 - `goal-inheritance/design/Benefit-Aware-Predictive-Expert-Localization-for-ProbeEP.md`：设计报告。
 - `sources/probeep-r277ab-qwen-20261204/`：已提交的 ProbeEP 运行源码快照。
