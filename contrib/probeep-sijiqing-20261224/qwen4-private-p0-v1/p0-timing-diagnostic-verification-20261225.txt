@@ -1,0 +1,33 @@
+P0 timing diagnostics verification (private local copy)
+Date: 2026-12-25 Asia/Shanghai
+
+Source:
+- q4probe.py: private P0-v2 source with host-side timing fields
+- timing_p0_test.py: contract test
+
+Fields:
+- counts_us: _counts host wall interval (includes its collective and D2H)
+- progress_us: _progress host wall interval
+- ipc_poll_us: Bank.poll host wall interval inside progress
+- ipc_submit_us: Bank.send host API submission wall interval; async copy completion is not inferred
+- consensus_us: route request-path _consensus wall interval
+- forecast_us: background forecast + pr.choose interval when returned
+- broadcast_us: _offer broadcast host wall interval
+- offer_consensus_us: early _consensus wall interval in _offer
+- observe_us: observe wall interval through _offer
+- decision_us: route total host wall interval
+
+Checks:
+- timing_p0_test.py: PASS
+- mock_p0_test.py: PASS
+- mock_p0_strict_test.py: PASS
+- semantic_p0_test.py: PASS
+- python3 -m py_compile q4probe.py q4ipc.py: PASS
+
+Hashes:
+- q4probe.py sha256=da5d624fe5145eafd64145a8c3b0a5fe10eab846fe0c2709272c7c80856c31c6
+- timing_p0_test.py sha256=2f16165e2a34b986b532e2312e363f637602b50f62e999cc826a95c2a21993aa
+
+Boundary:
+- This is local semantic/contract evidence only. No real Qwen4 service run was started.
+- No remote or NFS write was performed by this change.

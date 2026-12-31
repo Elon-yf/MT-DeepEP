@@ -1,0 +1,327 @@
+{
+  "schema": "probeep-qwen4-private-p0-v1",
+  "image_digest": "sha256:01ae69bcd4357ad9d3561a9bbd8fd0fcfc2a7640a19fecba8b3fd48c149bd86b",
+  "image_id": "sha256:63177c556793bb695fc1a74e64f61c9bf929f50b7810de397b77d948d4e08ac8",
+  "files": [
+    {
+      "path": "IMAGE_HANDOFF.md",
+      "sha256": "4c3748e5bf2c5f665ab655fd5390ab364bf3aedf66c8d9007be069083e705fb8",
+      "size": 1262
+    },
+    {
+      "path": "README-NFS.txt",
+      "sha256": "fdae5c6de20d1312ba55cbf5f8b89a5fba2ca2708e0ad87bad40abb33d41db32",
+      "size": 664
+    },
+    {
+      "path": "README-timing-diagnostic.md",
+      "sha256": "8501b8e529a48d1ce59d0d5c6f664018f384ca50ec0009805bfd00c2397952c1",
+      "size": 1668
+    },
+    {
+      "path": "README.md",
+      "sha256": "7a19f11f6142a3d590a0688937f15dc1b021a8afdc85423d7e132aefe3e76b84",
+      "size": 1337
+    },
+    {
+      "path": "mock_p0_strict_test.py",
+      "sha256": "70dc0954451b502a0f360579d05e3b9a0bcc7ea951ac18b08f7eff7ef7033633",
+      "size": 4413
+    },
+    {
+      "path": "mock_p0_test.py",
+      "sha256": "8f5bbb01ec4bd0cf9bfd68e27408c6bcae0e11c3d859a45438b6eb519be0b314",
+      "size": 2988
+    },
+    {
+      "path": "p0-timing-diagnostic-verification-20261225.txt",
+      "sha256": "a10e938d6c0ac76c27b6a76bed4831f2ecb3d4f80c70da63b6f61e127e291e8d",
+      "size": 1332
+    },
+    {
+      "path": "q4f6-code/__pycache__/build_admission.cpython-312.pyc",
+      "sha256": "053521982c1f2177debe38a8a2d80aaf96811fa9f33174aa3e1c500ce9d9c9ab",
+      "size": 2334
+    },
+    {
+      "path": "q4f6-code/__pycache__/concurrent_g18.cpython-312.pyc",
+      "sha256": "1a473c11f9f97521ce8e90f71de350ffc13bc6c7c70641b8ab0a28375821790f",
+      "size": 13434
+    },
+    {
+      "path": "q4f6-code/__pycache__/gain_patch.cpython-312.pyc",
+      "sha256": "1f623ff51c980a9efff8534040885c32fe69ac47d13a3c597c08a05d34d8cb0f",
+      "size": 13459
+    },
+    {
+      "path": "q4f6-code/__pycache__/gate.cpython-312.pyc",
+      "sha256": "7229c641c99af438f5509b785949db7688673b7daf108e21af9eb293a25ee30d",
+      "size": 12005
+    },
+    {
+      "path": "q4f6-code/__pycache__/image_control.cpython-312.pyc",
+      "sha256": "27771902c5c77d38b5d13e89d40d69f0f2e5b89597a45cb6b62b2c406cb52a0a",
+      "size": 9508
+    },
+    {
+      "path": "q4f6-code/__pycache__/image_dispatch.cpython-312.pyc",
+      "sha256": "f54df73515f0aec8f6e69fef421a2eea195650b6a526890d42f3ea4074ff3064",
+      "size": 4329
+    },
+    {
+      "path": "q4f6-code/__pycache__/image_ep_moe.cpython-312.pyc",
+      "sha256": "3aba7379d7116efec3006116a64a659bfa6f0c8f1ac94a8c34637b73f968dd6a",
+      "size": 3033
+    },
+    {
+      "path": "q4f6-code/__pycache__/image_eplb.cpython-312.pyc",
+      "sha256": "f8be3cd8bbba26c249662b3ef5a1eb0418913175e809567c2f2552348fc7178b",
+      "size": 7492
+    },
+    {
+      "path": "q4f6-code/__pycache__/image_model.cpython-312.pyc",
+      "sha256": "ef86829e3962b0f7a90c6829c7e3f4187aa92d1d6ebf1750041ed5284dcb5846",
+      "size": 3857
+    },
+    {
+      "path": "q4f6-code/__pycache__/preflight_f6.cpython-312.pyc",
+      "sha256": "5e42685f504c7449a455274a8f291226cb5f19ee94cba91fdba1a0b10542e9be",
+      "size": 9210
+    },
+    {
+      "path": "q4f6-code/__pycache__/q4calibrate.cpython-312.pyc",
+      "sha256": "f706a4f873b628f9b756bb3e168f9b6cc44e0533be22ccc6b8563e9a2cfabebc",
+      "size": 10101
+    },
+    {
+      "path": "q4f6-code/__pycache__/q4clock.cpython-312.pyc",
+      "sha256": "f096e98ed66bfbadddfdbf62ed052fded9b0e33c8d876324b0248af07649f92d",
+      "size": 14879
+    },
+    {
+      "path": "q4f6-code/__pycache__/q4ffn.cpython-312.pyc",
+      "sha256": "695a3689ec9a7e908821ee3bdd6d3a702bbfa2c7df51f0676b7cc53b733e3753",
+      "size": 11782
+    },
+    {
+      "path": "q4f6-code/__pycache__/q4ipc.cpython-312.pyc",
+      "sha256": "3db9f6e8f17685c214bccafb549287f5b62bb2c5c9447820ce6ca58110431b19",
+      "size": 10646
+    },
+    {
+      "path": "q4f6-code/__pycache__/q4layout.cpython-312.pyc",
+      "sha256": "fa018d65a7d259ccbc66350d3b6bfabe50a4dbef21ee3ea114bcdcc39a4971c8",
+      "size": 15925
+    },
+    {
+      "path": "q4f6-code/__pycache__/q4plan.cpython-312.pyc",
+      "sha256": "322dd0950105198b38d5b04685ee617084c47045427685ae25d27d3f51f5b96c",
+      "size": 11127
+    },
+    {
+      "path": "q4f6-code/__pycache__/q4probe.cpython-312.pyc",
+      "sha256": "008fcc6fd463c547ab88b3bf2125491faa879f464635bae66d1ce3b34dc00c21",
+      "size": 34289
+    },
+    {
+      "path": "q4f6-code/__pycache__/sitecustomize.cpython-312.pyc",
+      "sha256": "4aac4e29b91636567cf3b5a1cd300de551c00148d5dca416c8c24424a198d8ba",
+      "size": 545
+    },
+    {
+      "path": "q4f6-code/admission.cpp",
+      "sha256": "e425b5a42f0735e97d2cdf0d8c2e0bd7202848c5b8ece6133971a6761306876a",
+      "size": 213
+    },
+    {
+      "path": "q4f6-code/build_admission.py",
+      "sha256": "e3670a94a6c43f32bdfb441877f0f16dc647b050e5351edd1350d2000908929e",
+      "size": 1151
+    },
+    {
+      "path": "q4f6-code/concurrent_g18.py",
+      "sha256": "8214a5a546af082ce2cf8d0de35d28812068809383ae6bd0226b1de19d2cc2ba",
+      "size": 7725
+    },
+    {
+      "path": "q4f6-code/gain_patch.py",
+      "sha256": "5266e9f645ff1931ebbfe83ecdda53641a8762cccb50804bf18637c70e8d7055",
+      "size": 9811
+    },
+    {
+      "path": "q4f6-code/gate.py",
+      "sha256": "37653ec83f47339f9ec071e83e4235231dc9e27ca26112408c005b6d1eef893b",
+      "size": 7729
+    },
+    {
+      "path": "q4f6-code/image_control.py",
+      "sha256": "a522f0742e2eecbf265ea1c1c74d574b45a873602c234858a98ae06024f969ef",
+      "size": 8228
+    },
+    {
+      "path": "q4f6-code/image_dispatch.py",
+      "sha256": "1a19c85f9dac870dba1e8626de5600a8808da5ec011a4e6434897617e3c6a721",
+      "size": 4501
+    },
+    {
+      "path": "q4f6-code/image_ep_moe.py",
+      "sha256": "22cbd269c5e1a5260d5d139c63dae03af5ee92fff737cd48c1d039fa60e1cc8d",
+      "size": 2429
+    },
+    {
+      "path": "q4f6-code/image_eplb.py",
+      "sha256": "6c22142f44e93e9dd53c70f53e0a46eb9f28dbe56e1a2051496236828c280a71",
+      "size": 6683
+    },
+    {
+      "path": "q4f6-code/image_model.py",
+      "sha256": "592c64f73cfa8f5c38dca9a39b05e22181493b95b087c2beda20858cc931d77f",
+      "size": 3229
+    },
+    {
+      "path": "q4f6-code/pr1/README.md",
+      "sha256": "9e38fc61dbe0f9ac2879b7193f9c19e8cd0d8532238cb338b750de579f818fce",
+      "size": 7097
+    },
+    {
+      "path": "q4f6-code/pr1/probeep_runtime/__init__.py",
+      "sha256": "aa55134440fff1da2823508e2ede238eb24c044617290de08980ecf0075e92e1",
+      "size": 1791
+    },
+    {
+      "path": "q4f6-code/pr1/probeep_runtime/__pycache__/__init__.cpython-312.pyc",
+      "sha256": "18ba6538313034354628112e759bd3d378ccfd565c35fd8f7f8be2ebd6d053d8",
+      "size": 1847
+    },
+    {
+      "path": "q4f6-code/pr1/probeep_runtime/__pycache__/expert_migration.cpython-312.pyc",
+      "sha256": "49482393dd0c414bc8f851d14db6ced398043396b9d289972bb5bb58ad0262e3",
+      "size": 107619
+    },
+    {
+      "path": "q4f6-code/pr1/probeep_runtime/__pycache__/group_placement.cpython-312.pyc",
+      "sha256": "066d3b6f81abdab4dd38e3db9d158bd528365979797e8e98e6df00c92c166dca",
+      "size": 13760
+    },
+    {
+      "path": "q4f6-code/pr1/probeep_runtime/__pycache__/hot_gate_endogenous.cpython-312.pyc",
+      "sha256": "e221add04b4f12f3fee1f2a30d409fd299de71ae559b0af8f78e53c6160f2379",
+      "size": 12660
+    },
+    {
+      "path": "q4f6-code/pr1/probeep_runtime/__pycache__/native_admission.cpython-312.pyc",
+      "sha256": "206299d9cce5f428fe403e87943aedfad6595a5fae089ed7ec61db4eda705fd5",
+      "size": 9942
+    },
+    {
+      "path": "q4f6-code/pr1/probeep_runtime/__pycache__/replica_cache.cpython-312.pyc",
+      "sha256": "af1db136f344c71ad042e4d61cf978ddbe976f375c8f661b0633ae25e5a07584",
+      "size": 15338
+    },
+    {
+      "path": "q4f6-code/pr1/probeep_runtime/expert_migration.py",
+      "sha256": "698613d114bcebee5271320c97e50caf8000d266d8de0ebdd595cd544818dfca",
+      "size": 99652
+    },
+    {
+      "path": "q4f6-code/pr1/probeep_runtime/group_placement.py",
+      "sha256": "37f5d702d39601957514d7473774cec9760ddcde478c252b28a95b7894f86629",
+      "size": 9949
+    },
+    {
+      "path": "q4f6-code/pr1/probeep_runtime/hot_gate_endogenous.py",
+      "sha256": "4832a4414906b53de08425c68c8c80392705a4a79875edccd6a29db58a18a54a",
+      "size": 10307
+    },
+    {
+      "path": "q4f6-code/pr1/probeep_runtime/native_admission.py",
+      "sha256": "37202400702a5da04f5dfca9ea60a3fa2af7fad7362728ac8146631c72258663",
+      "size": 7243
+    },
+    {
+      "path": "q4f6-code/pr1/probeep_runtime/replica_cache.py",
+      "sha256": "61c73bf64d61bd463ff9698d9ad79defa0beebe818f69668d2df802548bf52f5",
+      "size": 11489
+    },
+    {
+      "path": "q4f6-code/pr1-sources.json",
+      "sha256": "9190600f2bfcc5a3809ec7ab122bf5b69f01c0d043b99d3e8af9f328eac70963",
+      "size": 1451
+    },
+    {
+      "path": "q4f6-code/preflight_f6.py",
+      "sha256": "07aa1924c26a9548973e959d83235077bba8ae812ff5da82b6aa0bdb7a6636bc",
+      "size": 5335
+    },
+    {
+      "path": "q4f6-code/q4calibrate.py",
+      "sha256": "1c39e3676f56ac81b81d3c658c26202846fdc4ab08fb729c6131517e47626eb2",
+      "size": 5644
+    },
+    {
+      "path": "q4f6-code/q4clock.py",
+      "sha256": "9c2be449f1255b4f344f55e52d50a81ca9701a7c3d6d251825589526c8713e95",
+      "size": 9056
+    },
+    {
+      "path": "q4f6-code/q4ffn.py",
+      "sha256": "81c1cb8dde6c236c6962eb18c2b9b61fe36e3418fa688d28a4d8d4e369d5beab",
+      "size": 9201
+    },
+    {
+      "path": "q4f6-code/q4ipc.py",
+      "sha256": "d73b475fa0bafffafe2619f97ad9fb22644d62475eb015b7fb96399c7ce44817",
+      "size": 5532
+    },
+    {
+      "path": "q4f6-code/q4layout.py",
+      "sha256": "c25fb227e732a1e7187e51d9d26a391cbc66f2df379d43ad4e557fb5555906cc",
+      "size": 9125
+    },
+    {
+      "path": "q4f6-code/q4plan.py",
+      "sha256": "e650bfbdf9802c3428c3973da10fa0b6b1bf28e564d9c6b0b59c3be436714e8e",
+      "size": 6739
+    },
+    {
+      "path": "q4f6-code/q4probe.py",
+      "sha256": "da5d624fe5145eafd64145a8c3b0a5fe10eab846fe0c2709272c7c80856c31c6",
+      "size": 25888
+    },
+    {
+      "path": "q4f6-code/serve.sh",
+      "sha256": "6376ac7897c7650f42ecf2c9d44fc073d82821ba56a345ee9fa8d73d45e6c194",
+      "size": 5129
+    },
+    {
+      "path": "q4f6-code/sitecustomize.py",
+      "sha256": "aac0a79c6ccb8fb169cac4d0c8b0401db3faa3b885a43bbf35b962164cfc4ae3",
+      "size": 282
+    },
+    {
+      "path": "q4probe-private-p0-v1.diff",
+      "sha256": "39fc75ac5facefee4a287d765222be8a125efbb102409a8eaa715b2fb7e4599c",
+      "size": 14320
+    },
+    {
+      "path": "semantic_p0_test.py",
+      "sha256": "825f52b800f4d1c11cd58ef7b9881b47baa121d261c75b5dfbefc810ffecd303",
+      "size": 4873
+    },
+    {
+      "path": "timing-only-diff-20261225.txt",
+      "sha256": "c45390459078fe33721eb70686b1ebefc32abf47ecfad08ec2f4b10c286f0981",
+      "size": 5562
+    },
+    {
+      "path": "timing_p0_test.py",
+      "sha256": "2f16165e2a34b986b532e2312e363f637602b50f62e999cc826a95c2a21993aa",
+      "size": 2410
+    },
+    {
+      "path": "verification-p0-v2-20261225.txt",
+      "sha256": "7d583d13486508ce92327ac78651d641fe5a0b1911f5f54adfcc61400f702442",
+      "size": 1042
+    }
+  ]
+}

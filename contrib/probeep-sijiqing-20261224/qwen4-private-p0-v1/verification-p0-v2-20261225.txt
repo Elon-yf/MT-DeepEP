@@ -1,0 +1,22 @@
+Qwen4 ProbeEP private P0-v2 offline verification
+Date: 2026-12-25 Asia/Shanghai
+
+Source scope: private-p0-v1 only; expanded-v1 and private-pythonfix-v1 unchanged.
+
+Changes verified:
+1. route removes current-layer q4plan.choose/native search from the request path.
+2. non-ready plan + unavailable consensus is owner fallback with predicted=0 and miss reason nonready_plan_not_ready.
+3. ready plan geometry validates distinct source/victim/alternate physical slots, same logical victim/alternate, and cross-rank source.
+4. install repeats geometry validation before weight replacement.
+5. ready-plan provenance validates layer, step, source and destination rank.
+
+Offline checks:
+- mock_p0_test.py: PASS
+- mock_p0_strict_test.py: PASS
+- semantic_p0_test.py: PASS
+- py_compile q4f6-code/*.py and q4f6-code/pr1/probeep_runtime/*.py: PASS
+
+Boundary:
+- This remains static/CPU evidence only.
+- No Qwen4 service, dispatcher, MUSA stream/event, EP8 collective, E-only/E+ProbeEP, or c1/c8/c32 formal run was started.
+- No performance gain is claimed.

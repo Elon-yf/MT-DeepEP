@@ -1,0 +1,280 @@
+diff --git a/home/elongao/.codex/reviews/mt-deepep-sijiqing-sync-20261224/source-audit-q4f6-20261224/q4f6-code/q4f6-code/q4probe.py b/home/elongao/.codex/reviews/mt-deepep-sijiqing-sync-20261224/private-p0-v1/q4f6-code/q4probe.py
+index c37c700..b8fa634 100644
+--- a/home/elongao/.codex/reviews/mt-deepep-sijiqing-sync-20261224/source-audit-q4f6-20261224/q4f6-code/q4f6-code/q4probe.py
++++ b/home/elongao/.codex/reviews/mt-deepep-sijiqing-sync-20261224/private-p0-v1/q4f6-code/q4probe.py
+@@ -26,6 +26,10 @@ class Probe:
+         self.current = self.bank = self.pending = None
+         self.submit_error = None
+         self.step = 0
++        # P0 diagnostics: forecast misses must remain a safe no-op.
++        self.forecast_status = "none"
++        self.forecast_miss_reason = None
++        self.prediction_plan = None
+
+     def pause(self):
+         if self.enabled or self.bank is not None:
+@@ -93,7 +97,10 @@ class Probe:
+             self.step += 1
+             self.previous = None
+             self.prediction = None
++            self.prediction_plan = None
+             self.decisions = []
++            self.forecast_status = "none"
++            self.forecast_miss_reason = None
+         self.current = layer
+         self.expect = None
+         self.action = None
+@@ -189,10 +196,53 @@ class Probe:
+         issued = consumed = None
+         pred = self.prediction or {}
+         self.prediction = None
+-        # Real counts, not a match against a preselected prediction. Never block
+-        # on a pending fill and never allow an unready expert into the FFN.
+-        plan, audit = pr.choose(self.geometry[l], raw, self.slots[l], pred, self.price,
+-                                cold=self.pending is None)
++        # The only plan allowed on the request path is the immutable plan
++        # published by the previous layer's background predictor.  The old
++        # current-layer pr.choose/native search is deliberately absent here:
++        # an unready/missing plan falls back to owner-only execution.
++        plan = getattr(self, "prediction_plan", None)
++        self.prediction_plan = None
++        audit = {"candidates": 0, "native_calls": 0, "predicted": 0,
++                 "resident": 0, "current": 0}
++        choice_async_status = "owner_fallback"
++        if plan is not None:
++            source_ok = (0 <= plan.source < 280 and 0 <= plan.victim < 280 and
++                         0 <= plan.alternate < 280 and int(raw[plan.source]) > 0)
++            # A prefetch sent at the previous layer may complete between
++            # offer() and this route().  Promote the immutable proposal to a
++            # ready plan only from the local publication record; never rerun
++            # choose/native search on this path.
++            if source_ok:
++                dst, _ = divmod(plan.victim, 35)
++                if self.slots[l].get(dst) == plan.source:
++                    plan = pr.Plan(plan.source, plan.victim, plan.alternate,
++                                   plan.rows, True, plan.kind, plan.gain_ms)
++                elif plan.ready:
++                    # A producer may mark a plan ready from its own state, but
++                    # the consumer must have the same local publication record
++                    # before touching FFN weights.  Treat a missing publication
++                    # as a soft miss instead of indexing absent provenance.
++                    plan = None
++                    self.forecast_status = "soft_fallback"
++                    self.forecast_miss_reason = "ready_plan_unpublished"
++            if plan is None:
++                pass
++            elif not source_ok:
++                plan = None
++                self.forecast_status = "soft_fallback"
++                self.forecast_miss_reason = "unsafe_plan"
++            else:
++                rows = min(int(plan.rows), int(raw[plan.source]))
++                if rows <= 0:
++                    plan = None
++                    self.forecast_status = "soft_fallback"
++                    self.forecast_miss_reason = "invalid_plan_rows"
++                    choice_async_status = "owner_fallback"
++                else:
++                    plan = pr.Plan(plan.source, plan.victim, plan.alternate, rows,
++                                   plan.ready, plan.kind, plan.gain_ms)
++                    audit["predicted"] = 1
++                    choice_async_status = "ready_plan"
+         free = self._consensus(l, plan)
+         action, demand = "home", None
+         if plan is not None and not plan.ready:
+@@ -202,25 +252,39 @@ class Probe:
+                 action = "demand_fill"
+             else:
+                 action = "busy"
+-            # Price the actually executable subset, even if another expert won
+-            # the copy. _progress cannot overwrite this cache until a later layer.
+-            plan, ready = pr.choose(self.geometry[l], raw, self.slots[l], pred, self.price, cold=False)
+-            audit["native_calls"] += ready["native_calls"]
+-            self._consensus(l, plan)
+-        if plan is not None:
+-            consumed = self.provenance[l][plan.victim // 35]
+-            assert consumed['source'] == plan.source
+-            self._install(l, plan)
+-            ids = pr.redirect(ids, plan, by_rank[:self.rank, plan.source].sum())
+-            self.expect = pr.projected(raw, plan)
+-            self.stats["routed"] += 1
+-            self.stats["rows"] += plan.rows
+-            action = "consume"
+-            layout = None
++        if plan is not None and plan.ready and not free:
++            plan = None
++            consumed = None
++            action = "home"
++            self.forecast_status = "soft_fallback"
++            self.forecast_miss_reason = "ready_plan_not_ready"
++            choice_async_status = "owner_fallback"
++        if plan is not None and plan.ready:
++            dst = plan.victim // 35
++            consumed = self.provenance[l].get(dst)
++            if consumed is None or consumed.get('source') != plan.source:
++                plan = None
++                consumed = None
++                action = "home"
++                self.forecast_status = "soft_fallback"
++                self.forecast_miss_reason = "ready_plan_missing_provenance"
++                choice_async_status = "owner_fallback"
++            else:
++                self._install(l, plan)
++                ids = pr.redirect(ids, plan, by_rank[:self.rank, plan.source].sum())
++                self.expect = pr.projected(raw, plan)
++                self.stats["routed"] += 1
++                self.stats["rows"] += plan.rows
++                action = "consume"
++                layout = None
+         self.action = dict(layer=l, raw_rows=int(raw.sum()), action=action,
+                            published=published, issued=issued, consumed=consumed, early=None,
+                            fill=asdict(demand) if demand and free else None,
+-                           choice=asdict(plan) if plan else None, **audit,
++                           choice=asdict(plan) if plan else None,
++                           choice_async_status=choice_async_status,
++                           forecast_status=self.forecast_status,
++                           forecast_miss_reason=self.forecast_miss_reason,
++                           **audit,
+                            decision_us=(time.perf_counter_ns() - start) // 1000)
+         return ids, layout
+
+@@ -232,29 +296,75 @@ class Probe:
+         return layer, plan, (time.perf_counter_ns()-start)//1000
+
+     def _submit(self, l):
+-        if self.rank or l == 39 or self.raw.sum() < 16384 or len(self.history[l+1]) < 2:
++        # Submission is deliberately non-blocking.  Every skip is recorded so
++        # the experiment can distinguish a cold/missing/late prediction from a
++        # genuine no-candidate decision.  The current route never waits for this
++        # worker and therefore falls back to the owner layout safely.
++        if self.rank:
++            return
++        if l == 39:
++            self.forecast_status = "skipped_final_layer"
++            self.forecast_miss_reason = "final_layer"
++            return
++        if self.raw.sum() < 16384:
++            self.forecast_status = "skipped_small_batch"
++            self.forecast_miss_reason = "raw_rows_below_threshold"
++            return
++        if len(self.history[l+1]) < 2:
++            self.forecast_status = "skipped_cold_history"
++            self.forecast_miss_reason = "history_lt_2"
+             return
+         try:
+             if self.future is not None:
+                 if not self.future.done():
++                    self.forecast_status = "late_previous"
++                    self.forecast_miss_reason = "previous_future_not_done"
+                     return  # Never enqueue a backlog or wait for an old prediction.
++                # Retrieving a completed result here prevents an exception from
++                # escaping on rank 0; _offer converts it to a soft miss.
+                 self.future.result()
+             self.forecast_key = (self.step, l+1)
+             self.future = self.pool.submit(self._predict, l+1, tuple(self.history[l+1]), self.raw,
+                                            self.geometry[l+1], dict(self.slots[l+1]), self.price)
++            self.forecast_status = "submitted"
++            self.forecast_miss_reason = None
+         except Exception as exc:
+-            # Only rank zero has a future. Report failures through the next
+-            # shared offer instead of stranding peers in the route collective.
++            # Prediction failures are diagnostics, never a reason to strand the
++            # other ranks in the route collective.
+             self.submit_error = exc
++            self.forecast_status = "soft_fallback"
++            self.forecast_miss_reason = "submit_exception"
+
+     def _take(self, layer):
+-        if self.rank != 0 or self.future is None or not self.future.done():
++        if self.rank != 0:
++            return None
++        if self.future is None:
++            self.forecast_status = "miss_no_future"
++            self.forecast_miss_reason = "no_future"
++            return None
++        if not self.future.done():
++            self.forecast_status = "late"
++            self.forecast_miss_reason = "future_not_done"
++            return None
++        try:
++            result = self.future.result()
++        except Exception:
++            # The caller records a soft miss and continues with the owner layout.
++            self.future = None
++            self.forecast_status = "soft_fallback"
++            self.forecast_miss_reason = "forecast_exception"
+             return None
+-        result = self.future.result()
+         self.future = None
+         if self.forecast_key != (self.step, layer):
++            self.forecast_status = "miss_stale_key"
++            self.forecast_miss_reason = "stale_step_or_layer"
++            return None
++        if result[0] != layer:
++            self.forecast_status = "miss_wrong_layer"
++            self.forecast_miss_reason = "wrong_layer"
+             return None
+-        assert result[0] == layer
++        self.forecast_status = "ready"
++        self.forecast_miss_reason = None
+         return result
+
+     def _offer(self, l):
+@@ -263,9 +373,14 @@ class Probe:
+         msg = self.message
+         msg.zero_()
+         if not self.rank:
++            # Keep the rank-0 message shape fixed.  msg[8] is a small status
++            # code propagated to every rank for auditability; a miss is a safe
++            # owner-only fallback rather than a collective failure.
+             try:
+                 if self.submit_error is not None:
+-                    raise self.submit_error
++                    self.forecast_status = "soft_fallback"
++                    self.forecast_miss_reason = "submit_exception"
++                    self.submit_error = None
+                 hit = self._take(l+1)
+                 if hit:
+                     _, proposal, us = hit
+@@ -273,20 +388,35 @@ class Probe:
+                     if proposal is not None:
+                         msg.numpy()[2:8] = (1, proposal.source, proposal.victim, proposal.alternate,
+                                             proposal.rows, proposal.ready)
++                else:
++                    # no proposal is a normal miss; do not raise on peers
++                    msg[0] = 0
++                msg[8] = {"ready": 1, "submitted": 2, "late": 3,
++                          "soft_fallback": 4}.get(self.forecast_status, 0)
+             except Exception as exc:
+-                self.submit_error = exc
+-                msg[0] = -1
++                self.submit_error = None
++                self.forecast_status = "soft_fallback"
++                self.forecast_miss_reason = "offer_exception"
++                msg.zero_()
++                msg[8] = 4
+         dist.broadcast(msg, src=0, group=self.group)
+-        if msg[0] < 0:
+-            raise RuntimeError("background prediction failed on rank 0") from self.submit_error
++        status_codes = {1: "ready", 2: "submitted", 3: "late", 4: "soft_fallback"}
++        if int(msg[8]) in status_codes:
++            self.action["forecast_status"] = status_codes[int(msg[8])]
++            if status_codes[int(msg[8])] in ("late", "soft_fallback"):
++                self.action["forecast_miss_reason"] = self.forecast_miss_reason or status_codes[int(msg[8])]
+         if not msg[0]:
+             return
+         self.action["forecast_us"] = int(msg[1])
+         if msg[2]:
+             s,v,a,n,ready = map(int,msg[3:8])
+-            plan = pr.Plan(s,v,a,n,bool(ready),"predicted",0.0)
++            plan = pr.Plan(s, v, a, n, bool(ready), "predicted", 0.0)
++            # Immutable full plan is broadcast once and consumed by the next
++            # layer; no current-layer search is performed in route().
+             self.prediction = {v//35:s}
+-            self.action["forecast"] = dict(source=s,victim=v,rows=n,ready=bool(ready))
++            self.prediction_plan = plan
++            self.action["forecast"] = dict(source=s, victim=v, alternate=a,
++                                           rows=n, ready=bool(ready))
+             if self._consensus(l+1,plan) and not ready:
+                 self.action["early"] = self._send(l+1, plan, "forecast")
+                 self.stats["prefetch"] += 1
